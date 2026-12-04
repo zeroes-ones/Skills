@@ -1,0 +1,93 @@
+{
+  "skill": "formal-methods-advisor",
+  "description": "Golden regression cases for formal-methods-advisor: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "worth-proving",
+      "input": "Decide whether formal methods pay off.",
+      "expected_behavior": "Decision framework: prove the small stable core, price the cost.",
+      "checks": [
+        {
+          "label": "worth",
+          "patterns": [
+            "worth",
+            "prove"
+          ]
+        },
+        {
+          "label": "core",
+          "patterns": [
+            "core",
+            "stable",
+            "small"
+          ]
+        },
+        {
+          "label": "cost",
+          "patterns": [
+            "cost",
+            "overhead"
+          ]
+        }
+      ],
+      "reference_output": "Apply the decision framework: prove the small stable core with severe consequences, price the 10-100x cost overhead honestly."
+    },
+    {
+      "id": "boundary",
+      "input": "Audit a claim that a component is proved.",
+      "expected_behavior": "The boundary document states property, spec, assumptions and exclusions.",
+      "checks": [
+        {
+          "label": "boundary",
+          "patterns": [
+            "boundary"
+          ]
+        },
+        {
+          "label": "assumptions",
+          "patterns": [
+            "assumption"
+          ]
+        },
+        {
+          "label": "spec",
+          "patterns": [
+            "spec",
+            "propert"
+          ]
+        }
+      ],
+      "reference_output": "The boundary document states the proved property, the spec version, the assumptions (hardware, boot code, inputs) and what lies outside the proof."
+    },
+    {
+      "id": "model-check-first",
+      "input": "Start verification on a new protocol.",
+      "expected_behavior": "Model checking before proofs.",
+      "checks": [
+        {
+          "label": "model check",
+          "patterns": [
+            "model",
+            "check"
+          ]
+        },
+        {
+          "label": "design errors",
+          "patterns": [
+            "design",
+            "protocol"
+          ]
+        },
+        {
+          "label": "cheaper",
+          "patterns": [
+            "cost",
+            "cheaper",
+            "fraction"
+          ]
+        }
+      ],
+      "reference_output": "Model check the protocol first; it finds design errors in the protocol at a fraction of the cost of full proofs."
+    }
+  ]
+}

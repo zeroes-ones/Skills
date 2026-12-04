@@ -10,6 +10,7 @@ description: >
 author: Sandeep Kumar Penchala
 license: MIT
 type: quality
+parent: engineering-quality
 status: stable
 version: 1.1.0
 updated: 2026-07-23
@@ -25,23 +26,25 @@ tags:
 token_budget: 3500
 chain:
   consumes_from:
-  - website-builder
-  - personal-productivity-developer
-  - educational-game-developer
-  - education-access-developer
-  - community-organizing-tech
-  - civic-tech-developer
-  - access-tech-developer
-  - accessibility-auditor
-  - ci-cd-builder
-  - qa-engineer
-  - tdd-guide
-  - inclusive-design-engineer
+    - engineering-quality
+    - website-builder
+    - personal-productivity-developer
+    - educational-game-developer
+    - education-access-developer
+    - community-organizing-tech
+    - civic-tech-developer
+    - access-tech-developer
+    - accessibility-auditor
+    - ci-cd-builder
+    - qa-engineer
+    - tdd-guide
+    - inclusive-design-engineer
   feeds_into:
-  - accessibility-auditor
-  - frontend-developer
-  - mobile-developer
-  - qa-engineer
+    - engineering-quality
+    - accessibility-auditor
+    - frontend-developer
+    - mobile-developer
+    - qa-engineer
 ---
 # Accessibility Testing
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

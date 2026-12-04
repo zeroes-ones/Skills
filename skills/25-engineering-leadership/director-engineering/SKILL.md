@@ -27,12 +27,14 @@ chain:
   - recruiting
   - technical-program-manager
   - vp-engineering
+  - internal-communications
   feeds_into:
   - engineering-leadership-interview-prep
   - cto-advisor
   - engineering-manager
   - recruiting
   - vp-engineering
+
 tags:
 - director-engineering
 - org-design

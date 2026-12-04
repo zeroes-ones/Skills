@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "mcp-server-builder",
+  "description": "Per-skill evaluation for mcp-server-builder — trigger routing and core behaviour. Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Route a request about Build an MCP server exposing internal tools to the right skill.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "mcp-server-builder" },
+        { "type": "output_contains", "patterns": ["mcp-server-builder"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Route a request about managing MCP configurations across an organization without activating this skill.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "mcp-server-builder" }
+      ]
+    }
+  ]
+}

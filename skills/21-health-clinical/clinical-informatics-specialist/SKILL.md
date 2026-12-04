@@ -24,7 +24,7 @@ tags:
 - hemophilia
 - patient-reported-outcomes
 - real-world-evidence
-token_budget: 4000
+token_budget: 5900
 chain:
   consumes_from:
   - health-condition-supporter

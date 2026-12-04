@@ -30,11 +30,12 @@ chain:
   consumes_from: [fundamental-analyst, quantitative-analyst, options-strategist, swing-options-trader, options-risk-engineer]
   feeds_into: [options-risk-engineer, portfolio-signal-manager, algorithmic-trader, swing-options-trader]
 version: 1.0.0
+updated: 2026-10-14
 status: active
 author: Skills Library
 created: "2026-07-16"
 category: "14-finance"
-token_budget: 4000
+token_budget: 5100
 
 ---
 **(QUICK: 30s)** Route: run Core Workflow with standard checks.

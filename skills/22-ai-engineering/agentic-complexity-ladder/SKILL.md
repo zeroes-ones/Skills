@@ -155,6 +155,8 @@ And the expert knows that the simplest rung is the **default, not the fallback**
 - **A team's maturity may legitimately limit the rung**, not the task. A team without the operational capacity for a graph should not run one; that is a real constraint, stated as one.
 - **A research workload may run an agent where a workflow would work**, because the point is to discover the decomposition that a workflow would need. Record it as discovery.
 
+<!-- DEEP: 10+min — drills below are the full practice progression -->
+
 ## Deliberate Practice **(STANDARD)**
 
 ```mermaid

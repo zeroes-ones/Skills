@@ -1,0 +1,92 @@
+{
+  "skill": "property-based-testing-engineer",
+  "description": "Golden regression cases for property-based-testing-engineer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "round-trip",
+      "input": "Test an encoder/decoder pair for all inputs.",
+      "expected_behavior": "Round-trip property derived from the spec.",
+      "checks": [
+        {
+          "label": "round trip",
+          "patterns": [
+            "round",
+            "trip"
+          ]
+        },
+        {
+          "label": "encode",
+          "patterns": [
+            "encode",
+            "decode"
+          ]
+        },
+        {
+          "label": "all inputs",
+          "patterns": [
+            "all",
+            "input",
+            "generat"
+          ]
+        }
+      ],
+      "reference_output": "Round-trip property: encode then decode returns the original value for all generated inputs, including edge and invalid cases."
+    },
+    {
+      "id": "shrinking",
+      "input": "Get a readable failure from a huge counterexample.",
+      "expected_behavior": "Shrinking to a minimal counterexample is verified.",
+      "checks": [
+        {
+          "label": "shrink",
+          "patterns": [
+            "shrink"
+          ]
+        },
+        {
+          "label": "minimal",
+          "patterns": [
+            "minimal",
+            "readable"
+          ]
+        },
+        {
+          "label": "seed",
+          "patterns": [
+            "seed",
+            "reproduc"
+          ]
+        }
+      ],
+      "reference_output": "Verify the shrinker returns a minimal, readable counterexample, and pin the seed so every failure reproduces exactly."
+    },
+    {
+      "id": "generator-edges",
+      "input": "Make generators reach the nasty inputs.",
+      "expected_behavior": "Generators deliberately cover edges and invalid inputs.",
+      "checks": [
+        {
+          "label": "edge",
+          "patterns": [
+            "edge",
+            "boundary"
+          ]
+        },
+        {
+          "label": "invalid",
+          "patterns": [
+            "invalid"
+          ]
+        },
+        {
+          "label": "unicode",
+          "patterns": [
+            "unicode",
+            "empty"
+          ]
+        }
+      ],
+      "reference_output": "Generators reach edges deliberately: empty and max-length values, duplicates, invalid inputs, Unicode and special floats."
+    }
+  ]
+}

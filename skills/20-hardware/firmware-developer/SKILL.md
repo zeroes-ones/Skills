@@ -19,7 +19,7 @@ type: hardware
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 3500
+token_budget: 4500
 dependencies:
   tools:
   - arm-none-eabi-gcc

@@ -441,6 +441,8 @@ Before the design is handed off: confirm a read path exists and is exercised; in
 - Related: `context-engineering`, `context-compaction-strategies`, `agent-handoff-protocol`, `agent-runtime-economy`, `llm-engineer`
 
 <!-- STANDARD: 3min -->
+<!-- DEEP: 10+min -->
+
 ## Failure Modes and Known Limitations **(STANDARD)**
 
 | Failure mode | Signal | Mitigation |

@@ -8,7 +8,7 @@ license: MIT
 version: 1.0.0
 updated: 2026-07-24
 tags: [desktop, architecture, mvvm, electron, tauri, wpf, patterns, cross-platform]
-token_budget: 4500
+token_budget: 8400
 chain:
   consumes_from:
     - system-architect

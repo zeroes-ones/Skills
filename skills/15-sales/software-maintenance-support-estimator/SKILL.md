@@ -142,34 +142,33 @@ client expect support to include (fixes only, or also small enhancements)?
 | Accounting for the budget line | `accountant` |
 
 ## Decision Trees
-
 ### Decision Tree 1: Annual maintenance % by risk profile
 
-| Profile signals | Annual % of build (anchor 15–25%) |
-|---|---|
-| Stable stack, low change, clear ownership | 12–15% |
-| Typical SaaS with regular feature work | 15–20% |
-| Integrations-heavy, medium debt | 20–25% |
-| Regulated / legacy / high-SLA / critical | 25–40% |
-| High technical debt, no tests, no docs | 30–40% (and flag debt-reduction plan) |
+Decision Tree 1: Annual maintenance % by risk profile?
+├─ Profile signals → Annual % of build (anchor 15–25%)
+├─ Stable stack, low change, clear ownership → 12–15%
+├─ Typical SaaS with regular feature work → 15–20%
+├─ Integrations-heavy, medium debt → 20–25%
+├─ Regulated / legacy / high-SLA / critical → 25–40%
+└─ High technical debt, no tests, no docs → 30–40% (and flag debt-reduction plan)
 
 ### Decision Tree 2: Which support product fits the client
 
-| Client situation | Product |
-|---|---|
-| Small, occasional break-fix | Hours-bucket retainer (e.g., 10 h/mo) + overflow T&M |
-| Business app, needs response guarantees | SLA tiers (Bronze/Silver/Gold) on availability + response |
-| Enterprise, procurement needs formal contract | Tiered SLA + named response times + reporting + renewal terms |
-| Startup post-launch, lean | Keep-the-lights-on bucket; defer SLAs |
-| Mission-critical (fintech, health) | Gold SLA + on-call + enhancement lane, priced 30–40% |
+Decision Tree 2: Which support product fits the client?
+├─ Client situation → Product
+├─ Small, occasional break-fix → Hours-bucket retainer (e.g., 10 h/mo) + overflow T&M
+├─ Business app, needs response guarantees → SLA tiers (Bronze/Silver/Gold) on availability + response
+├─ Enterprise, procurement needs formal contract → Tiered SLA + named response times + reporting + renewal terms
+├─ Startup post-launch, lean → Keep-the-lights-on bucket; defer SLAs
+└─ Mission-critical (fintech, health) → Gold SLA + on-call + enhancement lane, priced 30–40%
 
 ### Decision Tree 3: SLA tier pricing logic
 
-| Tier | Availability target | Response (P1) | Price position |
-|---|---|---|---|
-| Bronze | business-hours support | next business day | base bucket + small premium |
-| Silver | business-hours + weekend watch | 4 h | ~1.5× Bronze |
-| Gold | 24×7, on-call rotation | 30–60 min | ~2–3× Bronze (premium for availability) |
+Decision Tree 3: SLA tier pricing logic?
+├─ Tier → Availability target | Response (P1) | Price position
+├─ Bronze → business-hours support | next business day | base bucket + small premium
+├─ Silver → business-hours + weekend watch | 4 h | ~1.5× Bronze
+└─ Gold → 24×7, on-call rotation | 30–60 min | ~2–3× Bronze (premium for availability)
 
 ## Core Workflow
 
@@ -217,13 +216,13 @@ client expect support to include (fixes only, or also small enhancements)?
 
 ## Error Decoder
 
-| Symptom | Root cause | Fix |
-|---|---|---|
-| Support contract loses money | Bucket sized from hope | True-up from actuals; raise at renewal |
-| Client disputes every invoice | Enhancement vs maintenance undefined | Boundary clause + separate lane |
-| On-call burning the team | Gold SLA priced like Silver | 2–3× premium for 24×7 availability |
-| Client shocked at renewal | Lifecycle cost never set | Show 50–80%-of-TCO lifecycle framing early |
-| Legacy system bleeding hours | Debt not priced | 30–40% band + debt-reduction plan |
+| Symptom | Root Cause | Fix | Lesson |
+|---|---|---|---|
+| Support contract loses money | Bucket sized from hope | True-up from actuals; raise at renewal | Price support from measured actuals, never from an unmeasured guess |
+| Client disputes every invoice | Enhancement vs maintenance undefined | Boundary clause + separate lane | The boundary is a contract clause; without it every bug is an argument |
+| On-call burning the team | Gold SLA priced like Silver | 2–3× premium for 24×7 availability | Availability is the expensive product; price it like one |
+| Client shocked at renewal | Lifecycle cost never set | Show 50–80%-of-TCO lifecycle framing early | Shock is an expectations failure set in year zero |
+| Legacy system bleeding hours | Debt not priced | 30–40% band + debt-reduction plan | Unpriced legacy debt compounds against the vendor, not the client |
 
 ## Error Recovery
 

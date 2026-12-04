@@ -37,6 +37,7 @@ chain:
   - qa-engineer
   - security-engineer
   - resilience-pattern-engineer
+  - distributed-consistency-engineer
 
 ---
 **(QUICK: 30s)** Route: run Core Workflow with standard checks.

@@ -386,7 +386,7 @@ Strike set: XYZ spot **$100.00** `[ESTIMATED]`, one expiry —
 
 ## Error Decoder
 
-| Symptom | Root cause | Fix | Lesson |
+| Symptom | Root Cause | Fix | Lesson |
 |---|---|---|---|
 | Position shows short contracts with no long legs; margin requirement jumped overnight | The winning long wing was closed alone "because it was the one working"; removing long K1 from `+1 K1 / −2 K2 / +1 K3` leaves two naked short calls | Buy back the uncovered shorts at once as one package, then re-design the whole exit as a single complex order | Evaluate an order by the state it leaves, never by the leg it touches |
 | A "free" runner conversion turned out to be a `$475` `[COMPUTED]` debit per unit (`2 × 3.05 − 1.35 = 4.75` per share × 100) | The conversion was priced from the wing's screen price with the bodies assumed cheap; the bodies had not decayed | Re-price leg by leg from live quotes: `2 × body_mid − 1 × wing_mid`. If it is a debit, wait for decay or skip | House money is an arithmetic result, not a feeling |

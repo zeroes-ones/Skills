@@ -1,0 +1,99 @@
+{
+  "skill": "infrastructure-as-code-engineer",
+  "description": "Golden regression cases for infrastructure-as-code-engineer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "plan-gate",
+      "input": "Apply this change now?",
+      "expected_behavior": "Reviewed plan before apply, destroy lines discussed.",
+      "checks": [
+        {
+          "label": "plan",
+          "patterns": [
+            "plan"
+          ]
+        },
+        {
+          "label": "review",
+          "patterns": [
+            "review"
+          ]
+        },
+        {
+          "label": "apply",
+          "patterns": [
+            "apply"
+          ]
+        },
+        {
+          "label": "destroy",
+          "patterns": [
+            "destroy"
+          ]
+        }
+      ],
+      "reference_output": "Nothing changes production until a plan is generated, reviewed by a human, and matched by the apply; every destroy or replace line in the plan is discussed before approval."
+    },
+    {
+      "id": "state-hygiene",
+      "input": "Where do the credentials live?",
+      "expected_behavior": "Remote locked encrypted state; secrets referenced, never embedded.",
+      "checks": [
+        {
+          "label": "state",
+          "patterns": [
+            "state",
+            "remote"
+          ]
+        },
+        {
+          "label": "lock",
+          "patterns": [
+            "lock",
+            "encrypt"
+          ]
+        },
+        {
+          "label": "secrets",
+          "patterns": [
+            "secrets",
+            "reference"
+          ]
+        }
+      ],
+      "reference_output": "Remote state is locked, encrypted, and backed up; secrets come from a secrets manager and are referenced, never embedded, because state inherits everything providers store."
+    },
+    {
+      "id": "convergence-drift",
+      "input": "The apply succeeded. Are we done?",
+      "expected_behavior": "Convergence check, drift policy, rollback path.",
+      "checks": [
+        {
+          "label": "converge",
+          "patterns": [
+            "no changes"
+          ]
+        },
+        {
+          "label": "drift",
+          "patterns": [
+            "drift"
+          ]
+        },
+        {
+          "label": "rollback",
+          "patterns": [
+            "rollback"
+          ]
+        },
+        {
+          "label": "pin",
+          "patterns": [
+            "pin"
+          ]
+        }
+      ],
+      "reference_output": "A follow-up plan reporting no changes is the convergence proof; pin provider versions, treat every drift as an uncommitted change, and record a rehearsed rollback path before the next change."
+    }
+  ]
+}

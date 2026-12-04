@@ -23,7 +23,7 @@ type: devops
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 6400
 chain:
   examples:
   - skills/07-devops/ci-cd-builder/examples/backtest
@@ -77,6 +77,7 @@ chain:
   - qa-engineer
   - release-manager
   - code-formatting-and-linting
+  - infrastructure-as-code-engineer
 workflow:
   artifacts:
     inputs: [delivery-pipeline, repository]

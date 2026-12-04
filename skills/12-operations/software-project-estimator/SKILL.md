@@ -144,39 +144,36 @@ budget cap that changes the confidence framing?
 | Planning/sequencing an approved estimate | `project-manager`, `technical-program-manager` |
 
 ## Decision Trees
-
 ### Decision Tree 1: Choose the sizing method by planning altitude
 
-| Situation | Method | Notes |
-|---|---|---|
-| Roadmap budget, no stories yet | T-shirt (XS–XXL) per epic/workstream | Fast; coarse; map XS=1…XXL=13 for totals |
-| Sprint/iteration plan, stable team | Story points + velocity | Never convert points→hours directly |
-| Client quote / SOW / fixed price | Three-point (PERT) engineer-days + explicit contingency | Widest assumptions register |
-| Repeat of similar past projects | Reference-class forecasting | Anchor to 3+ actuals; adjust for deltas |
-| Huge/uncertain program | Reference-class + scenario ranges | Publish P50/P80-style bands |
+Decision Tree 1: Choose the sizing method by planning altitude?
+├─ Situation → Method | Notes
+├─ Roadmap budget, no stories yet → T-shirt (XS–XXL) per epic/workstream | Fast; coarse; map XS=1…XXL=13 for totals
+├─ Sprint/iteration plan, stable team → Story points + velocity | Never convert points→hours directly
+├─ Client quote / SOW / fixed price → Three-point (PERT) engineer-days + explicit contingency | Widest assumptions register
+├─ Repeat of similar past projects → Reference-class forecasting | Anchor to 3+ actuals; adjust for deltas
+└─ Huge/uncertain program → Reference-class + scenario ranges | Publish P50/P80-style bands
 
 ### Decision Tree 2: Size classification (XS → XXL)
 
-Estimate by total base effort, then adjust for uncertainty:
-
-| Class | Base effort | Typical scope | Error handling |
-|---|---|---|---|
-| XS | ≤ 3 engineer-days | One small change / landing page | Band ±15% |
-| S | 3–10 engineer-days | One feature (auth, CRUD screen) | Band ±20–25% |
-| M | 2–6 engineer-weeks (1 eng) | MVP slice, integration of 1–2 systems | Band ±30% |
-| L | 1.5–3 engineer-months (1–3 eng) | Product v1, multi-area | Band ±40% |
-| XL | 3–9 engineer-months (team) | Platform / multi-product | Band ±50%, require decomposition |
-| XXL | > 9 engineer-months | Program, multi-team | Probabilistic band + staged re-estimates |
+Decision Tree 2: Size classification (XS → XXL)?
+├─ Class → Base effort | Typical scope | Error handling
+├─ XS → ≤ 3 engineer-days | One small change / landing page | Band ±15%
+├─ S → 3–10 engineer-days | One feature (auth, CRUD screen) | Band ±20–25%
+├─ M → 2–6 engineer-weeks (1 eng) | MVP slice, integration of 1–2 systems | Band ±30%
+├─ L → 1.5–3 engineer-months (1–3 eng) | Product v1, multi-area | Band ±40%
+├─ XL → 3–9 engineer-months (team) | Platform / multi-product | Band ±50%, require decomposition
+└─ XXL → > 9 engineer-months | Program, multi-team | Probabilistic band + staged re-estimates
 
 ### Decision Tree 3: Contingency by risk profile
 
-| Risk profile signal | Contingency on base |
-|---|---|
-| Greenfield, stable team, clear spec, reference data exists | +15–20% |
-| Third-party integrations (payment, auth, legacy) | +25–30% |
-| Vague spec / stakeholder churn expected | +30–40% |
-| Regulated / high-compliance / security-heavy | +25–35% and note audit loops |
-| Brand-new tech stack for the team | +20–30% (learning curve) |
+Decision Tree 3: Contingency by risk profile?
+├─ Risk profile signal → Contingency on base
+├─ Greenfield, stable team, clear spec, reference data exists → +15–20%
+├─ Third-party integrations (payment, auth, legacy) → +25–30%
+├─ Vague spec / stakeholder churn expected → +30–40%
+├─ Regulated / high-compliance / security-heavy → +25–35% and note audit loops
+└─ Brand-new tech stack for the team → +20–30% (learning curve)
 
 ## Core Workflow
 
@@ -230,13 +227,13 @@ Estimate by total base effort, then adjust for uncertainty:
 
 ## Error Decoder
 
-| Symptom | Root cause | Fix |
-|---|---|---|
-| Client keeps asking "but what's the real number?" | No range or basis shown | Show low/base/high + assumptions; explain the cone |
-| Estimate blown repeatedly | Optimism bias; no actuals loop | Calibrate to real data; add contingency line |
-| Team debates points for an hour | Using points at wrong altitude | Drop to t-shirt or estimate in days for quotes |
-| Every project comes in high | Silent scope creep | Enforce the 15–20% re-estimation trigger |
-| Precision on garbage scope | Estimating without decomposition | Stop; decompose or run discovery first |
+| Symptom | Root Cause | Fix | Lesson |
+|---|---|---|---|
+| Client keeps asking "but what's the real number?" | No range or basis shown | Show low/base/high + assumptions; explain the cone | A range with stated assumptions is the real number |
+| Estimate blown repeatedly | Optimism bias; no actuals loop | Calibrate to real data; add contingency line | Estimates without an actuals feedback loop never improve |
+| Team debates points for an hour | Using points at wrong altitude | Drop to t-shirt or estimate in days for quotes | Points are for relative sizing; quotes need calendar units |
+| Every project comes in high | Silent scope creep | Enforce the 15–20% re-estimation trigger | Scope creep is invisible until a re-estimation trigger makes it visible |
+| Precision on garbage scope | Estimating without decomposition | Stop; decompose or run discovery first | Precision on un-decomposed scope is false confidence |
 
 ## Error Recovery
 

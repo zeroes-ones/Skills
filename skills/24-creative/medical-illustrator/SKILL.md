@@ -23,7 +23,7 @@ tags:
 - anatomical-illustration
 - motion-design
 - visual-health-literacy
-token_budget: 3800
+token_budget: 4900
 chain:
   consumes_from:
   - medical-content-reviewer

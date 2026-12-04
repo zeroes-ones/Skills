@@ -30,6 +30,7 @@ chain:
   consumes_from: [technical-signals-engineer, options-strategist, fundamental-analyst, quantitative-analyst, leaps-strategist]
   feeds_into: [portfolio-signal-manager, algorithmic-trader, trade-performance-analyst, leaps-strategist, options-automation-engineer]
 version: 1.0.0
+updated: 2026-10-14
 status: active
 author: Skills Library
 created: "2026-07-16"

@@ -29,7 +29,7 @@ tags:
   - experiment-tracking
   - retraining
   - gpu-optimization
-token_budget: 5000
+token_budget: 7200
 chain:
   consumes_from:
     - ml-ai-engineer

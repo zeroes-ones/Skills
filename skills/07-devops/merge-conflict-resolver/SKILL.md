@@ -15,7 +15,7 @@ tags:
   - conflict-resolution
   - version-control
   - devops
-token_budget: 4000
+token_budget: 5100
 chain:
   consumes_from:
     - git-workflow

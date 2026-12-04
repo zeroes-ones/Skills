@@ -465,6 +465,8 @@ A contract review that answers the question nobody asked: not "does every implem
 - One implementation green because it never used the shared contract at all
 - A spec that has silently fallen behind the service, with a gap check that only runs one way
 
+<!-- DEEP: 10+min -->
+
 ## Verification **(DEEP)**
 
 Run this sequence. Do not proceed past a failure.

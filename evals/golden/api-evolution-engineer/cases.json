@@ -1,0 +1,90 @@
+{
+  "skill": "api-evolution-engineer",
+  "description": "Golden regression cases for api-evolution-engineer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "additive-default",
+      "input": "Add a field to a public API.",
+      "expected_behavior": "Additive changes ship without ceremony.",
+      "checks": [
+        {
+          "label": "additive",
+          "patterns": [
+            "additive"
+          ]
+        },
+        {
+          "label": "default",
+          "patterns": [
+            "default"
+          ]
+        },
+        {
+          "label": "safe",
+          "patterns": [
+            "safe",
+            "ship"
+          ]
+        }
+      ],
+      "reference_output": "Additive changes are the default: add the field with a default value and ship it; no breaking ceremony needed."
+    },
+    {
+      "id": "deprecation",
+      "input": "Remove an endpoint consumers still call.",
+      "expected_behavior": "Announced deprecation with dates and migration thresholds.",
+      "checks": [
+        {
+          "label": "deprecat",
+          "patterns": [
+            "deprecat"
+          ]
+        },
+        {
+          "label": "announce",
+          "patterns": [
+            "announce",
+            "warn"
+          ]
+        },
+        {
+          "label": "remove",
+          "patterns": [
+            "remove",
+            "threshold"
+          ]
+        }
+      ],
+      "reference_output": "Deprecation runs announce to warn to remove with published dates and a migration-rate threshold before the removal date is honoured."
+    },
+    {
+      "id": "contract-tests",
+      "input": "Verify a breaking change against real consumers.",
+      "expected_behavior": "Recorded consumer traffic as contract tests.",
+      "checks": [
+        {
+          "label": "contract test",
+          "patterns": [
+            "contract",
+            "test"
+          ]
+        },
+        {
+          "label": "recording",
+          "patterns": [
+            "record",
+            "traffic"
+          ]
+        },
+        {
+          "label": "consumer",
+          "patterns": [
+            "consumer",
+            "request"
+          ]
+        }
+      ],
+      "reference_output": "Record real consumer requests as contract tests; every breaking change must keep the recordings green until the removal date."
+    }
+  ]
+}

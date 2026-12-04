@@ -24,7 +24,7 @@ type: devops
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 6400
 chain:
   examples:
   - skills/07-devops/observability-engineer/examples/backtest
@@ -50,6 +50,7 @@ chain:
   - app-launch-performance-engineer
   - cost-accounting
   - verification-independence-engineer
+  - time-and-clock-correctness
   feeds_into:
   - verifier-design
   - threat-intelligence
@@ -66,6 +67,9 @@ chain:
   - cost-accounting
   - caching-architect
   - verification-independence-engineer
+  - capacity-planning-engineer
+  - postmortem-facilitator
+
 workflow:
   artifacts:
     inputs: [service-design]

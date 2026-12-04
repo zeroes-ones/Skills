@@ -40,11 +40,12 @@ chain:
     - system-architect
     - dependency-governance
   feeds_into:
-    - ci-cd-builder
-    - release-manager
-    - site-reliability-engineer
-    - incident-responder
-    - resilience-pattern-engineer
+  - infrastructure-as-code-engineer
+  - ci-cd-builder
+  - release-manager
+  - site-reliability-engineer
+  - incident-responder
+  - resilience-pattern-engineer
 workflow:
   artifacts:
     inputs: [change-set, environment-topology]
@@ -397,6 +398,8 @@ A change process where every change is classified reversible or irreversible bef
 - "It's only config" in a review comment
 - A rollback plan that has never been run
 - Flags at 100% with no owner
+
+<!-- DEEP: 10+min -->
 
 ## Verification
 

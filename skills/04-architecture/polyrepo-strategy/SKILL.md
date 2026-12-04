@@ -31,7 +31,7 @@ tags:
   - conways-law
   - inner-source
   - repo-strategy
-token_budget: 4000
+token_budget: 9300
 chain:
   consumes_from:
     - repo-scaffolding

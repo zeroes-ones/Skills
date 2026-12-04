@@ -1,6 +1,7 @@
 ---
 status: stable
 type: development
+parent: game-development
 name: game-networking-developer
 description: Game networking engineering covering client-server architecture, peer-to-peer, prediction and reconciliation, lag compensation, dedicated server infrastructure, and multiplayer synchronization. Use when implementing multiplayer game networking, designing client-server protocols, implementing server-authoritative game logic, building matchmaking systems, optimizing network bandwidth for real-time games, or debugging desync and rubber-banding issues. Handles UDP vs TCP decisions, snapshot interpolation, delta compression, interest management, NAT traversal, and relay server architecture. Do NOT use for REST API development, web backend development, or non-real-time networking.
 author: Sandeep Kumar Penchala
@@ -8,9 +9,10 @@ license: MIT
 version: 1.0.0
 updated: 2026-07-24
 tags: [game-networking, multiplayer, client-server, udp, prediction, synchronization, netcode]
-token_budget: 4500
+token_budget: 9800
 chain:
   consumes_from:
+    - game-development
     - backend-developer
     - game-developer
     - game-engine-architect
@@ -19,6 +21,7 @@ chain:
     - performance-engineer
     - qa-engineer
   feeds_into:
+    - game-development
     - game-developer
     - qa-engineer
     - performance-engineer

@@ -17,7 +17,7 @@ tags:
   - module-design
   - refactoring
   - code-organization
-token_budget: 4000
+token_budget: 5800
 chain:
   consumes_from:
     - senior-engineer-mode-router

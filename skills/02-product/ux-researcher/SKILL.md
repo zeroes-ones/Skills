@@ -17,40 +17,43 @@ tags:
 - heuristic-evaluation
 author: Sandeep Kumar Penchala
 type: product
+parent: design-and-ux
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 2400
+token_budget: 4700
 chain:
   examples:
   - skills/02-product/ux-researcher/examples/backtest
   consumes_from:
-  - using-agent-skills
-  - skill-levels
-  - product-manager
+    - design-and-ux
+    - using-agent-skills
+    - skill-levels
+    - product-manager
   feeds_into:
-  - website-builder
-  - product-analyst
-  - personal-productivity-developer
-  - educational-game-developer
-  - education-access-developer
-  - community-organizing-tech
-  - civic-tech-developer
-  - casual-game-developer
-  - brainstorming
-  - access-tech-developer
-  - customer-onboarding-specialist
-  - fintech-ui-designer
-  - frontend-developer
-  - game-ui-designer
-  - healthcare-ui-designer
-  - idea-to-spec
-  - patient-experience-researcher
-  - patient-health-educator
-  - product-manager
-  - product-strategist
-  - ui-ux-designer
-  - ui-ux-excellence
+    - design-and-ux
+    - website-builder
+    - product-analyst
+    - personal-productivity-developer
+    - educational-game-developer
+    - education-access-developer
+    - community-organizing-tech
+    - civic-tech-developer
+    - casual-game-developer
+    - brainstorming
+    - access-tech-developer
+    - customer-onboarding-specialist
+    - fintech-ui-designer
+    - frontend-developer
+    - game-ui-designer
+    - healthcare-ui-designer
+    - idea-to-spec
+    - patient-experience-researcher
+    - patient-health-educator
+    - product-manager
+    - product-strategist
+    - ui-ux-designer
+    - ui-ux-excellence
 workflow:
   artifacts:
     inputs: [product-context]

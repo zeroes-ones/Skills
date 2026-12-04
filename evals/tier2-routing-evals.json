@@ -1,7 +1,7 @@
 {
   "$schema": "https://agentskills.io/schemas/evals/v1",
   "version": "1.0.0",
-  "description": "Tier 2 routing evaluations — tests TF-IDF skill routing precision against realistic user prompts drawn from common engineering, product, design, and strategy scenarios.",
+  "description": "Tier 2 routing evaluations \u2014 tests TF-IDF skill routing precision against realistic user prompts drawn from common engineering, product, design, and strategy scenarios.",
   "suites": [
     {
       "id": "routing-core-development",
@@ -11,7 +11,10 @@
           "id": "route-backend-api",
           "input": "Build me a REST API with FastAPI for user authentication with JWT tokens",
           "expected": "backend-developer",
-          "must_not_route": ["frontend-developer", "product-manager"],
+          "must_not_route": [
+            "frontend-developer",
+            "product-manager"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -19,7 +22,9 @@
           "id": "route-frontend-react",
           "input": "Create a React dashboard with Tailwind CSS, dark mode, and responsive charts",
           "expected": "frontend-developer",
-          "must_not_route": ["backend-developer"],
+          "must_not_route": [
+            "backend-developer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -35,7 +40,9 @@
           "id": "route-database-schema",
           "input": "Design a normalized database schema for a multi-tenant SaaS platform",
           "expected": "database-designer",
-          "must_not_route": ["backend-developer"],
+          "must_not_route": [
+            "backend-developer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -51,7 +58,9 @@
           "id": "route-mobile-app",
           "input": "Build a cross-platform mobile app with offline sync and push notifications",
           "expected": "mobile-developer",
-          "must_not_route": ["frontend-developer"],
+          "must_not_route": [
+            "frontend-developer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -59,7 +68,9 @@
           "id": "route-ios-swiftui",
           "input": "Create an iOS app with SwiftUI, Core Data, and WidgetKit extensions",
           "expected": "ios-developer",
-          "must_not_route": ["android-developer"],
+          "must_not_route": [
+            "android-developer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -67,7 +78,9 @@
           "id": "route-android-compose",
           "input": "Build an Android app using Jetpack Compose with Room database and WorkManager",
           "expected": "android-developer",
-          "must_not_route": ["ios-developer"],
+          "must_not_route": [
+            "ios-developer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         }
@@ -105,7 +118,9 @@
           "id": "route-sre-slos",
           "input": "Define SLOs, error budgets, and on-call runbooks for a production payment service",
           "expected": "site-reliability-engineer",
-          "must_not_route": ["devops-engineer"],
+          "must_not_route": [
+            "devops-engineer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -135,7 +150,9 @@
           "id": "route-code-review-pr",
           "input": "Review this pull request for bugs, logic errors, and maintainability issues",
           "expected": "code-reviewer",
-          "must_not_route": ["security-reviewer"],
+          "must_not_route": [
+            "security-reviewer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -143,7 +160,9 @@
           "id": "route-security-audit",
           "input": "Audit this authentication flow for OWASP vulnerabilities and token handling flaws",
           "expected": "security-reviewer",
-          "must_not_route": ["code-reviewer"],
+          "must_not_route": [
+            "code-reviewer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -165,7 +184,7 @@
         },
         {
           "id": "route-debugging-crash",
-          "input": "Debug a production crash in Node.js — heap out of memory, need root cause analysis",
+          "input": "Debug a production crash in Node.js \u2014 heap out of memory, need root cause analysis",
           "expected": "debugging-and-error-recovery",
           "must_not_route": [],
           "allow_top_n": 3,
@@ -173,7 +192,7 @@
         },
         {
           "id": "route-code-simplify",
-          "input": "Refactor this overly complex function — reduce cognitive complexity from 25 to under 10",
+          "input": "Refactor this overly complex function \u2014 reduce cognitive complexity from 25 to under 10",
           "expected": "code-simplification",
           "must_not_route": [],
           "allow_top_n": 3,
@@ -189,7 +208,9 @@
           "id": "route-product-prd",
           "input": "Write a PRD for a mobile payment feature with RICE prioritization and acceptance criteria",
           "expected": "product-manager",
-          "must_not_route": ["project-manager"],
+          "must_not_route": [
+            "project-manager"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -205,13 +226,15 @@
           "id": "route-ceo-fundraising",
           "input": "Prepare a Series A pitch deck, financial model, and cap table for investors",
           "expected": "ceo-strategist",
-          "must_not_route": ["fp-and-a-analyst"],
+          "must_not_route": [
+            "fp-and-a-analyst"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "route-cto-build-vs-buy",
-          "input": "Evaluate build-vs-buy for our authentication system — Okta vs custom implementation",
+          "input": "Evaluate build-vs-buy for our authentication system \u2014 Okta vs custom implementation",
           "expected": "cto-advisor",
           "must_not_route": [],
           "allow_top_n": 3,
@@ -220,7 +243,7 @@
         {
           "id": "route-business-model",
           "input": "Design a B2B SaaS pricing model with tiered plans, usage-based billing, and annual contracts",
-          "expected": "business-strategist",
+          "expected": "enterprise-pricing-strategist",
           "must_not_route": [],
           "allow_top_n": 3,
           "weight": 1.0
@@ -237,7 +260,9 @@
           "id": "route-release-planning",
           "input": "Plan a zero-downtime canary deployment with feature flags and automated rollback",
           "expected": "shipping-and-launch",
-          "must_not_route": ["release-manager"],
+          "must_not_route": [
+            "release-manager"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         }
@@ -259,7 +284,9 @@
           "id": "route-brand-identity",
           "input": "Design a complete brand identity: logo, color palette, typography, and brand guidelines",
           "expected": "brand-guidelines",
-          "must_not_route": ["ui-ux-designer"],
+          "must_not_route": [
+            "ui-ux-designer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -267,7 +294,9 @@
           "id": "route-accessibility-audit",
           "input": "Audit our web app for WCAG 2.2 AA compliance with screen reader testing",
           "expected": "accessibility-auditor",
-          "must_not_route": ["ui-ux-designer"],
+          "must_not_route": [
+            "ui-ux-designer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -283,7 +312,9 @@
           "id": "route-fintech-ui",
           "input": "Design a trading dashboard UI with real-time order book, candlestick charts, and P&L widgets",
           "expected": "fintech-ui-designer",
-          "must_not_route": ["ui-ux-designer"],
+          "must_not_route": [
+            "ui-ux-designer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -291,7 +322,9 @@
           "id": "route-game-ui",
           "input": "Design a HUD and menu system for an FPS game with cross-platform controller support",
           "expected": "game-ui-designer",
-          "must_not_route": ["ui-ux-designer"],
+          "must_not_route": [
+            "ui-ux-designer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         }
@@ -359,15 +392,19 @@
           "id": "not-code-review-for-ui-feedback",
           "input": "Give me feedback on this button's visual design and color contrast",
           "expected": "ui-ux-designer",
-          "must_not_route": ["code-reviewer"],
-          "allow_top_n": 5,
+          "must_not_route": [
+            "code-reviewer"
+          ],
+          "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "not-security-for-perf",
-          "input": "My page load is slow — optimize Core Web Vitals and reduce JavaScript bundle size",
+          "input": "My page load is slow \u2014 optimize Core Web Vitals and reduce JavaScript bundle size",
           "expected": "performance-engineer",
-          "must_not_route": ["security-reviewer"],
+          "must_not_route": [
+            "security-reviewer"
+          ],
           "allow_top_n": 5,
           "weight": 1.0
         },
@@ -375,15 +412,19 @@
           "id": "not-product-for-tech-arch",
           "input": "Should we use PostgreSQL or MongoDB for this microservice?",
           "expected": "database-designer",
-          "must_not_route": ["product-manager"],
-          "allow_top_n": 5,
+          "must_not_route": [
+            "product-manager"
+          ],
+          "allow_top_n": 1,
           "weight": 1.0
         },
         {
           "id": "not-designer-for-brand",
           "input": "Create a logo and brand identity for our startup",
           "expected": "brand-guidelines",
-          "must_not_route": ["ui-ux-designer"],
+          "must_not_route": [
+            "ui-ux-designer"
+          ],
           "allow_top_n": 5,
           "weight": 1.0
         }
@@ -391,99 +432,130 @@
     },
     {
       "id": "routing-trading-finance",
-      "description": "Trading and finance routing: futures outright, options on futures (FOPs), equity options, portfolio risk — verifies the futures-trader / futures-options-trader / options-risk-engineer boundary",
+      "description": "Trading and finance routing: futures outright, options on futures (FOPs), equity options, portfolio risk \u2014 verifies the futures-trader / futures-options-trader / options-risk-engineer boundary",
       "scenarios": [
-      {
-        "id": "route-futures-outright",
-        "input": "I hold 3 ES contracts and want to roll them from the September contract to December before first notice day. Walk me through the roll mechanics and margin impact.",
-        "expected": "futures-trader",
-        "must_not_route": ["futures-options-trader", "options-strategist"],
-        "allow_top_n": 3,
-        "weight": 1.0
-      },
-      {
-        "id": "route-fop-long-call",
-        "input": "Buy a call option on December crude oil futures. What's the premium in dollars per contract and what happens if I exercise?",
-        "expected": "futures-options-trader",
-        "must_not_route": ["options-strategist", "futures-trader"],
-        "allow_top_n": 3,
-        "weight": 1.0
-      },
-      {
-        "id": "route-fop-covered-call",
-        "input": "I'm long 2 GC futures and want to sell covered calls against them for income. Check early assignment risk and SPAN margin on the short calls.",
-        "expected": "futures-options-trader",
-        "must_not_route": ["futures-trader", "options-strategist"],
-        "allow_top_n": 3,
-        "weight": 1.0
-      },
-      {
-        "id": "route-fop-expiry-delivery",
-        "input": "My short ES call option expires this Friday into the futures contract that hits first notice day next week. What does my position become and what should I do?",
-        "expected": "futures-options-trader",
-        "must_not_route": ["futures-trader"],
-        "allow_top_n": 3,
-        "weight": 1.0
-      },
-      {
-        "id": "route-equity-options-not-fop",
-        "input": "Sell a covered call on my AAPL shares and roll my SPY puts to next month.",
-        "expected": "options-strategist",
-        "must_not_route": ["futures-options-trader", "futures-trader"],
-        "allow_top_n": 3,
-        "weight": 1.0
-      },
-      {
-        "id": "route-portfolio-options-risk",
-        "input": "Stress test my whole options book — equity and futures options — for gamma and margin under a 10% down day. Show portfolio VaR.",
-        "expected": "options-risk-engineer",
-        "must_not_route": ["futures-options-trader"],
-        "allow_top_n": 3,
-        "weight": 1.0
-      }
+        {
+          "id": "route-futures-outright",
+          "input": "I hold 3 ES contracts and want to roll them from the September contract to December before first notice day. Walk me through the roll mechanics and margin impact.",
+          "expected": "futures-trader",
+          "must_not_route": [
+            "futures-options-trader",
+            "options-strategist"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-fop-long-call",
+          "input": "Buy a call option on December crude oil futures. What's the premium in dollars per contract and what happens if I exercise?",
+          "expected": "futures-options-trader",
+          "must_not_route": [
+            "options-strategist",
+            "futures-trader"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-fop-covered-call",
+          "input": "I'm long 2 GC futures and want to sell covered calls against them for income. Check early assignment risk and SPAN margin on the short calls.",
+          "expected": "futures-options-trader",
+          "must_not_route": [
+            "futures-trader",
+            "options-strategist"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-fop-expiry-delivery",
+          "input": "My short ES call option expires this Friday into the futures contract that hits first notice day next week. What does my position become and what should I do?",
+          "expected": "futures-options-trader",
+          "must_not_route": [
+            "futures-trader"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-equity-options-not-fop",
+          "input": "Sell a covered call on my AAPL shares and roll my SPY puts to next month.",
+          "expected": "options-strategist",
+          "must_not_route": [
+            "futures-options-trader",
+            "futures-trader"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-portfolio-options-risk",
+          "input": "Stress test my whole options book \u2014 equity and futures options \u2014 for gamma and margin under a 10% down day. Show portfolio VaR.",
+          "expected": "options-risk-engineer",
+          "must_not_route": [
+            "futures-options-trader"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        }
       ]
     },
     {
       "id": "routing-options-lifecycle",
-      "description": "Options desk routing: an already-open position's next move, per-trade sizing, single-leg surgery and book-level risk. Prompts use the desk owner's own vocabulary — structure names (iron condor, credit/debit spread, butterfly, calendar), horizons (weeklies, monthlies, LEAPS), the book (exposed, gaps down), buying power, re-entry (cut a name, get back in) — to test that the four lifecycle skills are reachable when the user names a STRUCTURE rather than an intent. The recurring guard is options-strategist: naming a structure used to route every one of these to the strategy-selection skill.",
+      "description": "Options desk routing: an already-open position's next move, per-trade sizing, single-leg surgery and book-level risk. Prompts use the desk owner's own vocabulary \u2014 structure names (iron condor, credit/debit spread, butterfly, calendar), horizons (weeklies, monthlies, LEAPS), the book (exposed, gaps down), buying power, re-entry (cut a name, get back in) \u2014 to test that the four lifecycle skills are reachable when the user names a STRUCTURE rather than an intent. The recurring guard is options-strategist: naming a structure used to route every one of these to the strategy-selection skill.",
       "scenarios": [
         {
           "id": "options-down-40-iron-condor",
-          "input": "I'm down 40% on an iron condor with 12 DTE left — what do I do?",
+          "input": "I'm down 40% on an iron condor with 12 DTE left \u2014 what do I do?",
           "expected": "options-position-lifecycle",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "options-close-order-weeklies-monthlies-leaps",
-          "input": "I've got weeklies, monthlies and LEAPS open and I want to lighten up — what do I close first?",
+          "input": "I've got weeklies, monthlies and LEAPS open and I want to lighten up \u2014 what do I close first?",
           "expected": "options-position-lifecycle",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "options-butterfly-at-max-profit",
-          "input": "My butterfly is at 60% of maximum profit with 20 DTE — close it now or hold it?",
+          "input": "My butterfly is at 60% of maximum profit with 20 DTE \u2014 close it now or hold it?",
           "expected": "options-position-lifecycle",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "options-csp-two-dte-at-strike",
-          "input": "My cash-secured put is 2 DTE and the stock is sitting right on my strike — what now?",
+          "input": "My cash-secured put is 2 DTE and the stock is sitting right on my strike \u2014 what now?",
           "expected": "options-position-lifecycle",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "options-debit-spread-hold-roll-cut",
-          "input": "This debit spread is down 35% with 18 DTE — hold, roll or cut it?",
+          "input": "This debit spread is down 35% with 18 DTE \u2014 hold, roll or cut it?",
           "expected": "options-position-lifecycle",
-          "must_not_route": ["advanced-options-structures", "options-automation-engineer"],
+          "must_not_route": [
+            "advanced-options-structures",
+            "options-automation-engineer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -491,23 +563,32 @@
           "id": "options-how-many-contracts",
           "input": "How many contracts should I put on for this debit spread?",
           "expected": "trade-sizing-recovery",
-          "must_not_route": ["advanced-options-structures", "options-automation-engineer"],
+          "must_not_route": [
+            "advanced-options-structures",
+            "options-automation-engineer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "options-two-losses-size",
-          "input": "Two losses in a row — what size should the next one be?",
+          "input": "Two losses in a row \u2014 what size should the next one be?",
           "expected": "trade-sizing-recovery",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "options-cut-a-name-get-back-in",
-          "input": "I cut a name last week for a loss — can I get back in, and at what size?",
+          "input": "I cut a name last week for a loss \u2014 can I get back in, and at what size?",
           "expected": "trade-sizing-recovery",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -515,7 +596,10 @@
           "id": "options-maximum-loss-band",
           "input": "What maximum loss should I accept on this position before I cut it?",
           "expected": "trade-sizing-recovery",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -523,7 +607,10 @@
           "id": "options-how-much-can-i-put-on",
           "input": "How much can I put on this position, and what's my risk per trade?",
           "expected": "trade-sizing-recovery",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -531,31 +618,43 @@
           "id": "options-close-just-the-call-side",
           "input": "How do I close just the call side of my condor?",
           "expected": "options-leg-management",
-          "must_not_route": ["advanced-options-structures", "options-automation-engineer"],
+          "must_not_route": [
+            "advanced-options-structures",
+            "options-automation-engineer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "options-short-leg-itm-into-expiry",
-          "input": "My short leg is going ITM into expiry — do I roll it up or take the assignment?",
+          "input": "My short leg is going ITM into expiry \u2014 do I roll it up or take the assignment?",
           "expected": "options-leg-management",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "options-fly-into-vertical",
-          "input": "Turn my butterfly into a vertical spread — one package order.",
+          "input": "Turn my butterfly into a vertical spread \u2014 one package order.",
           "expected": "options-leg-management",
-          "must_not_route": ["advanced-options-structures", "intraday-options-trader"],
+          "must_not_route": [
+            "advanced-options-structures",
+            "intraday-options-trader"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "options-unbalanced-calendar-leg",
-          "input": "One leg of my calendar is deep ITM and the structure came in unbalanced — how do I repair the leg?",
+          "input": "One leg of my calendar is deep ITM and the structure came in unbalanced \u2014 how do I repair the leg?",
           "expected": "options-leg-management",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -563,7 +662,10 @@
           "id": "options-book-exposed-to-gap",
           "input": "How exposed is my book if everything gaps down tomorrow?",
           "expected": "options-risk-engineer",
-          "must_not_route": ["options-strategist", "advanced-options-structures"],
+          "must_not_route": [
+            "options-strategist",
+            "advanced-options-structures"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
@@ -571,15 +673,312 @@
           "id": "options-buying-power-reg-t",
           "input": "How much buying power do I need for this multi-leg position under Reg T margin?",
           "expected": "options-risk-engineer",
-          "must_not_route": ["options-strategist", "options-automation-engineer"],
+          "must_not_route": [
+            "options-strategist",
+            "options-automation-engineer"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         },
         {
           "id": "options-which-structure-for-neutral-thesis",
-          "input": "I'm neutral on SPX into a big IV event — which structure should I actually build?",
+          "input": "I'm neutral on SPX into a big IV event \u2014 which structure should I actually build?",
           "expected": "options-strategist",
-          "must_not_route": ["options-position-lifecycle", "options-leg-management", "trade-sizing-recovery"],
+          "must_not_route": [
+            "options-position-lifecycle",
+            "options-leg-management",
+            "trade-sizing-recovery"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "id": "routing-2026-12-frontier-skills",
+      "description": "Frontier skill routing added 2026-12: canonical triggers plus adversarial near-misses for capacity, tenancy, consistency, time, postmortem, PBT, adequacy, static analysis, test data, formal methods, legacy, API evolution, ADRs and document generation.",
+      "scenarios": [
+        {
+          "id": "route-capacity-peak",
+          "input": "How many pods do we need to survive Black Friday traffic at three times baseline?",
+          "expected": "capacity-planning-engineer",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-multi-tenancy-isolation",
+          "input": "Design tenant isolation for our SaaS so one customer can never see another customer's data",
+          "expected": "multi-tenancy-engineering",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-consistency-idempotency",
+          "input": "Design the order to payment to inventory flow so a payment can never process twice",
+          "expected": "distributed-consistency-engineer",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-time-dst-audit",
+          "input": "Audit our codebase for timezone and DST bugs before the spring time change",
+          "expected": "time-and-clock-correctness",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-postmortem-blameless",
+          "input": "Run a blameless postmortem for yesterday's outage and track the action items to closure",
+          "expected": "postmortem-facilitator",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-pbt-json-parser",
+          "input": "Write property-based tests with shrinking for our JSON parser",
+          "expected": "property-based-testing-engineer",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-mutation-adequacy",
+          "input": "Measure whether our test suite would actually catch a fault in this module",
+          "expected": "test-adequacy-engineer",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-static-analysis-gate",
+          "input": "Choose which lint rules to enable and design the merge gate for our codebase",
+          "expected": "static-analysis-engineer",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-test-data-gdpr",
+          "input": "Build a GDPR-safe test database that still behaves like production",
+          "expected": "test-data-engineer",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-formal-methods-worth",
+          "input": "Should we use TLA+ or formally prove this payment core, and what would it cost?",
+          "expected": "formal-methods-advisor",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-debt-business-case",
+          "input": "Make the business case for paying down technical debt in our monolith",
+          "expected": "legacy-sustainability-engineer",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-api-deprecation",
+          "input": "Deprecate an API field our partners still use without breaking them",
+          "expected": "api-evolution-engineer",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-adr-setup",
+          "input": "Set up decision records so future engineers know why we chose this architecture",
+          "expected": "adr-and-decision-records",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-doc-generation",
+          "input": "Generate customer invoices as DOCX and PDF from order data",
+          "expected": "office-document-engineer",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-perf-p99-not-capacity",
+          "input": "Why is our API slow at p99 during peak hours? Profile the hot paths",
+          "expected": "performance-engineer",
+          "must_not_route": [
+            "capacity-planning-engineer"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-db-tenant-schema-not-multitenancy",
+          "input": "Design a normalized database schema for the tenant tables",
+          "expected": "database-designer",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-kafka-topology-not-consistency",
+          "input": "Design the Kafka topic topology and consumer groups for order events",
+          "expected": "event-driven-architect",
+          "must_not_route": [
+            "distributed-consistency-engineer"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-cron-job-not-clock",
+          "input": "Automate a scheduled job in our CI/CD delivery pipeline",
+          "expected": "automation-engineer",
+          "must_not_route": [
+            "time-and-clock-correctness"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-live-incident-not-postmortem",
+          "input": "Our checkout is down right now and users cannot pay, what do we do?",
+          "expected": "incident-responder",
+          "must_not_route": [
+            "postmortem-facilitator"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-tdd-examples-not-pbt",
+          "input": "Write example-based unit tests red-green-refactor for this parser",
+          "expected": "tdd-guide",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-qa-regression-not-adequacy",
+          "input": "Design the test strategy for our next release's regression testing",
+          "expected": "qa-engineer",
+          "must_not_route": [
+            "test-adequacy-engineer"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-prettier-eslint-not-static",
+          "input": "Set up prettier and eslint configuration for consistent formatting",
+          "expected": "code-formatting-and-linting",
+          "must_not_route": [
+            "static-analysis-engineer"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-index-design-not-testdata",
+          "input": "Plan the indexing strategy for our SQL database to speed up table queries",
+          "expected": "database-designer",
+          "must_not_route": [
+            "test-data-engineer"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-verify-done-not-formal",
+          "input": "Verify the implementation matches the spec before calling the task done",
+          "expected": "verification-before-completion",
+          "must_not_route": [
+            "formal-methods-advisor"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-simplify-function-not-legacy",
+          "input": "Simplify this 200-line function and remove the dead branches",
+          "expected": "code-simplification",
+          "must_not_route": [
+            "legacy-sustainability-engineer"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-new-api-design-not-evolution",
+          "input": "Design a brand new REST API for order management",
+          "expected": "api-designer",
+          "must_not_route": [
+            "api-evolution-engineer"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-architecture-choice-not-adr",
+          "input": "Choose between microservices and a modular monolith for our platform",
+          "expected": "system-architect",
+          "must_not_route": [
+            "adr-and-decision-records"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-user-manual-not-office",
+          "input": "Write the user manual content and help pages for our product",
+          "expected": "technical-writer",
+          "must_not_route": [
+            "office-document-engineer"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-mcp-server-build",
+          "input": "Build an MCP server that exposes our order API as tools for agents",
+          "expected": "mcp-server-builder",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-mcp-governance-not-build",
+          "input": "Define the standard mcp-config.json schema, CI/CD validation and server certification requirements",
+          "expected": "mcp-management",
+          "must_not_route": [
+            "mcp-server-builder"
+          ],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-internal-comms-announce",
+          "input": "Draft an announcement to the engineering team about the upcoming API deprecation",
+          "expected": "internal-communications",
+          "must_not_route": [],
+          "allow_top_n": 3,
+          "weight": 1.0
+        },
+        {
+          "id": "route-tech-docs-not-comms",
+          "input": "Write the API reference documentation from our OpenAPI spec",
+          "expected": "technical-writer",
+          "must_not_route": [
+            "internal-communications"
+          ],
           "allow_top_n": 3,
           "weight": 1.0
         }

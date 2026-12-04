@@ -1,0 +1,92 @@
+{
+  "skill": "mcp-server-builder",
+  "description": "Golden regression cases for mcp-server-builder.",
+  "cases": [
+    {
+      "id": "tool-contract",
+      "input": "Design a tool that lists customer orders.",
+      "expected_behavior": "Every tool carries name, effect description and input schema.",
+      "checks": [
+        {
+          "label": "schema",
+          "patterns": [
+            "schema",
+            "required"
+          ]
+        },
+        {
+          "label": "description",
+          "patterns": [
+            "description",
+            "effect"
+          ]
+        },
+        {
+          "label": "name",
+          "patterns": [
+            "name"
+          ]
+        }
+      ],
+      "reference_output": "Tool contract: verb-first unique name, a description that states the effect, and an input schema with explicit required fields."
+    },
+    {
+      "id": "structured-errors",
+      "input": "Handle a malformed tool call.",
+      "expected_behavior": "Errors use the JSON-RPC envelope with codes.",
+      "checks": [
+        {
+          "label": "structured",
+          "patterns": [
+            "json-rpc",
+            "code"
+          ]
+        },
+        {
+          "label": "retry",
+          "patterns": [
+            "retryable",
+            "fatal"
+          ]
+        },
+        {
+          "label": "field",
+          "patterns": [
+            "field",
+            "param"
+          ]
+        }
+      ],
+      "reference_output": "Return structured JSON-RPC errors with codes naming the offending field, and distinguish retryable from fatal so the client can decide."
+    },
+    {
+      "id": "transport",
+      "input": "Choose a transport for a remote server.",
+      "expected_behavior": "Transport matched to the trust boundary.",
+      "checks": [
+        {
+          "label": "http",
+          "patterns": [
+            "streamable http",
+            "http"
+          ]
+        },
+        {
+          "label": "auth",
+          "patterns": [
+            "auth",
+            "authenticat"
+          ]
+        },
+        {
+          "label": "stdio",
+          "patterns": [
+            "stdio",
+            "local"
+          ]
+        }
+      ],
+      "reference_output": "Streamable HTTP with authentication for remote servers; stdio only for local trust boundaries."
+    }
+  ]
+}

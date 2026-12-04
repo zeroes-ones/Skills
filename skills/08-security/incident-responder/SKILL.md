@@ -23,7 +23,7 @@ type: security
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 7400
 chain:
   examples:
   - skills/08-security/incident-responder/examples/backtest
@@ -60,6 +60,8 @@ chain:
   - code-reviewer
   - devops-engineer
   - security-engineer
+  - postmortem-facilitator
+
 workflow:
   artifacts:
     inputs: [incident-context]

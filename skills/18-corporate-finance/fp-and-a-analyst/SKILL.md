@@ -20,7 +20,7 @@ type: corporate-finance
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 3420
+token_budget: 4800
 chain:
   examples:
   - skills/18-corporate-finance/fp-and-a-analyst/examples/backtest

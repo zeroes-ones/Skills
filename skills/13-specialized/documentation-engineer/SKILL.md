@@ -22,7 +22,7 @@ type: specialized
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 6500
 chain:
   consumes_from:
   - using-agent-skills
@@ -31,6 +31,8 @@ chain:
   - devrel-advocate
   - hardware-architect
   - technical-writer
+  - adr-and-decision-records
+  - office-document-engineer
   feeds_into:
   - writing-great-skills
   - teach
@@ -38,6 +40,7 @@ chain:
   - backend-developer
   - devrel-advocate
   - technical-writer
+
 workflow:
   artifacts:
     inputs: [docs-source]

@@ -25,7 +25,7 @@ type: growth
 status: stable
 version: 1.0.0
 updated: 2026-07-28
-token_budget: 3000
+token_budget: 6700
 chain:
   consumes_from:
   - seo-specialist

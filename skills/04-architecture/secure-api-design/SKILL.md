@@ -33,14 +33,16 @@ tags:
 token_budget: 4500
 chain:
   consumes_from:
-    - api-designer
-    - security-reviewer
-    - library-linkage-architect
+  - api-designer
+  - security-reviewer
+  - library-linkage-architect
+  - multi-tenancy-engineering
   feeds_into:
-    - system-design-interview-prep
-    - backend-developer
-    - security-reviewer
-    - plugin-ecosystem-architect
+  - system-design-interview-prep
+  - backend-developer
+  - security-reviewer
+  - plugin-ecosystem-architect
+
 workflow:
   artifacts:
     inputs: [api-design]

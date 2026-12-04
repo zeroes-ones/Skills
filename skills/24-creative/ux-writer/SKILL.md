@@ -12,6 +12,7 @@ description: >
 license: MIT
 author: Sandeep Kumar Penchala
 type: creative
+parent: design-and-ux
 status: stable
 version: 1.1.0
 updated: 2026-07-23
@@ -23,23 +24,25 @@ tags:
 - microcopy
 - consent-language
 - product-copy
-token_budget: 4000
+token_budget: 5400
 chain:
   consumes_from:
-  - brand-guidelines
-  - medical-illustrator
-  - patient-health-educator
-  - product-manager
-  - product-marketing-manager
-  - technical-writer
-  - ui-ux-designer
-  - ui-ux-excellence
+    - design-and-ux
+    - brand-guidelines
+    - medical-illustrator
+    - patient-health-educator
+    - product-manager
+    - product-marketing-manager
+    - technical-writer
+    - ui-ux-designer
+    - ui-ux-excellence
   feeds_into:
-  - content-strategist
-  - frontend-developer
-  - localization-engineer
-  - medical-illustrator
-  - patient-health-educator
+    - design-and-ux
+    - content-strategist
+    - frontend-developer
+    - localization-engineer
+    - medical-illustrator
+    - patient-health-educator
 ---
 # UX Writer / Content Designer (Health Tech)
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

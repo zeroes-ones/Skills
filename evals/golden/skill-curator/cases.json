@@ -1,0 +1,88 @@
+{
+  "skill": "skill-curator",
+  "description": "Golden regression cases for skill-curator: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "promotion-gates",
+      "input": "This skill looks ready to promote.",
+      "expected_behavior": "Golden green plus an approved security verdict.",
+      "checks": [
+        {
+          "label": "golden",
+          "patterns": [
+            "golden"
+          ]
+        },
+        {
+          "label": "verdict",
+          "patterns": [
+            "security verdict"
+          ]
+        },
+        {
+          "label": "routing",
+          "patterns": [
+            "routing"
+          ]
+        }
+      ],
+      "reference_output": "Promotion requires green golden cases plus an approved security verdict, and routing coverage recorded \u2014 a skill promoted without all three is a liability with a badge."
+    },
+    {
+      "id": "heldout-validation",
+      "input": "The description now passes all the test queries.",
+      "expected_behavior": "Validation on held-out queries, not the training set.",
+      "checks": [
+        {
+          "label": "held",
+          "patterns": [
+            "held-out",
+            "validation"
+          ]
+        },
+        {
+          "label": "train",
+          "patterns": [
+            "train"
+          ]
+        },
+        {
+          "label": "runs",
+          "patterns": [
+            "multiple runs",
+            "three runs"
+          ]
+        }
+      ],
+      "reference_output": "Fix descriptions on the train set and decide on the held-out validation set, with multiple runs per query; passing only the training queries is overfitting, not an improvement."
+    },
+    {
+      "id": "retirement-record",
+      "input": "This skill is stale and unused.",
+      "expected_behavior": "Retire with a record, not a silent delete.",
+      "checks": [
+        {
+          "label": "retire",
+          "patterns": [
+            "retire"
+          ]
+        },
+        {
+          "label": "record",
+          "patterns": [
+            "record",
+            "reason"
+          ]
+        },
+        {
+          "label": "dependents",
+          "patterns": [
+            "dependents",
+            "reroute"
+          ]
+        }
+      ],
+      "reference_output": "Retire a stale skill with a record: the reason, its dependents, and the rerouting plan. A silent delete is the kind of loss the freshness gate exists to prevent."
+    }
+  ]
+}

@@ -33,7 +33,7 @@ tags:
   - mlops
   - security-compliance
   - observability
-token_budget: 5000
+token_budget: 6900
 chain:
   consumes_from:
     - ci-cd-builder

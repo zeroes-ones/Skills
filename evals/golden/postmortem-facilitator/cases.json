@@ -1,0 +1,89 @@
+{
+  "skill": "postmortem-facilitator",
+  "description": "Golden regression cases for postmortem-facilitator: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "blameless",
+      "input": "Facilitate a review after a serious incident.",
+      "expected_behavior": "Blameless separation of triggering event and contributing factors.",
+      "checks": [
+        {
+          "label": "blameless",
+          "patterns": [
+            "blameless",
+            "system"
+          ]
+        },
+        {
+          "label": "triggering",
+          "patterns": [
+            "trigger"
+          ]
+        },
+        {
+          "label": "contributing",
+          "patterns": [
+            "contribut"
+          ]
+        }
+      ],
+      "reference_output": "Blameless ground rules: separate the triggering event from contributing factors and blame systems, not people."
+    },
+    {
+      "id": "action-items",
+      "input": "Write follow-ups from an incident review.",
+      "expected_behavior": "Action items with owner, due date and closure criterion.",
+      "checks": [
+        {
+          "label": "owner",
+          "patterns": [
+            "owner"
+          ]
+        },
+        {
+          "label": "due date",
+          "patterns": [
+            "due",
+            "date"
+          ]
+        },
+        {
+          "label": "closure",
+          "patterns": [
+            "closure",
+            "criterion"
+          ]
+        }
+      ],
+      "reference_output": "Every action item has an owner, a due date and a closure criterion; keep the list to five items."
+    },
+    {
+      "id": "prevention",
+      "input": "Turn an incident into prevention.",
+      "expected_behavior": "Each factor maps to a durable prevention.",
+      "checks": [
+        {
+          "label": "prevention",
+          "patterns": [
+            "prevention"
+          ]
+        },
+        {
+          "label": "signal",
+          "patterns": [
+            "signal",
+            "alert"
+          ]
+        },
+        {
+          "label": "artefact",
+          "patterns": [
+            "test",
+            "runbook"
+          ]
+        }
+      ],
+      "reference_output": "Each contributing factor maps to a prevention: a signal or alert, a test, or a runbook change that would have caught or slowed the incident."
+    }
+  ]
+}

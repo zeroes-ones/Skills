@@ -117,7 +117,7 @@ Everything below is arithmetic on that identity. The skill does **not** claim an
 
 ---
 
-## Ground Rules
+## Ground Rules — Read Before Anything Else
 
 | # | Mechanical Trigger | Violation Response |
 |---|---|---|

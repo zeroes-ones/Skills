@@ -40,6 +40,7 @@ chain:
     - fundamental-analyst
     - algorithmic-trader
     - market-data-engineer
+    - trading-desk-sheets
     - macro-strategist
     - trade-performance-analyst
     - futures-trader

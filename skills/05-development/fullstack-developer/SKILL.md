@@ -21,7 +21,7 @@ tags:
 - api-integration
 - authentication
 - postgresql
-token_budget: 4000
+token_budget: 5300
 chain:
   examples:
   - skills/05-development/fullstack-developer/examples/backtest

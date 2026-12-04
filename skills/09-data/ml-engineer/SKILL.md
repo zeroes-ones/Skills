@@ -28,7 +28,7 @@ tags:
   - xgboost
   - pytorch
   - sklearn
-token_budget: 5000
+token_budget: 7200
 chain:
   consumes_from:
     - data-governance-officer

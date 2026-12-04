@@ -38,7 +38,7 @@ chain:
     - cross-skill-communication
     - technical-writer
     - documentation-engineer
-  feeds_into: [cross-skill-communication, dynamic-skill-creator]
+  feeds_into: [cross-skill-communication, dynamic-skill-creator, skill-security-reviewer, skill-curator]
   alternatives: []
 
 workflow:

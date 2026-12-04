@@ -31,7 +31,7 @@ tags:
   - universal-design
   - section-508
   - social-impact
-token_budget: 5000
+token_budget: 8300
 chain:
   consumes_from:
     - accessibility-auditor

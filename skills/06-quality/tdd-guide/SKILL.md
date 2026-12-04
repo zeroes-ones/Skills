@@ -1,11 +1,6 @@
 ---
 name: tdd-guide
-description: >
-  Use when adopting test-driven development practices, writing tests-first for new
-  features, improving test quality through mutation testing, or introducing TDD to
-  a team. Handles red-green-refactor cycles, property-based testing, outside-in TDD
-  patterns, and coverage analysis. Do NOT use for general QA strategy, test automation
-  framework setup, performance testing, or e2e test authoring without TDD workflow.
+description: "> Use when adopting test-driven development practices, writing unit tests test-first for new features, improving test quality through mutation testing, or introducing TDD to a team. Handles red-green-refactor cycles, property-based testing, outside-in TDD patterns, and coverage analysis. Do NOT use for general QA strategy, test automation framework setup, performance testing, or e2e test authoring without TDD workflow."
 author: Sandeep Kumar Penchala
 license: MIT
 type: quality
@@ -19,7 +14,7 @@ tags:
 - property-based-testing
 - red-green-refactor
 - coverage
-token_budget: 3800
+token_budget: 5200
 chain:
   consumes_from:
   - verifier-design
@@ -43,6 +38,8 @@ chain:
   - fullstack-developer
   - mobile-developer
   - qa-engineer
+  - property-based-testing-engineer
+
 ---
 # TDD Guide
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

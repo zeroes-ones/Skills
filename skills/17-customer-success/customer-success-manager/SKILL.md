@@ -20,7 +20,7 @@ type: customer-success
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 3480
+token_budget: 5400
 chain:
   consumes_from:
     - customer-onboarding-specialist

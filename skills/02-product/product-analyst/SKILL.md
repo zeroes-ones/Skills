@@ -17,7 +17,7 @@ type: product
 status: stable
 version: 1.0.0
 updated: 2026-07-24
-token_budget: 4000
+token_budget: 6100
 chain:
   examples:
   - skills/02-product/product-analyst/examples/backtest

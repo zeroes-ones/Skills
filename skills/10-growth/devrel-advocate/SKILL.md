@@ -20,7 +20,7 @@ type: growth
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 8100
 chain:
   consumes_from:
   - backend-developer

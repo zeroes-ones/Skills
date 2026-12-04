@@ -1,0 +1,96 @@
+{
+  "skill": "distributed-consistency-engineer",
+  "description": "Golden regression cases for distributed-consistency-engineer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "idempotency",
+      "input": "Prevent duplicate processing when a payment call retries.",
+      "expected_behavior": "Idempotency keys with replay semantics.",
+      "checks": [
+        {
+          "label": "key",
+          "patterns": [
+            "idempotency",
+            "key"
+          ]
+        },
+        {
+          "label": "replay",
+          "patterns": [
+            "replay",
+            "stored"
+          ]
+        },
+        {
+          "label": "no reprocess",
+          "patterns": [
+            "reprocess",
+            "retry"
+          ]
+        }
+      ],
+      "reference_output": "Client-minted idempotency key stored with the response; the same key on retry replays the stored response and never reprocesses the operation."
+    },
+    {
+      "id": "saga",
+      "input": "Design an order-to-payment flow across two services.",
+      "expected_behavior": "A saga with a pre-written compensation per step.",
+      "checks": [
+        {
+          "label": "saga",
+          "patterns": [
+            "saga"
+          ]
+        },
+        {
+          "label": "compensation",
+          "patterns": [
+            "compensat"
+          ]
+        },
+        {
+          "label": "per step",
+          "patterns": [
+            "step",
+            "reverse"
+          ]
+        }
+      ],
+      "reference_output": "Use a saga: write the compensation for every step before the happy path ships; compensations run in reverse order for completed steps only."
+    },
+    {
+      "id": "consistency-model",
+      "input": "Decide consistency per data flow.",
+      "expected_behavior": "Models chosen per flow with a staleness budget for eventual paths.",
+      "checks": [
+        {
+          "label": "strong",
+          "patterns": [
+            "strong"
+          ]
+        },
+        {
+          "label": "eventual",
+          "patterns": [
+            "eventual"
+          ]
+        },
+        {
+          "label": "read-your-writes",
+          "patterns": [
+            "read-your-writes",
+            "writes"
+          ]
+        },
+        {
+          "label": "budget",
+          "patterns": [
+            "budget",
+            "reconciliation"
+          ]
+        }
+      ],
+      "reference_output": "Strong consistency for money, read-your-writes for user-facing state, eventual only with a stated staleness budget and a reconciliation job."
+    }
+  ]
+}

@@ -35,7 +35,7 @@ tags:
   - deterministic-calculator
   - holding-period
   - marginal-edge
-token_budget: 4500
+token_budget: 6700
 chain:
   examples:
   - skills/14-finance/timeframe-performance-statistics/examples/logs
@@ -98,7 +98,7 @@ The honest answer is usually uncomfortable: **more periods is not more informati
 
 ---
 
-## Ground Rules
+## Ground Rules — Read Before Anything Else
 
 **These are gates, not advice. Each has a mechanical trigger and a fixed response.**
 

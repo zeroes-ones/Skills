@@ -397,6 +397,8 @@ A cache design where every cached item declares an invalidation event (or a writ
 - One global hit-rate number
 - No one knows what happens on a full cache flush
 
+<!-- DEEP: 10+min -->
+
 ## Verification
 
 Run this sequence. Do not proceed past a failure.

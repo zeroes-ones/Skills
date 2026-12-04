@@ -7,7 +7,7 @@ description: >
   calendar coordination, go/no-go decision frameworks, feature flag management,
   rollback planning, semantic versioning, and automated release notes generation.
   Do NOT use for CI/CD pipeline implementation, infrastructure provisioning, or
-  incident response.
+  incident response. planning zero-downtime canary deployments with automated rollback.
 license: MIT
 tags:
 - release
@@ -23,7 +23,7 @@ type: devops
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 6000
 chain:
   consumes_from:
   - verifier-design

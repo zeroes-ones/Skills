@@ -20,7 +20,7 @@ type: architecture
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 6000
 chain:
   examples:
   - skills/04-architecture/system-architect/examples/backtest
@@ -91,6 +91,9 @@ chain:
   - caching-architect
   - verification-independence-engineer
   - implementation-planner
+  - multi-tenancy-engineering
+  - adr-and-decision-records
+
 workflow:
   artifacts:
     inputs: [requirements, non-functional-requirements]

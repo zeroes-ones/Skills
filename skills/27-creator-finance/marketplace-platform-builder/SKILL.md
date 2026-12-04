@@ -31,7 +31,7 @@ tags:
   - booking
   - payments
   - financial-freedom
-token_budget: 5000
+token_budget: 8300
 chain:
   consumes_from:
     - api-designer

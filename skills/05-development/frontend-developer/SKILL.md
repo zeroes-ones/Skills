@@ -22,7 +22,7 @@ tags:
 - ssr
 - web-vitals
 - accessibility
-token_budget: 4000
+token_budget: 5600
 chain:
   examples:
   - skills/05-development/frontend-developer/examples/backtest

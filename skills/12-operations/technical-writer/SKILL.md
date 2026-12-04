@@ -21,7 +21,7 @@ type: operations
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 8500
 chain:
   consumes_from:
   - using-agent-skills
@@ -39,6 +39,9 @@ chain:
   - documentation-engineer
   - ux-writer
   - document-specialist
+  - office-document-engineer
+  - internal-communications
+
 ---
 # Technical Writer
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

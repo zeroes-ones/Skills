@@ -25,7 +25,7 @@ tags:
   - time-boxed
   - spike
   - isolation
-token_budget: 3500
+token_budget: 5000
 chain:
   consumes_from:
     - using-agent-skills

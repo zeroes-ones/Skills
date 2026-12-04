@@ -15,6 +15,7 @@ description: >
 license: MIT
 author: Sandeep Kumar Penchala
 type: design
+parent: design-and-ux
 status: stable
 version: 1.0.0
 updated: 2026-09-13
@@ -36,6 +37,7 @@ chain:
   examples:
     - skills/03-design/inclusive-design-engineer/examples/backtest
   consumes_from:
+    - design-and-ux
     - accessibility-auditor
     - ui-ux-designer
     - ui-ux-excellence
@@ -43,6 +45,7 @@ chain:
     - platform-hig-architect
     - design-system-architect
   feeds_into:
+    - design-and-ux
     - accessibility-auditor
     - accessibility-testing
     - frontend-developer
@@ -156,6 +159,8 @@ And the expert insists on the guard. A fixed defect with no regression guard is 
 - **A high-contrast user preference may legitimately override brand colour entirely.** The preference exists because the brand palette does not work for that user; honouring it is correct, not a brand violation.
 - **A time-limited legal remediation may fix the highest-severity findings first** and defer the rest with dates. That is triage, not completion; say so explicitly rather than implying the work is finished.
 - **A third-party widget may be unremediable.** Wrapping or replacing it is the answer; claiming it is accessible is not. State the limitation.
+
+<!-- DEEP: 10+min — drills below are the full practice progression -->
 
 ## Deliberate Practice **(STANDARD)**
 

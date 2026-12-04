@@ -1,10 +1,6 @@
 ---
 name: accessibility-auditor
-description: 'Use when auditing digital products for WCAG 2.2 compliance, testing with assistive technologies, evaluating semantic HTML, or assessing legal exposure under ADA, Section 508, or EN 301 549.
-  Handles automated auditing (axe-core, pa11y, Lighthouse), screen reader testing (VoiceOver, NVDA, JAWS), focus management audits, accessible forms validation, and remediation prioritization. Do NOT use
-  for implementing accessibility fixes, general UI design, or non-digital accessibility consulting.
-
-  '
+description: '''Use when running manual accessibility audits of digital products for WCAG 2.2 AA compliance, testing with assistive technologies, evaluating semantic HTML, or assessing legal exposure under ADA, Section 508, or EN 301 549. Handles automated auditing (axe-core, pa11y, Lighthouse), screen reader testing (VoiceOver, NVDA, JAWS), focus management audits, accessible forms validation, and remediation prioritization. Do NOT use for implementing accessibility fixes, general UI design, or non-digital accessibility consulting. '''
 license: MIT
 allowed-tools: Read Grep Glob
 tags:
@@ -18,44 +14,47 @@ tags:
 - section-508
 author: Sandeep Kumar Penchala
 type: design
+parent: design-and-ux
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 9200
 chain:
   examples:
   - skills/03-design/accessibility-auditor/examples/backtest
   consumes_from:
-  - using-agent-skills
-  - skill-levels
-  - access-tech-developer
-  - accessibility-testing
-  - apple-hig-expert
-  - frontend-developer
-  - material-design-expert
-  - ui-ux-designer
-  - browser-testing-with-devtools
-  - platform-hig-architect
-  - inclusive-design-engineer
-  - design-system-architect
+    - design-and-ux
+    - using-agent-skills
+    - skill-levels
+    - access-tech-developer
+    - accessibility-testing
+    - apple-hig-expert
+    - frontend-developer
+    - material-design-expert
+    - ui-ux-designer
+    - browser-testing-with-devtools
+    - platform-hig-architect
+    - inclusive-design-engineer
+    - design-system-architect
   feeds_into:
-  - healthcare-ui-designer
-  - game-ui-designer
-  - fintech-ui-designer
-  - educational-game-developer
-  - education-access-developer
-  - civic-tech-developer
-  - android-developer
-  - access-tech-developer
-  - accessibility-testing
-  - apple-hig-expert
-  - browser-testing-with-devtools
-  - frontend-developer
-  - legal-advisor
-  - material-design-expert
-  - qa-engineer
-  - ui-ux-designer
-  - inclusive-design-engineer
+    - design-and-ux
+    - healthcare-ui-designer
+    - game-ui-designer
+    - fintech-ui-designer
+    - educational-game-developer
+    - education-access-developer
+    - civic-tech-developer
+    - android-developer
+    - access-tech-developer
+    - accessibility-testing
+    - apple-hig-expert
+    - browser-testing-with-devtools
+    - frontend-developer
+    - legal-advisor
+    - material-design-expert
+    - qa-engineer
+    - ui-ux-designer
+    - inclusive-design-engineer
 workflow:
   artifacts:
     inputs: [design-assets]

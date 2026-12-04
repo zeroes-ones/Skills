@@ -32,7 +32,7 @@ status: stable
 version: 1.0.0
 released: 2025-06-23
 updated: 2026-07-24
-token_budget: 4500
+token_budget: 6000
 chain:
   consumes_from:
     - ci-cd-builder
@@ -43,15 +43,16 @@ chain:
     - legal-advisor
     - incident-responder
   feeds_into:
-    - backend-developer
-    - ci-cd-builder
-    - compliance-officer
-    - cto-advisor
-    - devops-engineer
-    - incident-responder
-    - security-engineer
-    - security-reviewer
-    - system-architect
+  - skill-security-reviewer
+  - backend-developer
+  - ci-cd-builder
+  - compliance-officer
+  - cto-advisor
+  - devops-engineer
+  - incident-responder
+  - security-engineer
+  - security-reviewer
+  - system-architect
 ---
 # Supply Chain Security Engineer
 

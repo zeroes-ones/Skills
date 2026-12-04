@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "infrastructure-as-code-engineer",
+  "description": "Per-skill evaluation for infrastructure-as-code-engineer \u2014 trigger routing and core behaviour. Golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Route a request about provisioning or changing cloud infrastructure through code to the right skill.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        {
+          "type": "skill_activated",
+          "skill": "infrastructure-as-code-engineer"
+        },
+        {
+          "type": "output_contains",
+          "patterns": [
+            "infrastructure-as-code-engineer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Route a request about designing container orchestration internals (routes to docker-kubernetes) without activating this skill.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        {
+          "type": "skill_not_activated",
+          "skill": "infrastructure-as-code-engineer"
+        }
+      ]
+    }
+  ]
+}

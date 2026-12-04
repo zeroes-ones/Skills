@@ -23,7 +23,7 @@ tags:
 - patient-safety
 - medical-misinformation
 - health-emergency
-token_budget: 4000
+token_budget: 5200
 chain:
   consumes_from:
   - community-operations-manager

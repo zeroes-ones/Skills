@@ -1,0 +1,95 @@
+{
+  "skill": "adr-and-decision-records",
+  "description": "Golden regression cases for adr-and-decision-records: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "record-shape",
+      "input": "Record a significant architecture decision.",
+      "expected_behavior": "Context, decision, alternatives and consequences.",
+      "checks": [
+        {
+          "label": "context",
+          "patterns": [
+            "context"
+          ]
+        },
+        {
+          "label": "decision",
+          "patterns": [
+            "decision"
+          ]
+        },
+        {
+          "label": "alternative",
+          "patterns": [
+            "alternative",
+            "rejected"
+          ]
+        },
+        {
+          "label": "consequence",
+          "patterns": [
+            "consequence"
+          ]
+        }
+      ],
+      "reference_output": "Every ADR carries context, the decision, at least one rejected alternative with its trade-off, and the consequences of the choice."
+    },
+    {
+      "id": "supersession",
+      "input": "Change a decision recorded last year.",
+      "expected_behavior": "Supersession, never edits.",
+      "checks": [
+        {
+          "label": "supersed",
+          "patterns": [
+            "supersed"
+          ]
+        },
+        {
+          "label": "status",
+          "patterns": [
+            "status"
+          ]
+        },
+        {
+          "label": "immutable",
+          "patterns": [
+            "immutable",
+            "edit"
+          ]
+        }
+      ],
+      "reference_output": "ADRs are immutable; the new decision is a superseding record with its own status, and the old ADR's status points to its successor."
+    },
+    {
+      "id": "archaeology",
+      "input": "Recover why an inherited system works the way it does.",
+      "expected_behavior": "Honest reconstruction with labelled gaps.",
+      "checks": [
+        {
+          "label": "why",
+          "patterns": [
+            "why",
+            "rationale"
+          ]
+        },
+        {
+          "label": "reconstruct",
+          "patterns": [
+            "reconstruct",
+            "git"
+          ]
+        },
+        {
+          "label": "labelled",
+          "patterns": [
+            "label",
+            "gap"
+          ]
+        }
+      ],
+      "reference_output": "Reconstruct the rationale from git history, tickets and interviews; label the reconstruction and state the gaps honestly."
+    }
+  ]
+}

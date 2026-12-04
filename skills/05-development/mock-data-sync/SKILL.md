@@ -1,5 +1,6 @@
 ---
 version: 1.0.0
+updated: 2026-09-14
 status: stable
 type: development
 name: mock-data-sync

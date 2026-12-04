@@ -159,6 +159,8 @@ And the expert knows that a boundary is a commitment. Every crossing point is a 
 - **A first-party boundary between two modules you control may relax the error contract** where both sides are built together and the failure is genuinely impossible. Say why it cannot fail; do not simply omit the check.
 - **A prototype may use a serialising boundary throughout** to move quickly, with a recorded intention to replace it. Break R2 by naming the prototype, not by pretending the cost does not exist.
 
+<!-- DEEP: 10+min — drills below are the full practice progression -->
+
 ## Deliberate Practice **(STANDARD)**
 
 ```mermaid

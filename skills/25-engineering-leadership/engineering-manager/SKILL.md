@@ -38,6 +38,7 @@ chain:
   - product-manager
   - recruiting
   - scrum-master
+  - internal-communications
   feeds_into:
   - engineering-leadership-interview-prep
   - backend-developer
@@ -48,6 +49,7 @@ chain:
   - scrum-master
   - staff-engineer
   - technical-program-manager
+
 ---
 # Engineering Manager
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

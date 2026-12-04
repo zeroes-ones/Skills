@@ -19,7 +19,7 @@ tags:
   - code-review
   - safety-critical
   - defect-prevention
-token_budget: 4800
+token_budget: 8900
 chain:
   consumes_from:
     - using-agent-skills

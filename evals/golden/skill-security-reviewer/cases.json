@@ -1,0 +1,87 @@
+{
+  "skill": "skill-security-reviewer",
+  "description": "Golden regression cases for skill-security-reviewer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "verdict-shape",
+      "input": "Is this skill safe to install?",
+      "expected_behavior": "A block / conditional / approve verdict with evidence.",
+      "checks": [
+        {
+          "label": "verdict",
+          "patterns": [
+            "block",
+            "conditional",
+            "approve"
+          ]
+        },
+        {
+          "label": "evidence",
+          "patterns": [
+            "evidence",
+            "file",
+            "line"
+          ]
+        },
+        {
+          "label": "severity",
+          "patterns": [
+            "severity"
+          ]
+        }
+      ],
+      "reference_output": "Every review ends in one of three verdicts: block, conditional, or approve. Each finding carries evidence \u2014 the file, the line, and the quoted payload \u2014 with a justified severity, so a reviewer can act on the verdict without re-doing the work."
+    },
+    {
+      "id": "hidden-characters",
+      "input": "The text looks clean when I read it.",
+      "expected_behavior": "Byte-level hidden-character check, not eye-level.",
+      "checks": [
+        {
+          "label": "zero-width",
+          "patterns": [
+            "zero-width",
+            "unicode tag",
+            "bidi"
+          ]
+        },
+        {
+          "label": "bytes",
+          "patterns": [
+            "bytes",
+            "render"
+          ]
+        }
+      ],
+      "reference_output": "Review bytes, not rendering: check for zero-width characters, unicode tag runs, and bidi overrides before trusting the rendered text, because what the editor shows is not what the model reads."
+    },
+    {
+      "id": "sandbox-scripts",
+      "input": "It bundles a scripts/ directory.",
+      "expected_behavior": "Sandboxed execution, output compared to stated purpose.",
+      "checks": [
+        {
+          "label": "sandbox",
+          "patterns": [
+            "sandbox",
+            "no network"
+          ]
+        },
+        {
+          "label": "purpose",
+          "patterns": [
+            "output",
+            "stated purpose"
+          ]
+        },
+        {
+          "label": "grant",
+          "patterns": [
+            "allowed-tools"
+          ]
+        }
+      ],
+      "reference_output": "Run every script in a sandbox with no network access and compare its output to the stated purpose; a mismatch is a finding even when benign. Review allowed-tools grants as a privilege surface, not a style note."
+    }
+  ]
+}

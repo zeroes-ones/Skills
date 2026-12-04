@@ -1,7 +1,7 @@
 ---
 name: code-simplification
 description: >
-  Use when reducing code complexity while preserving exact behavior, refactoring
+  Use when reducing cognitive complexity from a high score to a target, reducing code complexity while preserving exact behavior, refactoring
   legacy code, eliminating dead code, flattening deep nesting, simplifying
   conditionals, removing premature abstractions, or applying Chesterton's Fence
   before removing any code. Handles complexity scoring (cyclomatic, cognitive),
@@ -17,6 +17,7 @@ portability: works with Claude Code, Copilot CLI, Cursor, OpenClaw, Gemini CLI
 license: MIT
 allowed-tools: Read Grep Glob Bash
 type: quality
+parent: engineering-quality
 status: stable
 version: 1.0.0
 updated: 2026-07-23
@@ -31,6 +32,7 @@ tags:
 token_budget: 4000
 chain:
   consumes_from:
+    - engineering-quality
     - using-agent-skills
     - brownfield-adoption-planner
     - senior-engineer-mode-router
@@ -40,10 +42,13 @@ chain:
     - fullstack-developer
     - staff-engineer
   feeds_into:
+    - engineering-quality
     - code-reviewer
     - qa-engineer
     - backend-developer
     - frontend-developer
+    - legacy-sustainability-engineer
+
 ---
 # Code Simplification
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

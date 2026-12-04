@@ -447,6 +447,8 @@ Before an efficiency claim is made: confirm the ambient floor is measured; a bud
 - Related: `context-engineering`, `token-efficiency`, `cost-accounting`, `agent-memory-architect`, `agentic-complexity-ladder`
 
 <!-- STANDARD: 3min -->
+<!-- DEEP: 10+min -->
+
 ## Failure Modes and Known Limitations **(STANDARD)**
 
 | Failure mode | Signal | Mitigation |

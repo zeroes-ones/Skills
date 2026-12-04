@@ -20,7 +20,7 @@ status: stable
 version: 1.0.0
 updated: 2026-07-23
 tags: [security, ai, llm, prompt-injection, red-teaming, owasp]
-token_budget: 4500
+token_budget: 8000
 chain:
   consumes_from:
     - applying-llm-guardrails

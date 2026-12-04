@@ -36,7 +36,7 @@ token_budget: 4000
 chain:
   examples:
   - skills/14-finance/equity-tax-lot-and-exit-management/examples/backtest
-  consumes_from: []
+  consumes_from: [equity-risk-and-capital-engineer]
   feeds_into: [equity-position-lifecycle]
 ---
 
@@ -379,7 +379,7 @@ The FIFO default consumes **L1** and books **$1,666 cost** `[COMPUTED]`; selling
 
 ## Error Decoder
 
-| Symptom | Root cause | Fix | Lesson |
+| Symptom | Root Cause | Fix | Lesson |
 |---|---|---|---|
 | The 1099-B reports a gain the holder never intended to realize | The broker's default relief consumed the oldest, lowest-basis lot; nobody chose it | Re-derive the intended lots, check whether a correction is permitted, and change the standing election | The default is a decision; if you did not make it, someone else did |
 | A harvested loss vanished at tax time | A purchase of the same security inside the 61-day box — often a dividend reinvestment or a purchase in another account | Recompute the allowed loss share, add the disallowed amount to the replacement basis, and record the inherited holding period | The wash-sale window looks backwards as well as forwards, and across accounts |

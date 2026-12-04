@@ -23,7 +23,7 @@ type: security
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 2835
+token_budget: 5700
 chain:
   examples:
   - skills/08-security/security-engineer/examples/backtest
@@ -51,42 +51,43 @@ chain:
     - security-reviewer
     - system-architect
   feeds_into:
-    - threat-intelligence
-    - supply-chain-security
-    - healthcare-security
-    - dependency-governance
-    - data-security
-    - cloud-security
-    - appsec-engineer
-    - vulnerability-management
-    - smart-contract-auditor
-    - privacy-engineering
-    - offensive-security
-    - mcp-management
-    - marketplace-platform-builder
-    - fintech-app-developer
-    - financial-security
-    - cryptography
-    - cryptographic-engineer
-    - community-organizing-tech
-    - civic-tech-developer
-    - applying-llm-guardrails
-    - ai-security
-    - automation-engineer
-    - backend-developer
-    - ci-cd-builder
-    - cloud-architect
-    - compliance-officer
-    - cto-advisor
-    - devops-engineer
-    - firmware-developer
-    - hipaa-technical-implementation
-    - incident-responder
-    - networking-engineer
-    - privacy-engineer
-    - security-reviewer
-    - system-architect
-    - trust-safety-engineer
+  - skill-security-reviewer
+  - threat-intelligence
+  - supply-chain-security
+  - healthcare-security
+  - dependency-governance
+  - data-security
+  - cloud-security
+  - appsec-engineer
+  - vulnerability-management
+  - smart-contract-auditor
+  - privacy-engineering
+  - offensive-security
+  - mcp-management
+  - marketplace-platform-builder
+  - fintech-app-developer
+  - financial-security
+  - cryptography
+  - cryptographic-engineer
+  - community-organizing-tech
+  - civic-tech-developer
+  - applying-llm-guardrails
+  - ai-security
+  - automation-engineer
+  - backend-developer
+  - ci-cd-builder
+  - cloud-architect
+  - compliance-officer
+  - cto-advisor
+  - devops-engineer
+  - firmware-developer
+  - hipaa-technical-implementation
+  - incident-responder
+  - networking-engineer
+  - privacy-engineer
+  - security-reviewer
+  - system-architect
+  - trust-safety-engineer
 workflow:
   artifacts:
     inputs: [architecture, threat-surface]

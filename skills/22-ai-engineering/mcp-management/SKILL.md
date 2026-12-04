@@ -23,13 +23,15 @@ tags: [mcp, agent-infrastructure, tool-protocol, context-protocol, server-config
 token_budget: 4200
 chain:
   consumes_from:
-    - system-architect
-    - backend-developer
-    - security-engineer
+  - system-architect
+  - backend-developer
+  - security-engineer
+  - mcp-server-builder
   feeds_into:
-    - devops-engineer
-    - observability-engineer
-    - code-reviewer
+  - devops-engineer
+  - observability-engineer
+  - code-reviewer
+
 ---
 # MCP Management
 

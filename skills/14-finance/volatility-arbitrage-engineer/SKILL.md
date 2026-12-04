@@ -30,6 +30,7 @@ chain:
   consumes_from: [quantitative-analyst, options-risk-engineer, macro-strategist, options-strategist]
   feeds_into: [algorithmic-trader, portfolio-signal-manager, advanced-options-structures]
 version: 1.0.0
+updated: 2026-10-14
 status: active
 author: Skills Library
 created: "2026-07-16"

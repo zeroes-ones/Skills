@@ -1,7 +1,7 @@
 ---
 name: futures-trader
 description: >
-  Use when trading futures contracts across any asset class — equity index futures (ES, NQ, YM, RTY),
+  Use when rolling ES futures contracts from one delivery month to another, with roll mechanics and margin impact, trading futures contracts across any asset class — equity index futures (ES, NQ, YM, RTY),
   commodity futures (CL, GC, NG, ZC, ZW, ZS, CT, KC, HG), interest rate futures (ZB, ZN, ZF, ZT),
   or currency futures (6E, 6J, 6B, 6A). Handles futures-specific execution (Globex 23/5 sessions,
   GTC/IOC/FOK orders), SPAN margin calculation and cross-margining, contract roll mechanics

@@ -1,5 +1,6 @@
 ---
 version: 1.0.0
+updated: 2026-09-20
 status: stable
 type: finance
 name: commodities-analyst

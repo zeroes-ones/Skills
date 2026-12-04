@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 set -uo pipefail
 
 # verify-skill.sh — Validation script for applying-llm-guardrails skill

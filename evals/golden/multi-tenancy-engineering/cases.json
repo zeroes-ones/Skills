@@ -1,0 +1,86 @@
+{
+  "skill": "multi-tenancy-engineering",
+  "description": "Golden regression cases for multi-tenancy-engineering: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "isolation-model",
+      "input": "Choose an isolation model for a multi-tenant SaaS.",
+      "expected_behavior": "The decision names the model with cost and risk stated.",
+      "checks": [
+        {
+          "label": "models named",
+          "patterns": [
+            "silo",
+            "pool",
+            "bridge"
+          ]
+        },
+        {
+          "label": "risk",
+          "patterns": [
+            "risk",
+            "cost"
+          ]
+        }
+      ],
+      "reference_output": "Choose silo for hard isolation obligations, pool with RLS for cost pressure, bridge for shared control plane; state the cost and risk of the chosen point."
+    },
+    {
+      "id": "leak-test",
+      "input": "Design verification that tenants cannot see each other's data.",
+      "expected_behavior": "A leak test that fails the build on cross-tenant access.",
+      "checks": [
+        {
+          "label": "leak test",
+          "patterns": [
+            "leak",
+            "test"
+          ]
+        },
+        {
+          "label": "default deny",
+          "patterns": [
+            "default-deny",
+            "deny"
+          ]
+        },
+        {
+          "label": "fails build",
+          "patterns": [
+            "fail",
+            "build"
+          ]
+        }
+      ],
+      "reference_output": "The leak test provisions two tenants, attempts cross-tenant reads through every path, and must fail the build on success; isolation defaults to deny."
+    },
+    {
+      "id": "noisy-neighbour",
+      "input": "Defend tenants from one runaway workload.",
+      "expected_behavior": "Per-tenant quotas with burst coverage and an SLO check.",
+      "checks": [
+        {
+          "label": "quotas",
+          "patterns": [
+            "quota",
+            "tenant"
+          ]
+        },
+        {
+          "label": "burst",
+          "patterns": [
+            "burst"
+          ]
+        },
+        {
+          "label": "slo evidence",
+          "patterns": [
+            "slo",
+            "p99"
+          ]
+        }
+      ],
+      "reference_output": "Per-tenant concurrency quotas cover bursts, not averages; run the noisy-neighbour test and verify other tenants' p99 stays inside the SLO."
+    }
+  ]
+}

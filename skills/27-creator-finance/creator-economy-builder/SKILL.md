@@ -30,7 +30,7 @@ tags:
   - payouts
   - platform
   - financial-freedom
-token_budget: 5000
+token_budget: 8300
 chain:
   consumes_from:
     - side-hustle-builder

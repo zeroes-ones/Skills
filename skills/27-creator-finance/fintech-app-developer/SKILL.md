@@ -32,7 +32,7 @@ tags:
   - plaid
   - open-banking
   - revenue
-token_budget: 5000
+token_budget: 6400
 chain:
   consumes_from:
     - api-designer

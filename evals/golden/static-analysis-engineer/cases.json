@@ -1,0 +1,91 @@
+{
+  "skill": "static-analysis-engineer",
+  "description": "Golden regression cases for static-analysis-engineer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "fp-economics",
+      "input": "Decide which analyser rules to enable.",
+      "expected_behavior": "Per-rule false-positive rates drive the portfolio.",
+      "checks": [
+        {
+          "label": "false positive",
+          "patterns": [
+            "false",
+            "positive",
+            "rate"
+          ]
+        },
+        {
+          "label": "per rule",
+          "patterns": [
+            "rule"
+          ]
+        },
+        {
+          "label": "budget",
+          "patterns": [
+            "budget",
+            "triage"
+          ]
+        }
+      ],
+      "reference_output": "Measure the false-positive rate per rule on history; keep the rules whose signal clears the triage budget."
+    },
+    {
+      "id": "baseline-gate",
+      "input": "Adopt analysis on a legacy codebase.",
+      "expected_behavior": "Baseline-and-gate adoption pattern.",
+      "checks": [
+        {
+          "label": "baseline",
+          "patterns": [
+            "baseline"
+          ]
+        },
+        {
+          "label": "new findings",
+          "patterns": [
+            "new",
+            "chang"
+          ]
+        },
+        {
+          "label": "gate",
+          "patterns": [
+            "gate",
+            "block"
+          ]
+        }
+      ],
+      "reference_output": "Snapshot legacy findings as the baseline; the gate blocks only new findings in changed code; pay the baseline down on a schedule."
+    },
+    {
+      "id": "density",
+      "input": "Find which module is defect-prone.",
+      "expected_behavior": "Density trends, not individual findings, predict defect-prone modules.",
+      "checks": [
+        {
+          "label": "density",
+          "patterns": [
+            "density",
+            "kloc"
+          ]
+        },
+        {
+          "label": "trend",
+          "patterns": [
+            "trend",
+            "module"
+          ]
+        },
+        {
+          "label": "predict",
+          "patterns": [
+            "predict"
+          ]
+        }
+      ],
+      "reference_output": "Track findings per KLOC per module and trend it monthly; rising density predicts the defect-prone modules better than individual findings."
+    }
+  ]
+}

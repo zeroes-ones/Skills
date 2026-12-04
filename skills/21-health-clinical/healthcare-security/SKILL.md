@@ -76,7 +76,7 @@ changelog:
     date: 2025-06-23
     changes:
       - Initial release covering HIPAA Security Rule, HITECH, HITRUST CSF v11, FDA device guidance, IoMT segmentation, BAA architecture, breach notification, PHI de-identification, EHR/FHIR/DICOM security.
-token_budget: 4200
+token_budget: 6100
 ---
 # Healthcare Security Architect
 

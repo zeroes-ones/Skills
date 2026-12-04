@@ -1,12 +1,6 @@
 ---
 name: cto-advisor
-description: >
-  Use when evaluating build-vs-buy decisions, designing engineering organizations,
-  governing architecture, performing technical due diligence, selecting vendors, or
-  managing innovation portfolios. Handles technology strategy, team topologies,
-  architecture governance frameworks, technical debt assessment, due diligence
-  checklists, and vendor evaluation matrices. Do NOT use for hands-on coding, code
-  review, or infrastructure provisioning.
+description: "> Use when evaluating build-vs-buy decisions, designing engineering organizations, governing architecture, performing technical due diligence, selecting vendors (e.g., Okta vs custom authentication), or managing innovation portfolios. Handles technology strategy, team topologies, architecture governance frameworks, technical debt assessment, due diligence checklists, and vendor evaluation matrices. Do NOT use for hands-on coding, code review, or infrastructure provisioning."
 license: MIT
 tags:
 - strategy
@@ -21,7 +15,7 @@ type: strategy
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 6200
 chain:
   consumes_from:
   - using-agent-skills

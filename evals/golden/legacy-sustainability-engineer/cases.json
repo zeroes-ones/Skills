@@ -1,0 +1,89 @@
+{
+  "skill": "legacy-sustainability-engineer",
+  "description": "Golden regression cases for legacy-sustainability-engineer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "interest-model",
+      "input": "Build a business case for paying down debt.",
+      "expected_behavior": "Interest priced in delivery time, defects and risk.",
+      "checks": [
+        {
+          "label": "interest",
+          "patterns": [
+            "interest"
+          ]
+        },
+        {
+          "label": "delivery",
+          "patterns": [
+            "delivery",
+            "cycle"
+          ]
+        },
+        {
+          "label": "defect",
+          "patterns": [
+            "defect",
+            "risk"
+          ]
+        }
+      ],
+      "reference_output": "Price the interest in three currencies: delivery time per change, defect rate, and risk; prioritize paydown by risk times interest."
+    },
+    {
+      "id": "rewrite-decision",
+      "input": "Decide whether to rewrite a legacy module.",
+      "expected_behavior": "Evidence-driven rewrite with strangler sequencing.",
+      "checks": [
+        {
+          "label": "rewrite",
+          "patterns": [
+            "rewrite"
+          ]
+        },
+        {
+          "label": "strangler",
+          "patterns": [
+            "strangler",
+            "seam"
+          ]
+        },
+        {
+          "label": "evidence",
+          "patterns": [
+            "evidence",
+            "metric"
+          ]
+        }
+      ],
+      "reference_output": "Rewrites need evidence (delivery metrics, incidents); run them as a strangler behind a seam where each slice deletes the old code."
+    },
+    {
+      "id": "register",
+      "input": "Start managing debt systematically.",
+      "expected_behavior": "A register with owners and dates.",
+      "checks": [
+        {
+          "label": "register",
+          "patterns": [
+            "register"
+          ]
+        },
+        {
+          "label": "owner",
+          "patterns": [
+            "owner"
+          ]
+        },
+        {
+          "label": "type",
+          "patterns": [
+            "type",
+            "location"
+          ]
+        }
+      ],
+      "reference_output": "Every debt entry in the register carries type, location, owner, priced interest and the date it was observed."
+    }
+  ]
+}

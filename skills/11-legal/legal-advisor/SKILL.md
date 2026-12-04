@@ -25,7 +25,7 @@ type: legal
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 5900
 chain:
   examples:
   - skills/11-legal/legal-advisor/examples/backtest

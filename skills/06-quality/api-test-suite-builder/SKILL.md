@@ -10,6 +10,7 @@ description: >
 author: Sandeep Kumar Penchala
 license: MIT
 type: quality
+parent: engineering-quality
 status: stable
 version: 1.1.0
 updated: 2026-07-23
@@ -24,6 +25,7 @@ tags:
 token_budget: 3800
 chain:
   consumes_from:
+    - engineering-quality
     - api-designer
     - backend-developer
     - code-reviewer
@@ -31,6 +33,7 @@ chain:
     - qa-engineer
     - security-reviewer
   feeds_into:
+    - engineering-quality
     - ci-cd-builder
     - code-reviewer
     - qa-engineer

@@ -1,16 +1,11 @@
 ---
 name: code-reviewer
-description: >
-  Use when performing structured code reviews on pull requests, reviewing code for
-  security vulnerabilities, evaluating performance implications, or assessing error
-  handling and test coverage. Handles six-dimension reviews covering security,
-  performance, quality, error handling, testing, and documentation with severity-graded
-  actionable feedback. Do NOT use for automated linting, CI/CD pipeline configuration,
-  security penetration testing, or writing new code.
+description: "> Use when performing structured code reviews on pull requests, spotting bugs, logic errors, or potential issues in code, reviewing code for security vulnerabilities, evaluating performance implications, or assessing error handling and test coverage. Handles six-dimension reviews covering security, performance, quality, error handling, testing, and documentation with severity-graded actionable feedback. Do NOT use for automated linting, CI/CD pipeline configuration, security penetration testing, or writing new code."
 author: Sandeep Kumar Penchala
 license: MIT
 allowed-tools: Read Grep Glob
 type: quality
+parent: engineering-quality
 status: stable
 version: 1.1.0
 updated: 2026-07-23
@@ -21,11 +16,12 @@ tags:
 - quality
 - static-analysis
 - pull-request
-token_budget: 3000
+token_budget: 6300
 chain:
   examples:
   - skills/06-quality/code-reviewer/examples/backtest
   consumes_from:
+    - engineering-quality
     - using-agent-skills
     - source-driven-development
     - skill-levels
@@ -50,7 +46,10 @@ chain:
     - access-modifiers
     - verification-independence-engineer
     - contract-completeness-review
+    - test-adequacy-engineer
+    - static-analysis-engineer
   feeds_into:
+    - engineering-quality
     - doubt-driven-development
     - debugging-and-error-recovery
     - codebase-design
@@ -67,6 +66,7 @@ chain:
     - tdd-guide
     - code-formatting-and-linting
     - access-modifiers
+
 workflow:
   artifacts:
     inputs: [change]

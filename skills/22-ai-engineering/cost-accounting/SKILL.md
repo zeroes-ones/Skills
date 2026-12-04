@@ -162,6 +162,8 @@ And the expert knows the **run-level levers are different from the per-request l
 - **A budget may legitimately be exceeded deliberately during an incident**, to restore service faster than the cap allows. That is an incident decision: record who accepted it, why, and until when.
 - **A proxy metric may be the only option where the provider reports nothing.** Break R2 by naming the proxy, stating its drift condition, and revisiting when the provider adds reporting.
 
+<!-- DEEP: 10+min — drills below are the full practice progression -->
+
 ## Deliberate Practice **(STANDARD)**
 
 ```mermaid

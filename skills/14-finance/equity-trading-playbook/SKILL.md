@@ -35,7 +35,7 @@ tags:
   - iteration-protocol
   - overfitting
   - deterministic-calculator
-token_budget: 4500
+token_budget: 8300
 chain:
   examples:
   - skills/14-finance/equity-trading-playbook/examples/checks
@@ -131,7 +131,7 @@ quoting anything.
 
 ---
 
-## Ground Rules
+## Ground Rules — Read Before Anything Else
 
 **These are gates, not advice. Each has a mechanical trigger and a fixed response.**
 

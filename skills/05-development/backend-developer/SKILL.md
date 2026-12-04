@@ -25,7 +25,7 @@ type: development
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 5000
+token_budget: 6500
 chain:
   examples:
   - skills/05-development/backend-developer/examples/backtest

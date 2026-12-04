@@ -158,32 +158,30 @@ library."
 
 ## Decision Trees
 
+
+```
 ### DT1: Which deliverable is this?
 
-- Wants a number for a trade idea → **not this skill**: route to options-strategist /
-  quantitative-analyst.
-- Wants a model/library/validation → continue.
-  - Implementation of a known model → **Model Build**.
-  - "Check my pricer / vendor mismatch" → **Model Validation** (start with conventions → inputs
-    → scheme).
-  - Vol surface / parameter fitting → **Calibration**.
-  - Design of production pricing code → **Library Design**.
+DT1: Which deliverable is this??
+├─ Wants a number for a trade idea → **not this skill**
+│  route to options-strategist /
+└─ Wants a model/library/validation → continue.
 
 ### DT2: Which numerical scheme?
 
-- European, no path dependence, needs speed → closed form or analytic approximation.
-- American / early exercise → binomial or trinomial tree; finite-difference for high accuracy.
-- Path-dependent or multi-asset → Monte Carlo (variance-reduced) or PDE when dimensionality ≤ 2–3.
-- Smile/skew must be reproduced → SABR (quotes/calibration), local vol, or stochastic vol —
-  never force a flat-vol closed form onto a smiling market without stating the limitation.
+DT2: Which numerical scheme??
+├─ European, no path dependence, needs speed → closed form or analytic approximation.
+├─ American / early exercise → binomial or trinomial tree; finite-difference for high accuracy.
+├─ Path-dependent or multi-asset → Monte Carlo (variance-reduced) or PDE when dimensionality ≤ 2–3.
+└─ Smile/skew must be reproduced → SABR (quotes/calibration), local vol, or stochastic vol —
 
 ### DT3: Verify or escalate?
 
-- Identities pass, benchmarks match within tolerance, calibration stable → ship with validation
-  report.
-- Any identity/benchmark fails → fix, do not ship.
-- Conventions or payoff genuinely ambiguous and not derivable → escalate with the specific open
-  question and what you tried.
+DT3: Verify or escalate??
+├─ Identities pass, benchmarks match within tolerance, calibration stable → ship with validation
+├─ Any identity/benchmark fails → fix, do not ship.
+└─ Conventions or payoff genuinely ambiguous and not derivable → escalate with the specific open
+```
 
 ## Gotchas
 
@@ -279,14 +277,14 @@ gap recorded:
 
 ## Error Decoder
 
-| Symptom | Likely cause | First move |
-|---------|--------------|------------|
-| Price wrong at every point | Convention error (rates/dividends/day-count/exercise) | Re-state conventions, re-run battery |
-| Wrong only for American | Early-exercise handling / discrete dividends | Check tree/PDE + dividend convention |
-| Wrong only deep OTM | Numeric underflow | Switch to log-space intermediates |
-| Greeks noisy/NaN near ATM | Bump size / tiny vega | Analytic or adaptive central difference |
-| Calibration fits but hedge fails | Overfitting (too many params/too few points) | Regularize or change model family |
-| Constant vendor gap across strikes | Input mismatch (vol/curve) | Reconcile inputs before code |
+| Symptom | Root Cause | Fix | Lesson |
+|---------|------------|------|--------|
+| Price wrong at every point | Convention error (rates/dividends/day-count/exercise) | Re-state conventions, re-run battery | Conventions are part of the contract, not an implementation detail |
+| Wrong only for American | Early-exercise handling / discrete dividends | Check tree/PDE + dividend convention | American pricing errors localize to early-exercise machinery |
+| Wrong only deep OTM | Numeric underflow | Switch to log-space intermediates | Underflow hides in the tails; test at extreme moneyness, not ATM |
+| Greeks noisy/NaN near ATM | Bump size / tiny vega | Analytic or adaptive central difference | Numerical Greeks need bump-size convergence checks per regime |
+| Calibration fits but hedge fails | Overfitting (too many params/too few points) | Regularize or change model family | Out-of-sample hedge error is the only calibration truth |
+| Constant vendor gap across strikes | Input mismatch (vol/curve) | Reconcile inputs before code | Reconcile inputs first; identical code with different inputs diverges |
 
 ## Production Checklist
 

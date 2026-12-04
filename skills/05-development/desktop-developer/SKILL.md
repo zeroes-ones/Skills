@@ -9,7 +9,7 @@ status: stable
 version: 1.0.0
 updated: 2026-07-24
 tags: [desktop, electron, tauri, wpf, qt, cross-platform, native]
-token_budget: 4500
+token_budget: 6900
 chain:
   consumes_from:
     - desktop-architecture-patterns

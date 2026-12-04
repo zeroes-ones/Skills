@@ -29,7 +29,7 @@ status: stable
 version: 1.0.0
 released: 2025-06-23
 updated: 2026-07-24
-token_budget: 3200
+token_budget: 4900
 chain:
   consumes_from:
     - cloud-architect

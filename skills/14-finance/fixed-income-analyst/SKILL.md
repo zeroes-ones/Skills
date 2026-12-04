@@ -1,5 +1,6 @@
 ---
 version: 1.0.0
+updated: 2026-10-14
 status: stable
 type: finance
 name: fixed-income-analyst

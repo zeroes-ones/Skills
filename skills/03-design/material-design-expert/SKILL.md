@@ -23,18 +23,21 @@ tags:
   - large-screen
 author: Sandeep Kumar Penchala
 type: design
+parent: design-and-ux
 status: stable
 version: 1.0.0
 updated: 2026-07-26
 token_budget: 3800
 chain:
   consumes_from:
+    - design-and-ux
     - ui-ux-designer
     - accessibility-auditor
     - brand-guidelines
     - mobile-developer
     - platform-hig-architect
   feeds_into:
+    - design-and-ux
     - android-developer
     - mobile-developer
     - frontend-developer

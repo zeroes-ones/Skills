@@ -1,12 +1,6 @@
 ---
 name: database-designer
-description: >
-  Use when designing database schemas, planning indexing strategies, normalizing or
-  denormalizing data models, choosing between SQL and NoSQL, or optimizing query
-  performance. Handles logical and physical data modeling, migration management,
-  performance tuning, technology selection, and access pattern analysis. Do NOT use
-  for implementing database code, configuring database servers, or designing API
-  endpoints.
+description: "> Use when choosing PostgreSQL or MongoDB for microservices, designing database schemas (including multi-tenant SaaS), planning indexing strategies, normalizing or denormalizing data models, choosing between SQL and NoSQL, or optimizing query performance. Handles logical and physical data modeling, migration management, performance tuning, technology selection, and access pattern analysis. Do NOT use for implementing database code, configuring database servers, or designing API endpoints."
 license: MIT
 tags:
 - database
@@ -22,7 +16,7 @@ type: architecture
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 6500
 chain:
   examples:
   - skills/04-architecture/database-designer/examples/backtest
@@ -57,6 +51,10 @@ chain:
   - migration-architect
   - performance-engineer
   - caching-architect
+  - multi-tenancy-engineering
+  - distributed-consistency-engineer
+  - test-data-engineer
+
 workflow:
   artifacts:
     inputs: [domain-model, access-patterns]

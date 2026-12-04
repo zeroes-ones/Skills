@@ -19,19 +19,21 @@ status: stable
 version: 1.0.0
 updated: 2026-07-24
 tags: [cross-agent, skills-packaging, manifest, symbolic-links, compatibility, multi-platform]
-token_budget: 4500
+token_budget: 8200
 chain:
   examples:
   - skills/13-specialized/cross-agent-skills-packaging/examples/backtest
   consumes_from:
-    - dynamic-skill-creator
-    - agent-handoff-protocol
-    - platform-engineer
-    - devops-engineer
-    - token-efficiency
-    - context-engineering
-    - iterative-task-execution
-    - workflow-graph-authoring
+  - skill-security-reviewer
+  - skill-curator
+  - dynamic-skill-creator
+  - agent-handoff-protocol
+  - platform-engineer
+  - devops-engineer
+  - token-efficiency
+  - context-engineering
+  - iterative-task-execution
+  - workflow-graph-authoring
   feeds_into:
     - agent-eval-pipeline
     - ci-cd-builder

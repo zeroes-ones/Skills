@@ -18,14 +18,16 @@ tags:
 - handoff
 author: Sandeep Kumar Penchala
 type: design
+parent: design-and-ux
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 2280
+token_budget: 5100
 chain:
   examples:
   - skills/03-design/ui-ux-designer/examples/backtest
   consumes_from:
+    - design-and-ux
     - website-builder
     - using-agent-skills
     - skill-levels
@@ -39,6 +41,7 @@ chain:
     - platform-hig-architect
     - ui-ux-excellence
   feeds_into:
+    - design-and-ux
     - website-builder
     - browser-testing-with-devtools
     - pricing-purchase-optimizer

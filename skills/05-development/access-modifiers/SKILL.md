@@ -163,6 +163,8 @@ And the expert reads a public surface as a **list, not a default**. A library wh
 - **`internal` may be correct as a permanent choice** in a single-module app where the module boundary is the only boundary that exists. Break R2 by observing that there is no public surface to define.
 - **A test-only widening may be unavoidable** where the toolchain has no test-visibility mechanism. Do it, record it as a limitation of the toolchain, and keep the list of such widenings short and reviewed.
 
+<!-- DEEP: 10+min — drills below are the full practice progression -->
+
 ## Deliberate Practice **(STANDARD)**
 
 ```mermaid

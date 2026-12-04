@@ -447,6 +447,8 @@ Before the artifact is handed off, reopen the file and assert representative con
 - Related: `presentation-designer`, `typography-designer`, `brand-guidelines`, `technical-writer`, `data-visualization-engineer`
 
 <!-- STANDARD: 3min -->
+<!-- DEEP: 10+min -->
+
 ## Failure Modes and Known Limitations **(STANDARD)**
 
 What breaks document production, and where this skill stops:

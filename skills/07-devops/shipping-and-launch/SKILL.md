@@ -1,7 +1,7 @@
 ---
 name: shipping-and-launch
 description: >
-  Use when preparing a software release for production, designing staged rollout
+  Use when planning zero-downtime canary deployments with feature flags and automated rollback, preparing a software release for production, designing staged rollout
   strategies, managing feature flags through their lifecycle, setting up launch-day
   monitoring, or making go/no-go decisions. Handles pre-launch checklists spanning
   code quality, security, performance, accessibility, infrastructure, and

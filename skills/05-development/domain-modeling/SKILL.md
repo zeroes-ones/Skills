@@ -17,7 +17,7 @@ tags:
   - adr
   - domain-driven-design
   - context-mapping
-token_budget: 4000
+token_budget: 6200
 chain:
   consumes_from:
     - system-architect

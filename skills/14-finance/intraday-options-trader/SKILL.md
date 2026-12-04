@@ -31,6 +31,7 @@ chain:
   consumes_from: [technical-signals-engineer, market-data-engineer, quantitative-analyst, options-strategist]
   feeds_into: [algorithmic-trader, trade-performance-analyst, options-automation-engineer, options-risk-engineer]
 version: 1.0.0
+updated: 2026-10-14
 status: active
 author: Skills Library
 created: "2026-07-16"

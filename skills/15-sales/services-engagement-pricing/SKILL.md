@@ -148,37 +148,36 @@ If unclear, ask up to 3 questions: (1) do you have the effort estimate (low/base
 | Deciding payment terms legally | `legal-advisor` / SOW counsel |
 
 ## Decision Trees
-
 ### Decision Tree 1: Choose the pricing model by scope + risk appetite
 
-| Situation | Model | Guardrails |
-|---|---|---|
-| Clear deliverable, defined end, you know the work | Fixed-bid | Buffer 15–25%; assumptions + change control |
-| Evolving/unknown scope (R&D, discovery, post-launch) | T&M | Not-to-exceed cap, low/high ranges, burn reports |
-| Ongoing access/availability need | Retainer | Price as premium; hours bucket or deliverables |
-| Measurable outcome + strong positioning | Value-based | Define the metric and the floor before agreeing |
-| New relationship, unknown delivery cost | Hourly/day | Track actuals; move up as data accumulates |
-| Big project, client wants budget ceiling | Hybrid | Fixed for scoped slice + T&M for iteration |
+Decision Tree 1: Choose the pricing model by scope + risk appetite?
+├─ Situation → Model | Guardrails
+├─ Clear deliverable, defined end, you know the work → Fixed-bid | Buffer 15–25%; assumptions + change control
+├─ Evolving/unknown scope (R&D, discovery, post-launch) → T&M | Not-to-exceed cap, low/high ranges, burn reports
+├─ Ongoing access/availability need → Retainer | Price as premium; hours bucket or deliverables
+├─ Measurable outcome + strong positioning → Value-based | Define the metric and the floor before agreeing
+├─ New relationship, unknown delivery cost → Hourly/day | Track actuals; move up as data accumulates
+└─ Big project, client wants budget ceiling → Hybrid | Fixed for scoped slice + T&M for iteration
 
 ### Decision Tree 2: Build/check your rate
 
-| Input | Rule of thumb |
-|---|---|
-| Target income (salary you aim to earn) | Start here (not current draw) |
-| Overhead | 25–40% of labor; rule of thirds (⅓ comp / ⅓ overhead / ⅓ tax+margin) |
-| Profit target | 15–25% above costs (solo); multiplier firms 1.10–1.25 on loaded cost |
-| Billable load | 1,200–1,400 hrs/yr solo; ~220 billable days |
-| Formula | (salary + overhead + profit) ÷ billable hours → then compare to market |
-| Firm shortcut | direct pay × 2.0–3.7 overhead factor × profit markup |
+Decision Tree 2: Build/check your rate?
+├─ Input → Rule of thumb
+├─ Target income (salary you aim to earn) → Start here (not current draw)
+├─ Overhead → 25–40% of labor; rule of thirds (⅓ comp / ⅓ overhead / ⅓ tax+margin)
+├─ Profit target → 15–25% above costs (solo); multiplier firms 1.10–1.25 on loaded cost
+├─ Billable load → 1,200–1,400 hrs/yr solo; ~220 billable days
+├─ Formula → (salary + overhead + profit) ÷ billable hours → then compare to market
+└─ Firm shortcut → direct pay × 2.0–3.7 overhead factor × profit markup
 
 ### Decision Tree 3: Engagement-category multiplier
 
-| Category | Typical pricing | Adjustments |
-|---|---|---|
-| C2C (individual ↔ individual) | Lowest per-unit | Small scopes; simple terms |
-| B2C (you → consumer) | 1× base | Volume-sensitive; fixed simple scopes |
-| B2B (you → business) | 2–4× base | Procurement rigor, structured SOW, slower pay |
-| B2G (you → government) | 3–5× base effort cost | Compliance, reporting, long cycles, payment lag |
+Decision Tree 3: Engagement-category multiplier?
+├─ Category → Typical pricing | Adjustments
+├─ C2C (individual ↔ individual) → Lowest per-unit | Small scopes; simple terms
+├─ B2C (you → consumer) → 1× base | Volume-sensitive; fixed simple scopes
+├─ B2B (you → business) → 2–4× base | Procurement rigor, structured SOW, slower pay
+└─ B2G (you → government) → 3–5× base effort cost | Compliance, reporting, long cycles, payment lag
 
 ## Core Workflow
 
@@ -226,13 +225,13 @@ If unclear, ask up to 3 questions: (1) do you have the effort estimate (low/base
 
 ## Error Decoder
 
-| Symptom | Root cause | Fix |
-|---|---|---|
-| Fixed jobs always blow up | No buffer / no change control | Buffer 15–25%; re-quote at scope trigger |
-| You're the cheapest and busiest | Market-anchored pricing, no cost floor | Price from costs; raise; lose some deals |
-| Cash flow gaps mid-project | Milestones misaligned to spend | Deposit + milestone billing aligned to costs |
-| Client ghosts after proposal | Quote without options/assumptions | Offer 2–3 scope/price options |
-| Retainer feels like a discount | Priced as bulk hours | Price availability premium + bucket |
+| Symptom | Root Cause | Fix | Lesson |
+|---|---|---|---|
+| Fixed jobs always blow up | No buffer / no change control | Buffer 15–25%; re-quote at scope trigger | Fixed price is a bet on scope; price the bet, not the happy path |
+| You're the cheapest and busiest | Market-anchored pricing, no cost floor | Price from costs; raise; lose some deals | Being busy at a loss is a liquidity problem, not a win |
+| Cash flow gaps mid-project | Milestones misaligned to spend | Deposit + milestone billing aligned to costs | Align payment to your cost curve, not the client's convenience |
+| Client ghosts after proposal | Quote without options/assumptions | Offer 2–3 scope/price options | A single-number quote invites a binary yes/no; options keep the conversation |
+| Retainer feels like a discount | Priced as bulk hours | Price availability premium + bucket | Retainers sell availability, not hours; price what you hold back |
 
 ## Error Recovery
 

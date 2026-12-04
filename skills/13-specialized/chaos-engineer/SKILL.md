@@ -23,10 +23,22 @@ type: specialized
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 7200
 chain:
-  consumes_from: ["backend-developer", "devops-engineer", "site-reliability-engineer", "observability-engineer", using-agent-skills, resilience-pattern-engineer]
-  feeds_into: ["backend-developer", "site-reliability-engineer", "incident-responder", "devops-engineer"]
+  consumes_from:
+  - backend-developer
+  - devops-engineer
+  - site-reliability-engineer
+  - observability-engineer
+  - using-agent-skills
+  - resilience-pattern-engineer
+  - capacity-planning-engineer
+  feeds_into:
+  - backend-developer
+  - site-reliability-engineer
+  - incident-responder
+  - devops-engineer
+
 ---
 # Chaos Engineer
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

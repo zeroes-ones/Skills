@@ -29,7 +29,7 @@ status: stable
 version: 1.0.0
 released: 2025-06-23
 updated: 2026-07-24
-token_budget: 4000
+token_budget: 8100
 chain:
   consumes_from:
     - monorepo-manager

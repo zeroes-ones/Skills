@@ -1,7 +1,7 @@
 ---
 name: site-reliability-engineer
 description: >
-  Use when defining SLOs and SLIs, managing error budgets, reducing toil through
+  Use when defining SLOs, SLIs and error budgets, and writing on-call runbooks for payment services, defining SLOs and SLIs, managing error budgets, reducing toil through
   automation, planning capacity, conducting blameless postmortems, or designing
   reliability architectures. Handles SLO/SLI definition, error budget policy, toil
   automation, incident analysis, capacity planning, chaos engineering integration,
@@ -23,7 +23,7 @@ type: devops
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 3555
+token_budget: 5700
 chain:
   consumes_from:
   - using-agent-skills
@@ -42,6 +42,9 @@ chain:
   - configuration-change-safety
   - cost-accounting
   - caching-architect
+  - capacity-planning-engineer
+  - postmortem-facilitator
+  - infrastructure-as-code-engineer
   feeds_into:
   - debugging-and-error-recovery
   - chaos-engineer
@@ -49,6 +52,7 @@ chain:
   - observability-engineer
   - release-manager
   - resilience-pattern-engineer
+
 ---
 # Site Reliability Engineer (SRE)
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

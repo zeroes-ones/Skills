@@ -21,7 +21,7 @@ tags:
 - authentication
 - encryption
 - cvss
-token_budget: 4000
+token_budget: 5200
 chain:
   examples:
   - skills/06-quality/security-reviewer/examples/backtest

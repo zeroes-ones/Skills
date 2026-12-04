@@ -448,6 +448,8 @@ Before the plan is handed off, run every item in the Production Checklist and co
 - Related: `wayfinder`, `idea-to-spec`, `iterative-task-execution`, `incremental-implementation`, `project-manager`, `technical-program-manager`
 
 <!-- STANDARD: 3min -->
+<!-- DEEP: 10+min -->
+
 ## Failure Modes and Known Limitations **(STANDARD)**
 
 What breaks this approach, and where it is the wrong tool:

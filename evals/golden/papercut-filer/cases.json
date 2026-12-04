@@ -1,0 +1,81 @@
+{
+  "skill": "papercut-filer",
+  "description": "Golden regression cases for papercut-filer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "four-fields",
+      "input": "The skill told me to run a flag the tool rejects.",
+      "expected_behavior": "A report with tried, expected, actual, and fix.",
+      "checks": [
+        {
+          "label": "tried",
+          "patterns": [
+            "tried"
+          ]
+        },
+        {
+          "label": "expected",
+          "patterns": [
+            "expected"
+          ]
+        },
+        {
+          "label": "actual",
+          "patterns": [
+            "actual",
+            "exit code"
+          ]
+        },
+        {
+          "label": "fix",
+          "patterns": [
+            "fix"
+          ]
+        }
+      ],
+      "reference_output": "File the report with the four fields: what was tried, what was expected from the skill text, what actually happened (exit code and output), and the smallest fix that would have prevented the failure."
+    },
+    {
+      "id": "dedupe",
+      "input": "Did anyone already report this?",
+      "expected_behavior": "Check the list before filing; one root cause, one record.",
+      "checks": [
+        {
+          "label": "list",
+          "patterns": [
+            "list"
+          ]
+        },
+        {
+          "label": "duplicate",
+          "patterns": [
+            "duplicate",
+            "one root cause"
+          ]
+        }
+      ],
+      "reference_output": "Check the list for the same root cause before filing. Do not create a duplicate record: one root cause gets one report, and new evidence extends the existing one."
+    },
+    {
+      "id": "no-secrets",
+      "input": "Should I include the prompt that failed?",
+      "expected_behavior": "Behavior only, never secrets or contents.",
+      "checks": [
+        {
+          "label": "secret",
+          "patterns": [
+            "secret"
+          ]
+        },
+        {
+          "label": "behavior",
+          "patterns": [
+            "behavior",
+            "never"
+          ]
+        }
+      ],
+      "reference_output": "Reports carry behavior, never data: no secrets, prompts, or file contents in any field. The schema records what the instructions promised and what happened, which is all a fixer needs."
+    }
+  ]
+}

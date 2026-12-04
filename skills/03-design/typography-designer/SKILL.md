@@ -15,6 +15,7 @@ description: >
 license: MIT
 author: Sandeep Kumar Penchala
 type: design
+parent: design-and-ux
 status: stable
 version: 1.0.0
 updated: 2026-09-13
@@ -36,11 +37,13 @@ chain:
   examples:
     - skills/03-design/typography-designer/examples/backtest
   consumes_from:
+    - design-and-ux
     - brand-guidelines
     - ui-ux-designer
     - localization-engineer
     - product-manager
   feeds_into:
+    - design-and-ux
     - ui-ux-designer
     - frontend-developer
     - website-builder
@@ -486,6 +489,8 @@ A type system where every piece of text resolves to a named role, every role to 
 - Arabic shipped with letter-spacing applied
 - "It is a free font" offered as the licensing answer
 - No one has ever tested text at 200% with the spacing overrides applied
+
+<!-- DEEP: 10+min -->
 
 ## Verification
 

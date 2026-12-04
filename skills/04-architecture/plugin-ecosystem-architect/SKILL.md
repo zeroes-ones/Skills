@@ -159,6 +159,8 @@ And the expert treats lifecycle and remediation as part of the design. A platfor
 - **One extension class may require isolation while another does not.** A theme is data; a build plugin runs code. Decide per class rather than imposing one model (Decision Tree 3).
 - **A platform may accept a slow review process for a safety-critical extension class**, trading ecosystem velocity for reviewability. Record the trade and its effect on adoption.
 
+<!-- DEEP: 10+min — drills below are the full practice progression -->
+
 ## Deliberate Practice **(STANDARD)**
 
 ```mermaid

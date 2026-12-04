@@ -152,36 +152,35 @@ there an existing MSA/DPA to reference? (3) fixed-bid, T&M, retainer, or hybrid 
 - Employment/independent-contractor classification matters → dedicated legal counsel.
 
 ## Decision Trees
-
 ### Decision Tree 1: SOW structure by money model
 
-| Model | SOW skeleton |
-|---|---|
-| Fixed-bid | fixed price + deliverables + acceptance + change control + milestone payments |
-| T&M | rates + estimate range + not-to-exceed + burn reporting cadence |
-| Retainer | monthly commitment + hours/deliverables bucket + overflow T&M + availability terms |
-| Hybrid | fixed slice (scoped) + T&M lane (iteration) — two price sections |
-| Outcome-based | metric + measurement method + floor + milestone tied to metric |
+Decision Tree 1: SOW structure by money model?
+├─ Model → SOW skeleton
+├─ Fixed-bid → fixed price + deliverables + acceptance + change control + milestone payments
+├─ T&M → rates + estimate range + not-to-exceed + burn reporting cadence
+├─ Retainer → monthly commitment + hours/deliverables bucket + overflow T&M + availability terms
+├─ Hybrid → fixed slice (scoped) + T&M lane (iteration) — two price sections
+└─ Outcome-based → metric + measurement method + floor + milestone tied to metric
 
 ### Decision Tree 2: Milestone & payment schedule
 
-| Situation | Milestones | Payment split |
-|---|---|---|
-| Small fixed (< $10K) | kickoff, delivery | 50/50 or 100% on acceptance |
-| Medium fixed | kickoff / alpha / acceptance | 30/30/40 |
-| Large fixed | design / build / UAT / go-live | 30/30/30/10 |
-| T&M | monthly burn | monthly invoice, net-15/30 |
-| Retainer | monthly | monthly in advance (premium) |
-| B2G | per deliverable milestone | tied to accepted deliverables + lag priced |
+Decision Tree 2: Milestone & payment schedule?
+├─ Situation → Milestones | Payment split
+├─ Small fixed (< $10K) → kickoff, delivery | 50/50 or 100% on acceptance
+├─ Medium fixed → kickoff / alpha / acceptance | 30/30/40
+├─ Large fixed → design / build / UAT / go-live | 30/30/30/10
+├─ T&M → monthly burn | monthly invoice, net-15/30
+├─ Retainer → monthly | monthly in advance (premium)
+└─ B2G → per deliverable milestone | tied to accepted deliverables + lag priced
 
 ### Decision Tree 3: Acceptance criteria style
 
-| Deliverable type | Acceptance definition |
-|---|---|
-| Code/feature | acceptance tests pass + demo sign-off, review window 5 business days |
-| Design/content | 2 review rounds included; extra rounds billed |
-| Discovery/audit | report delivered + findings walkthrough |
-| Ongoing support | SLA metrics + monthly report accepted by month close |
+Decision Tree 3: Acceptance criteria style?
+├─ Deliverable type → Acceptance definition
+├─ Code/feature → acceptance tests pass + demo sign-off, review window 5 business days
+├─ Design/content → 2 review rounds included; extra rounds billed
+├─ Discovery/audit → report delivered + findings walkthrough
+└─ Ongoing support → SLA metrics + monthly report accepted by month close
 
 ## Core Workflow
 
@@ -235,13 +234,13 @@ there an existing MSA/DPA to reference? (3) fixed-bid, T&M, retainer, or hybrid 
 
 ## Error Decoder
 
-| Symptom | Root cause | Fix |
-|---|---|---|
-| "That wasn't in scope" disputes | Vague scope boundary | One-sentence boundary + exclusions |
-| "Done" fights | No acceptance criteria | Acceptance per deliverable + review window |
-| Cash-flow gaps | Milestones ≠ spend | Align payments to cost curve |
-| Change requests go unpaid | No change control | 15–20% trigger + written change flow |
-| Legal redlines everything | Boilerplate improvised | Keep placeholders; reference MSA |
+| Symptom | Root Cause | Fix | Lesson |
+|---|---|---|---|
+| "That wasn't in scope" disputes | Vague scope boundary | One-sentence boundary + exclusions | The boundary sentence is the cheapest dispute insurance you will ever write |
+| "Done" fights | No acceptance criteria | Acceptance per deliverable + review window | "Done" is a defined state, not a feeling; write the definition |
+| Cash-flow gaps | Milestones ≠ spend | Align payments to cost curve | Payment schedule follows your cost curve, not the client's |
+| Change requests go unpaid | No change control | 15–20% trigger + written change flow | Uncontrolled changes are free work; the trigger makes them billable |
+| Legal redlines everything | Boilerplate improvised | Keep placeholders; reference MSA | Improvised boilerplate invites redlines; reference the MSA instead |
 
 ## Error Recovery
 

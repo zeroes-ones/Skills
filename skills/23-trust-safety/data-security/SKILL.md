@@ -52,7 +52,7 @@ tags:
   - gdpr
   - sensitive-data
   - audit
-token_budget: 3200
+token_budget: 5800
 chain:
   consumes_from:
     - data-governance-officer

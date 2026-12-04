@@ -16,6 +16,7 @@ author: Sandeep Kumar Penchala
 license: MIT
 portability: works with Claude Code, Copilot CLI, Cursor, OpenClaw, Gemini CLI
 type: specialized
+parent: game-development
 status: stable
 version: 1.0.0
 updated: 2026-07-24
@@ -31,11 +32,13 @@ tags:
 token_budget: 4500
 chain:
   consumes_from:
+    - game-development
     - system-architect
     - performance-engineer
     - embedded-engineer
     - native-interop-engineer
   feeds_into:
+    - game-development
     - game-networking-developer
     - game-developer
     - gameplay-programmer

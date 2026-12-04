@@ -42,7 +42,7 @@ chain:
   examples:
   - skills/14-finance/edge-and-payoff-engineering/examples/logs
   consumes_from: [timeframe-performance-statistics, trade-performance-analyst]
-  feeds_into: [options-trading-playbook, equity-trading-playbook]
+  feeds_into: [options-trading-playbook, equity-trading-playbook, trade-sizing-recovery]
 ---
 
 # Edge and Payoff Engineering
@@ -114,7 +114,7 @@ Every one of these sentences is a reason not to do the arithmetic. Each has a me
 
 ---
 
-## Ground Rules
+## Ground Rules — Read Before Anything Else
 
 <!-- QUICK: 30s -->
 These are the rules of the skill. Each has a mechanical trigger — a condition a machine can evaluate — so that the rule is not a matter of mood.

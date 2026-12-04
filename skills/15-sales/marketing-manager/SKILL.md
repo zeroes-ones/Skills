@@ -22,7 +22,7 @@ type: sales
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 3900
+token_budget: 5800
 chain:
   consumes_from:
   - saas-monetization-strategist

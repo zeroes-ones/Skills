@@ -16,8 +16,8 @@ tags:
   - quota
 token_budget: 3600
 chain:
-  consumes_from: []
-  feeds_into: []
+  consumes_from: [trading-decision-data-catalogue]
+  feeds_into: [portfolio-signal-manager]
 ---
 
 # Trading Desk Sheets
@@ -58,7 +58,7 @@ chain:
 
 ---
 
-## Ground Rules - Read Before Anything Else **(QUICK)**
+## Ground Rules — Read Before Anything Else **(QUICK)**
 
 | # | Rule | Mechanical Trigger | Violation Response |
 |---|------|--------------------|-------------------|

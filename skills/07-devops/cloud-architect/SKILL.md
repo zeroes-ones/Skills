@@ -23,7 +23,7 @@ type: devops
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 6400
 chain:
   consumes_from:
   - using-agent-skills
@@ -51,6 +51,7 @@ chain:
   - site-reliability-engineer
   - resilience-pattern-engineer
   - configuration-change-safety
+  - infrastructure-as-code-engineer
 ---
 # Cloud Architect
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

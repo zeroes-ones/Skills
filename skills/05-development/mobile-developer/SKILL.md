@@ -10,6 +10,7 @@ description: >
 author: Sandeep Kumar Penchala
 license: MIT
 type: development
+parent: mobile-engineering
 status: stable
 version: 1.1.0
 updated: 2026-07-23
@@ -26,6 +27,7 @@ chain:
   examples:
   - skills/05-development/mobile-developer/examples/backtest
   consumes_from:
+    - mobile-engineering
     - using-agent-skills
     - skill-levels
     - roi-gate
@@ -60,6 +62,7 @@ chain:
     - native-interop-engineer
     - design-system-architect
   feeds_into:
+    - mobile-engineering
     - mobile-architecture-patterns
     - material-design-expert
     - personal-productivity-developer

@@ -21,7 +21,7 @@ type: operations
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 3420
+token_budget: 5900
 chain:
   consumes_from:
     - email-composer

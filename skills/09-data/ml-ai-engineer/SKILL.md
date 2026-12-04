@@ -21,7 +21,7 @@ type: data
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 5000
+token_budget: 6400
 chain:
   consumes_from:
   - using-agent-skills

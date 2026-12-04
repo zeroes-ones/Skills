@@ -23,18 +23,23 @@ tags:
   - swiftui
 author: Sandeep Kumar Penchala
 type: design
+parent: design-and-ux
+cross-refs:
+- mobile-engineering
 status: stable
 version: 1.0.0
 updated: 2026-07-26
 token_budget: 3200
 chain:
   consumes_from:
+    - design-and-ux
     - ui-ux-designer
     - accessibility-auditor
     - brand-guidelines
     - mobile-developer
     - platform-hig-architect
   feeds_into:
+    - design-and-ux
     - ios-developer
     - macos-developer
     - mobile-developer

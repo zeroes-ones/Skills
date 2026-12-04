@@ -23,7 +23,7 @@ type: devops
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 6400
 chain:
   examples:
   - skills/07-devops/devops-engineer/examples/backtest
@@ -64,6 +64,7 @@ chain:
   - security-engineer
   - system-architect
   - options-automation-engineer
+  - infrastructure-as-code-engineer
   feeds_into:
   - supply-chain-security
   - git-workflow

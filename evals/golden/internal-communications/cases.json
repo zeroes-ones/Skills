@@ -1,0 +1,97 @@
+{
+  "skill": "internal-communications",
+  "description": "Golden regression cases for internal-communications.",
+  "cases": [
+    {
+      "id": "lede",
+      "input": "Draft an announcement of a breaking API change.",
+      "expected_behavior": "The point lands in the first two sentences.",
+      "checks": [
+        {
+          "label": "point",
+          "patterns": [
+            "changing",
+            "api",
+            "breaking"
+          ]
+        },
+        {
+          "label": "ask",
+          "patterns": [
+            "by",
+            "action",
+            "deadline"
+          ]
+        },
+        {
+          "label": "audience",
+          "patterns": [
+            "you",
+            "team",
+            "consumers"
+          ]
+        }
+      ],
+      "reference_output": "Lead: the API change breaks consumers on date X. Ask: migrate by the deadline. The point sits in the first two sentences and the ask is dated."
+    },
+    {
+      "id": "incident-update",
+      "input": "Write an update during an outage for non-technical readers.",
+      "expected_behavior": "Facts, status and a next-update time; no speculation.",
+      "checks": [
+        {
+          "label": "next update",
+          "patterns": [
+            "next update",
+            "next"
+          ]
+        },
+        {
+          "label": "facts",
+          "patterns": [
+            "impacted",
+            "unaffected",
+            "unknown"
+          ]
+        },
+        {
+          "label": "calm",
+          "patterns": [
+            "speculat",
+            "blame",
+            "calm"
+          ]
+        }
+      ],
+      "reference_output": "State what is impacted, unaffected and unknown; no speculation or blame; promise the next update at a specific time."
+    },
+    {
+      "id": "cadence",
+      "input": "Set up a weekly project status update.",
+      "expected_behavior": "Owner, cadence and skip rule.",
+      "checks": [
+        {
+          "label": "owner",
+          "patterns": [
+            "owner"
+          ]
+        },
+        {
+          "label": "cadence",
+          "patterns": [
+            "weekly",
+            "cadence"
+          ]
+        },
+        {
+          "label": "skip rule",
+          "patterns": [
+            "skip",
+            "nothing changed"
+          ]
+        }
+      ],
+      "reference_output": "Weekly cadence with a named owner and a skip rule: when nothing changed, the update is skipped."
+    }
+  ]
+}

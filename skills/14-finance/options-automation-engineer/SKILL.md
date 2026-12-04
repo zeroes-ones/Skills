@@ -31,6 +31,7 @@ chain:
   consumes_from: [algorithmic-trader, options-strategist, options-risk-engineer, intraday-options-trader, swing-options-trader, advanced-options-structures, options-quant-engineer]
   feeds_into: [trade-performance-analyst, portfolio-signal-manager, devops-engineer, algorithmic-trader]
 version: 1.0.0
+updated: 2026-10-14
 status: active
 author: Skills Library
 created: "2026-07-16"

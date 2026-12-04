@@ -144,39 +144,38 @@ staged, or ongoing (retainer/monthly)? (3) what seniority mix do you plan to sta
 - Internal team capacity planning on an existing product team → `project-manager`/`scrum-master`.
 
 ## Decision Trees
-
 ### Decision Tree 1: Engagement shape
 
-| Client situation | Shape | Effort effect |
-|---|---|---|
-| One clear question/artifact | one-off deliverable | fixed day-box range |
-| Big program, phased buy-in | staged milestones | per-stage ranges + re-estimate trigger |
-| Ongoing availability need | retainer | committed days + expected burn |
-| Named individual for the team | fractional/staff-aug | monthly day commitment + ramp |
-| Measurable business outcome | outcome-based | metric + floor (effort still modeled) |
+Decision Tree 1: Engagement shape?
+├─ Client situation → Shape | Effort effect
+├─ One clear question/artifact → one-off deliverable | fixed day-box range
+├─ Big program, phased buy-in → staged milestones | per-stage ranges + re-estimate trigger
+├─ Ongoing availability need → retainer | committed days + expected burn
+├─ Named individual for the team → fractional/staff-aug | monthly day commitment + ramp
+└─ Measurable business outcome → outcome-based | metric + floor (effort still modeled)
 
 ### Decision Tree 2: Deliverable type → day ranges (base)
 
-| Deliverable | Base consultant-days | Notes |
-|---|---|---|
-| Advisory call / mini-review | 0.5–2 | floor pricing |
-| Options analysis / tech assessment | 3–8 | per option 1–2 |
-| Roadmap / discovery | 4–10 | interviews + synthesis |
-| Audit (security/compliance/architecture) | 5–25 | senior-heavy |
-| Design or content deliverable | 3–15 | review cycles double days |
-| Data/analytics or ML deliverable | 5–30 | data quality is the swing |
-| Training + materials | 2–5 per cohort + 2–4 prep | repeatable |
-| Documentation package | 3–10 | depends on source quality |
-| Fractional role | monthly commitment 4–10 days/mo | + ramp and availability |
+Decision Tree 2: Deliverable type → day ranges (base)?
+├─ Deliverable → Base consultant-days | Notes
+├─ Advisory call / mini-review → 0.5–2 | floor pricing
+├─ Options analysis / tech assessment → 3–8 | per option 1–2
+├─ Roadmap / discovery → 4–10 | interviews + synthesis
+├─ Audit (security/compliance/architecture) → 5–25 | senior-heavy
+├─ Design or content deliverable → 3–15 | review cycles double days
+├─ Data/analytics or ML deliverable → 5–30 | data quality is the swing
+├─ Training + materials → 2–5 per cohort + 2–4 prep | repeatable
+├─ Documentation package → 3–10 | depends on source quality
+└─ Fractional role → monthly commitment 4–10 days/mo | + ramp and availability
 
 ### Decision Tree 3: Seniority mix & utilization
 
-| Mix signal | Default split | Utilization |
-|---|---|---|
-| Discovery/advisory | senior-heavy (60–80% senior) | solo 60–70% |
-| Deliverable production | 40% senior / 60% mid | firm 70–80% |
-| Ongoing/fractional | named senior | + availability premium |
-| New-to-you domain | add +20–30% days | band wide |
+Decision Tree 3: Seniority mix & utilization?
+├─ Mix signal → Default split | Utilization
+├─ Discovery/advisory → senior-heavy (60–80% senior) | solo 60–70%
+├─ Deliverable production → 40% senior / 60% mid | firm 70–80%
+├─ Ongoing/fractional → named senior | + availability premium
+└─ New-to-you domain → add +20–30% days | band wide
 
 ## Core Workflow
 
@@ -218,13 +217,13 @@ staged, or ongoing (retainer/monthly)? (3) what seniority mix do you plan to sta
 
 ## Error Decoder
 
-| Symptom | Root cause | Fix |
-|---|---|---|
-| Retainer runs dry every month | Burn estimated from hope | Model expected burn from the log |
-| Discovery quote always over | Under-scoped interviews/synthesis | Use Tree 2 day-box anchors |
-| Design/content days double | Review cycles omitted | Add 20–30% rework buffer |
-| Client disputes invoice | Deliverable not defined | One-sentence deliverable + out-of-scope |
-| Fractional role bleeds hours | No ramp/availability model | Monthly day commitment + ramp |
+| Symptom | Root Cause | Fix | Lesson |
+|---|---|---|---|
+| Retainer runs dry every month | Burn estimated from hope | Model expected burn from the log | Never quote a retainer from a guess; the log already holds the answer |
+| Discovery quote always over | Under-scoped interviews/synthesis | Use Tree 2 day-box anchors | Interviews and synthesis are separate day-boxes; collapsing them hides the real cost |
+| Design/content days double | Review cycles omitted | Add 20–30% rework buffer | Every creative deliverable has a review cycle; price it before the client discovers it |
+| Client disputes invoice | Deliverable not defined | One-sentence deliverable + out-of-scope | A deliverable you cannot state in one sentence is one the client will define for you |
+| Fractional role bleeds hours | No ramp/availability model | Monthly day commitment + ramp | Availability is a model with a ramp, not a flat assumption |
 
 ## Error Recovery
 

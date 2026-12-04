@@ -29,7 +29,7 @@ tags:
   - gdpr
   - ccpa
   - privacy-preserving-tech
-token_budget: 4500
+token_budget: 6100
 chain:
   consumes_from:
     - gdpr-privacy

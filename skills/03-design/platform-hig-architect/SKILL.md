@@ -510,6 +510,8 @@ A product where every surface names the convention that governs each element cat
 - A custom permission dialogue that behaves subtly differently from the system's
 - Deviations nobody can explain because nobody recorded them
 
+<!-- DEEP: 10+min -->
+
 ## Verification
 
 Run this sequence. Do not proceed past a failure.

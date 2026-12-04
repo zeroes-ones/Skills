@@ -22,7 +22,7 @@ tags:
 - misinformation
 - evidence-based-medicine
 - health-content
-token_budget: 3500
+token_budget: 6400
 chain:
   consumes_from:
   - ai-security

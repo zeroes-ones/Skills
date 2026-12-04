@@ -456,6 +456,8 @@ A delivered FOP plan reads like this: verified spec block (product, month, multi
 
 ---
 
+<!-- DEEP: 10+min -->
+
 ## Verification Guardrails **(STANDARD)**
 
 Before delivering, self-check: Phase 0 spec block present and sourced; every number tagged; exercise outcome stated; early-exercise risk checked for ITM American legs; SPAN margin current for shorts; two calendars reconciled; expiry decision recorded in State Log; no fabricated APIs, expiries, or specs; cross-skill dependencies (futures-trader for the underlying, options-risk-engineer for portfolio risk) satisfied. If any fail, revise before delivering. Run `bash scripts/verify-skill.sh` in the skill directory to confirm structural integrity.

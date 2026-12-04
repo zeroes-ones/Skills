@@ -1,24 +1,25 @@
 {
   "description": "Recorded regression floor for the Tier-2 TF-IDF routing harness (scripts/run-routing-evals.js --ratchet). Not a target — a floor. rank1_rate and mrr must not fall below these values, and must_not_violations must not rise above its ceiling. Raise these when the router improves; lowering one is a deliberate act that shows up in the diff.",
   "harness": "scripts/run-routing-evals.js",
-  "suite": "all (tier2-routing-evals.json, core 49 cases)",
-  "corpus_skills": 327,
-  "cases": 49,
-  "rank1_rate": 0.72,
-  "mrr": 0.79,
-  "must_not_violations": 4,
+  "suite": "all (tier2-routing-evals.json, core + frontier suites)",
+  "corpus_skills": 359,
+  "cases": 98,
+  "rank1_rate": 0.84,
+  "mrr": 0.88,
+  "must_not_violations": 3,
   "measured": {
-    "date": "2026-09-19",
+    "date": "2026-12-03",
     "command": "node scripts/run-routing-evals.js --json",
-    "rank1_rate": 0.728,
-    "rank1_hits": 34,
-    "mrr": 0.799,
-    "must_not_violations": 4,
-    "description_collisions": 565
+    "rank1_rate": 0.863,
+    "rank1_hits": 84,
+    "mrr": 0.902,
+    "must_not_violations": 3,
+    "description_collisions": 652,
+    "note": "Raised from 0.824/0.866 (same day) after fixing a coexistence regression introduced by the new papercut-filer description (it was stealing the code-reviewer trigger on 'look at this code for potential issues') and applying surgical description boosts plus negative-scope clauses: code-reviewer, tdd-guide (via distributed-consistency-engineer's Do-NOT clause), database-designer (via multi-tenancy-engineering's Do-NOT clause), ceo-strategist, cto-advisor, accessibility-auditor, platform-engineer. 14 failures remain, dominated by the 2026-12 frontier suite (8) plus pre-existing near-ties; each is a coexistence or corpus-coverage item, not a regression. Both 2026 absolute targets are met."
   },
   "targets": {
-    "rank1_rate": 0.8,
-    "mrr": 0.9,
-    "note": "Aspirational. Reported as a gap by --ratchet; gated only in the harness default mode."
+    "rank1_rate": 0.9,
+    "mrr": 0.92,
+    "note": "2026 targets (0.8 / 0.9) are met: 0.863 / 0.902. The new aspirational targets are recorded for the next routing iteration (embedding/rerank or further coexistence work)."
   }
 }

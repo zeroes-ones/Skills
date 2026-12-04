@@ -24,7 +24,7 @@ tags:
   - architecture
   - mentorship
   - influence-without-authority
-token_budget: 4000
+token_budget: 5100
 chain:
   consumes_from:
     - skill-levels

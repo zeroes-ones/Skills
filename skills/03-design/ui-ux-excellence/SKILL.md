@@ -16,6 +16,7 @@ description: >
 license: MIT
 author: Sandeep Kumar Penchala
 type: design
+parent: design-and-ux
 status: stable
 version: 1.0.0
 updated: 2026-09-13
@@ -37,12 +38,14 @@ chain:
   examples:
     - skills/03-design/ui-ux-excellence/examples/backtest
   consumes_from:
+    - design-and-ux
     - ui-ux-designer
     - ux-researcher
     - product-manager
     - platform-hig-architect
     - typography-designer
   feeds_into:
+    - design-and-ux
     - ui-ux-designer
     - ux-writer
     - frontend-developer
@@ -156,6 +159,8 @@ And the expert distinguishes craft from polish. Polish is a surface treatment ap
 - **An expert-audience tool may legitimately skip guidance and empty-state teaching**, because the users are trained and the affordances are dense by preference. State the audience assumption instead of shipping the same density to everyone.
 - **A brand-defining interaction may intentionally exceed the motion budget**, if it is rare, non-blocking, and measured. Record the frame cost against the device baseline.
 - **A single-screen internal tool may not warrant a measurement apparatus.** Break R5 deliberately, in writing: "no baseline exists; improvement is unverifiable; accepted because the tool is used by four people."
+
+<!-- DEEP: 10+min — drills below are the full practice progression -->
 
 ## Deliberate Practice **(STANDARD)**
 

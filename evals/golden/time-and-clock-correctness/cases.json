@@ -1,0 +1,90 @@
+{
+  "skill": "time-and-clock-correctness",
+  "description": "Golden regression cases for time-and-clock-correctness: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "monotonic-durations",
+      "input": "Fix a timeout that breaks when NTP steps the clock.",
+      "expected_behavior": "Durations move to a monotonic clock.",
+      "checks": [
+        {
+          "label": "monotonic",
+          "patterns": [
+            "monotonic"
+          ]
+        },
+        {
+          "label": "wall",
+          "patterns": [
+            "wall",
+            "ntp"
+          ]
+        },
+        {
+          "label": "duration",
+          "patterns": [
+            "duration",
+            "timeout"
+          ]
+        }
+      ],
+      "reference_output": "Measure durations with a monotonic clock; the wall clock moves when NTP steps and corrupts wall-clock durations and timeouts."
+    },
+    {
+      "id": "dst-matrix",
+      "input": "Handle scheduling across timezones with DST.",
+      "expected_behavior": "UTC storage, edge conversion, and a DST test matrix.",
+      "checks": [
+        {
+          "label": "utc",
+          "patterns": [
+            "utc"
+          ]
+        },
+        {
+          "label": "iana",
+          "patterns": [
+            "iana",
+            "timezone"
+          ]
+        },
+        {
+          "label": "dst policies",
+          "patterns": [
+            "dst",
+            "ambiguous",
+            "matrix"
+          ]
+        }
+      ],
+      "reference_output": "Store instants as UTC, convert at the edge using IANA timezone names, and test the DST matrix covering spring-forward gaps and fall-back ambiguous times."
+    },
+    {
+      "id": "expiry-inventory",
+      "input": "Prevent certificate and credential expiries.",
+      "expected_behavior": "An expiry inventory with owners and lead-time alerts.",
+      "checks": [
+        {
+          "label": "expiry",
+          "patterns": [
+            "expiry"
+          ]
+        },
+        {
+          "label": "owner",
+          "patterns": [
+            "owner"
+          ]
+        },
+        {
+          "label": "alert",
+          "patterns": [
+            "alert",
+            "lead"
+          ]
+        }
+      ],
+      "reference_output": "Every expiry carries an owner, a lead time and an alert that fires before expiry; renewals are automated where possible."
+    }
+  ]
+}

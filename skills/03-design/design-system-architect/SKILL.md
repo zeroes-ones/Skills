@@ -13,6 +13,7 @@ description: >
 license: MIT
 author: Sandeep Kumar Penchala
 type: design
+parent: design-and-ux
 status: stable
 version: 1.0.0
 updated: 2026-09-14
@@ -32,11 +33,13 @@ chain:
   examples:
     - skills/03-design/design-system-architect/examples/backtest
   consumes_from:
+    - design-and-ux
     - brand-guidelines
     - typography-designer
     - platform-hig-architect
     - ui-ux-excellence
   feeds_into:
+    - design-and-ux
     - frontend-developer
     - mobile-developer
     - accessibility-auditor
@@ -471,6 +474,8 @@ Complete when every exemption in every gate carries a written reason a new contr
 - Two platforms name the same control differently and both compile
 - A design document describes a palette the product stopped shipping
 - A gate has never been seen failing, and everyone treats its clean report as evidence
+
+<!-- DEEP: 10+min -->
 
 ## Verification
 

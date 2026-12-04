@@ -33,25 +33,27 @@ token_budget: 3500
 portability: works with Claude Code, Copilot CLI, Cursor, OpenClaw, Gemini CLI
 chain:
   examples:
-    - skills/13-specialized/verification-independence-engineer/examples/backtest
+  - skills/13-specialized/verification-independence-engineer/examples/backtest
   consumes_from:
-    - verifier-design
-    - workflow-graph-authoring
-    - multi-agent-orchestration
-    - agent-eval-pipeline
-    - system-architect
-    - product-analyst
-    - observability-engineer
-    - cost-accounting
+  - verifier-design
+  - workflow-graph-authoring
+  - multi-agent-orchestration
+  - agent-eval-pipeline
+  - system-architect
+  - product-analyst
+  - observability-engineer
+  - cost-accounting
   feeds_into:
-    - agent-eval-pipeline
-    - multi-agent-orchestration
-    - workflow-graph-authoring
-    - agent-handoff-protocol
-    - code-reviewer
-    - tdd-guide
-    - observability-engineer
-    - contract-completeness-review
+  - agent-eval-pipeline
+  - multi-agent-orchestration
+  - workflow-graph-authoring
+  - agent-handoff-protocol
+  - code-reviewer
+  - tdd-guide
+  - observability-engineer
+  - contract-completeness-review
+  - formal-methods-advisor
+
 workflow:
   artifacts:
     inputs: [agent-system-design, quality-metric]
@@ -475,6 +477,8 @@ Run this sequence. Do not proceed past a failure.
   recipes, sources, related reading)
 - `scripts/verify-skill.sh` — runnable verification harness for this skill
 - Related: `agent-eval-pipeline`, `multi-agent-orchestration`, `workflow-graph-authoring`, `doubt-driven-development`, `verification-before-completion`
+
+<!-- DEEP: 10+min -->
 
 ## Failure Modes **(STANDARD)**
 

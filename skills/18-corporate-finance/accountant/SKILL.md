@@ -22,7 +22,7 @@ type: corporate-finance
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 3510
+token_budget: 4800
 chain:
   consumes_from:
   - saas-monetization-strategist

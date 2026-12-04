@@ -1,6 +1,7 @@
 ---
 status: stable
 type: development
+parent: mobile-engineering
 name: android-developer
 description: Android development with Kotlin, Jetpack Compose, Android SDK, Material Design 3, Gradle, Play Store deployment, and Android-specific architecture. Use when building Android applications, designing Android UI with Jetpack Compose/XML, configuring Gradle build variants, implementing Android-specific features (WorkManager, Room, Navigation), managing Play Store listings, or optimizing Android performance. Handles Android architecture patterns (MVVM, MVI), Kotlin coroutines/Flow, Android testing (JUnit, Espresso, Compose testing), and background processing. Do NOT use for iOS development, cross-platform mobile, or backend API development.
 author: Sandeep Kumar Penchala
@@ -8,9 +9,10 @@ license: MIT
 version: 1.0.0
 updated: 2026-07-24
 tags: [android, kotlin, jetpack-compose, mobile, play-store, gradle, material-design]
-token_budget: 4500
+token_budget: 5900
 chain:
   consumes_from:
+    - mobile-engineering
     - using-agent-skills
     - personal-productivity-developer
     - on-device-ai-engineer
@@ -29,15 +31,16 @@ chain:
     - code-formatting-and-linting
     - access-modifiers
   feeds_into:
-  - mobile-architecture-patterns
-  - access-tech-developer
-  - automation-engineer
-  - flutter-developer
-  - kotlin-multiplatform
-  - qa-engineer
-  - react-native-developer
-  - security-reviewer
-  - performance-engineer
+    - mobile-engineering
+    - mobile-architecture-patterns
+    - access-tech-developer
+    - automation-engineer
+    - flutter-developer
+    - kotlin-multiplatform
+    - qa-engineer
+    - react-native-developer
+    - security-reviewer
+    - performance-engineer
 ---
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor).
 

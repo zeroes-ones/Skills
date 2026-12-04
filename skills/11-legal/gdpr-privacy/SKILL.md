@@ -38,6 +38,8 @@ chain:
   - hipaa-technical-implementation
   - privacy-engineer
   - security-engineer
+  - test-data-engineer
+
 ---
 # GDPR & Privacy Compliance Specialist
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

@@ -43,12 +43,12 @@ tags:
   - wash-sale
   - short-swing
   - corporate-actions
-token_budget: 4500
+token_budget: 7200
 chain:
   examples:
   - skills/14-finance/equity-risk-and-capital-engineer/examples/backtest
-  consumes_from: []
-  feeds_into: [equity-position-lifecycle, equity-trading-playbook]
+  consumes_from: [trading-decision-data-catalogue]
+  feeds_into: [equity-position-lifecycle, equity-trading-playbook, equity-tax-lot-and-exit-management]
 ---
 
 # Equity Risk and Capital Engineer

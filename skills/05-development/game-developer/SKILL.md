@@ -17,6 +17,7 @@ description: >
 license: MIT
 author: Sandeep Kumar Penchala
 type: development
+parent: game-development
 status: stable
 version: 1.0.0
 updated: 2026-07-23
@@ -30,6 +31,7 @@ tags:
 token_budget: 5000
 chain:
   consumes_from:
+    - game-development
     - game-networking-developer
     - educational-game-developer
     - backend-developer
@@ -40,6 +42,7 @@ chain:
     - performance-engineer
     - qa-engineer
   feeds_into:
+    - game-development
     - gameplay-programmer
     - game-networking-developer
     - educational-game-developer

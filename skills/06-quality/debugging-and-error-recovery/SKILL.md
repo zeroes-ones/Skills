@@ -18,6 +18,7 @@ portability: works with Claude Code, Copilot CLI, Cursor, OpenClaw, Gemini CLI
 license: MIT
 allowed-tools: Read Grep Glob Bash
 type: quality
+parent: engineering-quality
 status: stable
 version: 1.0.0
 updated: 2026-07-23
@@ -32,9 +33,11 @@ tags:
   - minimal-reproduction
   - rubber-duck
   - stop-the-line
-token_budget: 5000
+token_budget: 6400
 chain:
   consumes_from:
+    - engineering-quality
+    - papercut-filer
     - using-agent-skills
     - senior-engineer-mode-router
     - backend-developer
@@ -44,6 +47,7 @@ chain:
     - incident-responder
     - site-reliability-engineer
   feeds_into:
+    - engineering-quality
     - incremental-implementation
     - code-reviewer
     - qa-engineer

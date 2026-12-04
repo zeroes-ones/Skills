@@ -26,7 +26,7 @@ tags:
   - assumption-surfacing
   - dependency-resolution
   - questioning
-token_budget: 3000
+token_budget: 5100
 chain:
   consumes_from:
     - using-agent-skills

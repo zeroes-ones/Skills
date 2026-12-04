@@ -1,0 +1,89 @@
+{
+  "skill": "test-adequacy-engineer",
+  "description": "Golden regression cases for test-adequacy-engineer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "coverage-limit",
+      "input": "Explain why 85 percent coverage is not adequacy.",
+      "expected_behavior": "Coverage proves execution; mutation proves detection.",
+      "checks": [
+        {
+          "label": "coverage",
+          "patterns": [
+            "coverage"
+          ]
+        },
+        {
+          "label": "mutation",
+          "patterns": [
+            "mutation"
+          ]
+        },
+        {
+          "label": "detection",
+          "patterns": [
+            "detect",
+            "execution"
+          ]
+        }
+      ],
+      "reference_output": "Coverage proves execution, not detection; mutation testing measures whether the tests would notice a fault."
+    },
+    {
+      "id": "gate-design",
+      "input": "Design a mutation gate for pull requests.",
+      "expected_behavior": "Change-scoped gate with a triaged threshold.",
+      "checks": [
+        {
+          "label": "change scoped",
+          "patterns": [
+            "change",
+            "scope",
+            "diff"
+          ]
+        },
+        {
+          "label": "threshold",
+          "patterns": [
+            "threshold",
+            "score"
+          ]
+        },
+        {
+          "label": "triage",
+          "patterns": [
+            "triage"
+          ]
+        }
+      ],
+      "reference_output": "The gate is change-scoped: mutants seeded in the diff, score threshold tuned to triage capacity, and every survivor triaged."
+    },
+    {
+      "id": "equivalent-mutants",
+      "input": "Handle a flood of surviving mutants.",
+      "expected_behavior": "Survivors classified into real, equivalent and trivial.",
+      "checks": [
+        {
+          "label": "equivalent",
+          "patterns": [
+            "equivalent"
+          ]
+        },
+        {
+          "label": "trivial",
+          "patterns": [
+            "trivial"
+          ]
+        },
+        {
+          "label": "real",
+          "patterns": [
+            "real",
+            "document"
+          ]
+        }
+      ],
+      "reference_output": "Triage survivors into real, equivalent and trivial; document each equivalent with a written justification."
+    }
+  ]
+}

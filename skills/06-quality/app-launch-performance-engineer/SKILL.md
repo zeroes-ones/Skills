@@ -16,6 +16,7 @@ description: >
 license: MIT
 author: Sandeep Kumar Penchala
 type: quality
+parent: engineering-quality
 status: stable
 version: 1.0.0
 updated: 2026-09-13
@@ -38,11 +39,13 @@ chain:
   examples:
     - skills/06-quality/app-launch-performance-engineer/examples/backtest
   consumes_from:
+    - engineering-quality
     - library-linkage-architect
     - performance-engineer
     - mobile-architecture-patterns
     - desktop-architecture-patterns
   feeds_into:
+    - engineering-quality
     - library-linkage-architect
     - mobile-developer
     - ios-developer
@@ -161,6 +164,8 @@ And the expert knows that a launch budget without a gate decays. Every release a
 - **A cold-start-only budget may be the right scope for an app that is almost always warm** — but say so, and still measure cold for the users who hit it (after an OS update, after a crash, after a memory kill).
 - **Optimising a mode nobody hits is legitimate as an experiment**, provided it is labelled as one. Do not let it displace work on the mode with complaints behind it.
 - **A platform's guidance may be superseded by your own user data.** If the published threshold does not match your users, follow your data — and record that you diverged deliberately.
+
+<!-- DEEP: 10+min — drills below are the full practice progression -->
 
 ## Deliberate Practice **(STANDARD)**
 

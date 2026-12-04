@@ -14,6 +14,7 @@ description: >
 license: MIT
 author: Sandeep Kumar Penchala
 type: development
+parent: game-development
 status: stable
 version: 1.0.0
 updated: 2026-07-25
@@ -31,6 +32,7 @@ tags:
 token_budget: 5000
 chain:
   consumes_from:
+    - game-development
     - education-access-developer
     - accessibility-auditor
     - content-strategist
@@ -42,6 +44,7 @@ chain:
     - ui-ux-designer
     - ux-researcher
   feeds_into:
+    - game-development
     - qa-engineer
     - accessibility-testing
     - game-developer

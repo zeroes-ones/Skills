@@ -33,7 +33,7 @@ tags:
   - sidecar
   - wasm-abi
   - update-model
-token_budget: 3500
+token_budget: 4500
 chain:
   examples:
     - skills/04-architecture/library-linkage-architect/examples/backtest
@@ -164,6 +164,8 @@ Finally, the expert knows that a boundary you did not declare is a boundary you 
 - **A single-vendor internal tool may ship a private shared library with no ABI policy**, because there is exactly one consumer released in lockstep. Say so, and note what changes if a second consumer appears.
 - **A deliberately version-locked bundle of shared objects may pin all its dependencies** — the "one release, one tested set" model, as used by some runtimes and applications. That is a legitimate choice with a stated update cadence, not a failure to version.
 - **A plugin may target WASM rather than a native ABI** even where native would be faster, because sandboxing untrusted extensions is a security requirement. State the trade rather than presenting it as the default.
+
+<!-- DEEP: 10+min — drills below are the full practice progression -->
 
 ## Deliberate Practice **(STANDARD)**
 

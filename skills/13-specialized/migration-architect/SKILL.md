@@ -22,10 +22,24 @@ type: specialized
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 2200
+token_budget: 7000
 chain:
-  consumes_from: ["system-architect", "database-designer", "devops-engineer", cross-repo-refactoring, deprecation-engineer, git-submodules, using-agent-skills]
-  feeds_into: ["devops-engineer", "database-reliability-engineer", "backend-developer", deprecation-engineer]
+  consumes_from:
+  - system-architect
+  - database-designer
+  - devops-engineer
+  - cross-repo-refactoring
+  - deprecation-engineer
+  - git-submodules
+  - using-agent-skills
+  - legacy-sustainability-engineer
+  - api-evolution-engineer
+  feeds_into:
+  - devops-engineer
+  - database-reliability-engineer
+  - backend-developer
+  - deprecation-engineer
+
 workflow:
   artifacts:
     inputs: [migration-scope]

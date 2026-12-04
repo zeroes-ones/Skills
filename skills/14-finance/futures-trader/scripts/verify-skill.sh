@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # Verification harness for futures-trader
 # Run: bash scripts/verify-skill.sh
 set -euo pipefail
@@ -51,4 +52,3 @@ echo "========================================"
 if [ $FAIL -gt 0 ]; then
     exit 1
 fi
-

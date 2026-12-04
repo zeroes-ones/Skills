@@ -408,6 +408,8 @@ A resilience design where every remote call has a timeout derived from a stated 
 - One shared connection pool across all tenants
 - "We'll add jitter later" in a code comment
 
+<!-- DEEP: 10+min -->
+
 ## Verification
 
 Run this sequence. Do not proceed past a failure.

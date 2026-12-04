@@ -23,7 +23,7 @@ tags:
 - behavior-change
 - hemophilia
 - rare-disease
-token_budget: 3500
+token_budget: 6600
 chain:
   consumes_from:
   - health-condition-supporter

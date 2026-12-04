@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "skill-curator",
+  "description": "Per-skill evaluation for skill-curator \u2014 trigger routing and core behaviour. Golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Route a request about deciding whether to promote, tier, consolidate, or retire a skill to the right skill.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        {
+          "type": "skill_activated",
+          "skill": "skill-curator"
+        },
+        {
+          "type": "output_contains",
+          "patterns": [
+            "skill-curator"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Route a request about writing a brand-new skill's content (routes to writing-great-skills) without activating this skill.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        {
+          "type": "skill_not_activated",
+          "skill": "skill-curator"
+        }
+      ]
+    }
+  ]
+}

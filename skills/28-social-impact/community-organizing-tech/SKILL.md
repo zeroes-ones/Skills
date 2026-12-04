@@ -30,7 +30,7 @@ tags:
   - collective-action
   - nonprofit
   - community-building
-token_budget: 5000
+token_budget: 7200
 chain:
   consumes_from:
     - nonprofit-fundraising-engineer

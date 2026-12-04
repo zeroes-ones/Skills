@@ -27,7 +27,7 @@ tags:
 - function-calling
 - model-evaluation
 - hallucination-detection
-token_budget: 5000
+token_budget: 7700
 chain:
   examples:
   - skills/22-ai-engineering/llm-engineer/examples/backtest

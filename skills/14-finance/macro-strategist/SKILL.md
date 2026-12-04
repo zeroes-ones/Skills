@@ -1,5 +1,6 @@
 ---
 version: 1.0.0
+updated: 2026-09-08
 status: stable
 type: finance
 name: macro-strategist
@@ -518,17 +519,32 @@ Use this skill when the task matches the description's trigger conditions. When 
 1. Is the task in this skill's scope? If no, route to the owning skill.
 2. Is the required input available and verifiable? If no, request or escalate.
 3. Is the output verifiable against the request? If no, revise with evidence.
+
+```
 ### Decision Tree 1: In-scope or out?
-* In-scope: follow Core Workflow and verify.
-* Out-of-scope: route to the owning skill and stop.
+
+Is the task in this skill's scope? If no, route to the owning skill?
+├─ In-scope
+│  follow Core Workflow and verify.
+└─ Out-of-scope
+   route to the owning skill and stop.
 
 ### Decision Tree 2: Verify locally or escalate?
-* Locally verifiable: run the check and record the result.
-* Blocked externally: escalate once with full context.
+
+Is the required input available and verifiable? If no, request or escalate?
+├─ Locally verifiable
+│  run the check and record the result.
+└─ Blocked externally
+   escalate once with full context.
 
 ### Decision Tree 3: Ship or revise?
-* Meets What Good Looks Like: deliver with evidence.
-* Gaps found: revise before delivering.
+
+Is the output verifiable against the request? If no, revise with evidence?
+├─ Meets What Good Looks Like
+│  deliver with evidence.
+└─ Gaps found
+   revise before delivering.
+```
 
 ## Core Workflow
 

@@ -1,9 +1,10 @@
 ---
 version: 1.0.0
+updated: 2026-09-20
 status: stable
 type: development
 license: MIT
-token_budget: 3000
+token_budget: 4500
 name: nonprofit-fundraising-engineer
 description: >
   Use when building or optimizing online donation platforms, implementing

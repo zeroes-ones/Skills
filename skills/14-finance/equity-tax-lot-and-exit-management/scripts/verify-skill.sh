@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 # verify-skill.sh — structural self-check for the equity-tax-lot-and-exit-management skill.
 #
 # Verifies this skill's own structure: required sections, frontmatter fields, content

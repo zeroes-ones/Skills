@@ -457,6 +457,8 @@ Complete when severity was chosen from measured true and false positive counts.
 Complete when the fire case has been re-run in the exact configuration where the check is wired.
 Complete when the check's "does NOT catch" column is written where the next reader will find it.
 
+<!-- DEEP: 10+min -->
+
 ## Verification
 
 Run this sequence. Do not proceed past a failure.

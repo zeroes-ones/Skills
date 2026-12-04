@@ -20,17 +20,20 @@ tags:
   - cross-platform
 author: Sandeep Kumar Penchala
 type: design
+parent: game-development
 status: stable
 version: 1.0.0
 updated: 2026-07-26
 token_budget: 3200
 chain:
   consumes_from:
+    - game-development
     - ux-researcher
     - material-design-expert
     - ui-ux-designer
     - accessibility-auditor
   feeds_into:
+    - game-development
     - game-developer
     - frontend-developer
     - mobile-developer

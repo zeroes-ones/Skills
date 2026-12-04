@@ -1,0 +1,92 @@
+{
+  "skill": "office-document-engineer",
+  "description": "Golden regression cases for office-document-engineer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "format-choice",
+      "input": "Pick an output format for a customer contract.",
+      "expected_behavior": "Format follows the consumer and lifecycle.",
+      "checks": [
+        {
+          "label": "editable",
+          "patterns": [
+            "editable",
+            "docx"
+          ]
+        },
+        {
+          "label": "fixed",
+          "patterns": [
+            "pdf"
+          ]
+        },
+        {
+          "label": "data types",
+          "patterns": [
+            "xlsx",
+            "type"
+          ]
+        }
+      ],
+      "reference_output": "DOCX for editable outputs, PDF for fixed-layout reading and signing, XLSX with explicit cell types when the consumer is data."
+    },
+    {
+      "id": "validation",
+      "input": "Ship a generated report safely.",
+      "expected_behavior": "Real-reader validation before delivery.",
+      "checks": [
+        {
+          "label": "open",
+          "patterns": [
+            "open",
+            "reader"
+          ]
+        },
+        {
+          "label": "structure",
+          "patterns": [
+            "structure",
+            "zip"
+          ]
+        },
+        {
+          "label": "validat",
+          "patterns": [
+            "validat",
+            "snapshot"
+          ]
+        }
+      ],
+      "reference_output": "Open every generated file in a real reader, check the package structure, and validate rendering against a snapshot before delivery."
+    },
+    {
+      "id": "escape-and-overflow",
+      "input": "Handle ugly content in a generated invoice.",
+      "expected_behavior": "Boundary escaping and overflow fixtures.",
+      "checks": [
+        {
+          "label": "escape",
+          "patterns": [
+            "escape",
+            "boundary"
+          ]
+        },
+        {
+          "label": "overflow",
+          "patterns": [
+            "overflow",
+            "long"
+          ]
+        },
+        {
+          "label": "fixture",
+          "patterns": [
+            "fixture",
+            "unicode"
+          ]
+        }
+      ],
+      "reference_output": "Escape at the boundary; fixtures cover the 400-character name, empty fields, special characters and Unicode so overflow is designed, not discovered."
+    }
+  ]
+}

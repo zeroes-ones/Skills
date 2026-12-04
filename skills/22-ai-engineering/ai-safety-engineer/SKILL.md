@@ -23,7 +23,7 @@ tags:
   - responsible-ai
   - health-ai
   - llm-safety
-token_budget: 3800
+token_budget: 5200
 chain:
   consumes_from:
     - ai-engineer

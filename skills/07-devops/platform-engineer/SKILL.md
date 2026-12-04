@@ -1,13 +1,6 @@
 ---
 name: platform-engineer
-description: >
-  Use when designing Internal Developer Platforms, creating golden path templates,
-  implementing developer portals (Backstage, Port), building self-service
-  infrastructure modules, or improving developer experience through scaffolding and
-  automation. Handles IDP architecture, golden path design, self-service IaC,
-  developer portal setup, scaffolding toolchains, ephemeral environments, and
-  platform-as-product operating models. Do NOT use for cloud architecture design,
-  CI/CD pipeline authoring, or Kubernetes cluster operations.
+description: "> Use when designing Internal Developer Platforms, creating golden path templates, implementing developer portals (Backstage, Port), building self-service infrastructure modules for deploying microservices to production, or improving developer experience through scaffolding and automation. Handles IDP architecture, golden path design, self-service IaC, developer portal setup, scaffolding toolchains, ephemeral environments, and platform-as-product operating models. Do NOT use for cloud architecture design, CI/CD pipeline authoring, or Kubernetes cluster operations."
 license: MIT
 tags:
 - platform
@@ -23,7 +16,7 @@ type: devops
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 3525
+token_budget: 5200
 chain:
   consumes_from:
   - using-agent-skills
@@ -41,6 +34,7 @@ chain:
   - devops-engineer
   - docker-kubernetes
   - observability-engineer
+  - infrastructure-as-code-engineer
   feeds_into:
   - repo-scaffolding
   - cross-agent-skills-packaging

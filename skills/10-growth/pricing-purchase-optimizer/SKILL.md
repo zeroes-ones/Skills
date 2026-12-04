@@ -1,5 +1,6 @@
 ---
 version: 1.0.0
+updated: 2026-09-08
 status: stable
 type: growth
 license: MIT

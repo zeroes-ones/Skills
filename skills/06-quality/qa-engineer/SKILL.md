@@ -1,7 +1,7 @@
 ---
 name: qa-engineer
 description: 'Use when designing test strategies, implementing test automation frameworks, configuring Playwright or Cypress for e2e testing, setting up performance testing with k6, or establishing coverage
-  goals and quality metrics. Handles test pyramid design, API contract testing, test data management, and CI integration for continuous quality. Do NOT use for accessibility-specific testing, security auditing,
+  goals and quality metrics., building the QA regression suite for a release. Handles test pyramid design, API contract testing, test data management, and CI integration for continuous quality. Do NOT use for accessibility-specific testing, security auditing,
   code review, or production incident response.
 
   '
@@ -20,7 +20,7 @@ tags:
 - coverage
 - quality
 - e2e
-token_budget: 4000
+token_budget: 8800
 chain:
   examples:
   - skills/06-quality/qa-engineer/examples/backtest
@@ -84,6 +84,7 @@ chain:
   - website-builder
   - browser-testing-with-devtools
   - inclusive-design-engineer
+  - test-data-engineer
   feeds_into:
   - verifier-design
   - verification-before-completion
@@ -130,6 +131,7 @@ chain:
   - security-reviewer
   - tdd-guide
   - website-builder
+
 workflow:
   artifacts:
     inputs: [change]

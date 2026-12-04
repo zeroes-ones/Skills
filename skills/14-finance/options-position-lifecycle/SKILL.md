@@ -92,7 +92,7 @@ This skill owns **three things and only three things** for a position that is al
 
 ---
 
-## Ground Rules
+## Ground Rules — Read Before Anything Else
 
 Read these before anything else in this skill. They are mechanical, not aspirational: each has a trigger that can be detected and a response that can be enforced.
 

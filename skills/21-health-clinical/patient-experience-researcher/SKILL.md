@@ -23,7 +23,7 @@ tags:
   - clinical-trial-recruitment
   - health-literacy
   - chronic-condition-research
-token_budget: 4000
+token_budget: 6500
 chain:
   consumes_from:
     - ux-researcher

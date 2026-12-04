@@ -22,7 +22,7 @@ type: strategy
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 2715
+token_budget: 4600
 chain:
   consumes_from:
   - using-agent-skills

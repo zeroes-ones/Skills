@@ -26,19 +26,20 @@ chain:
   examples:
   - skills/13-specialized/brownfield-adoption-planner/examples/backtest
   consumes_from:
-    - system-architect
-    - security-reviewer
-    - compliance-officer
-    - codebase-design
-    - business-strategist
+  - system-architect
+  - security-reviewer
+  - compliance-officer
+  - codebase-design
+  - business-strategist
   feeds_into:
-    - code-reviewer
-    - qa-engineer
-    - incremental-implementation
-    - ci-cd-builder
-    - observability-engineer
-    - code-simplification
-    - teach
+  - code-reviewer
+  - qa-engineer
+  - incremental-implementation
+  - ci-cd-builder
+  - observability-engineer
+  - code-simplification
+  - teach
+  - legacy-sustainability-engineer
 
 ---
 **(QUICK: 30s)** Route: run Core Workflow with standard checks.

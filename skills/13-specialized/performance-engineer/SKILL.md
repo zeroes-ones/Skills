@@ -1,6 +1,6 @@
 ---
 name: performance-engineer
-description: 'Use when profiling application performance, diagnosing bottlenecks, running load tests, or establishing performance budgets and SLOs. Handles performance profiling (flame graphs, CPU/memory/I/O
+description: 'Use when profiling application performance, diagnosing bottlenecks, running load tests, or establishing performance budgets and SLOs., profiling API latency at p99 and hot paths during peak hours. Handles performance profiling (flame graphs, CPU/memory/I/O
   analysis), load testing (k6, wrk, Artillery), frontend optimization (Core Web Vitals, bundle analysis), database query optimization, caching strategies, and performance budget enforcement. Do NOT use
   for infrastructure provisioning, CI/CD optimization, or security auditing.
 
@@ -18,58 +18,63 @@ tags:
 - optimization
 author: Sandeep Kumar Penchala
 type: specialized
+parent: engineering-quality
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 7700
 chain:
   examples:
   - skills/13-specialized/performance-engineer/examples/backtest
   consumes_from:
-  - using-agent-skills
-  - event-driven-architect
-  - agent-persona-orchestrator
-  - senior-engineer-mode-router
-  - android-developer
-  - backend-developer
-  - civic-tech-developer
-  - database-designer
-  - desktop-developer
-  - embedded-engineer
-  - fintech-app-developer
-  - game-developer
-  - game-networking-developer
-  - macos-developer
-  - marketplace-platform-builder
-  - observability-engineer
-  - website-builder
-  - resilience-pattern-engineer
-  - library-linkage-architect
-  - app-launch-performance-engineer
-  - caching-architect
+    - engineering-quality
+    - using-agent-skills
+    - event-driven-architect
+    - agent-persona-orchestrator
+    - senior-engineer-mode-router
+    - android-developer
+    - backend-developer
+    - civic-tech-developer
+    - database-designer
+    - desktop-developer
+    - embedded-engineer
+    - fintech-app-developer
+    - game-developer
+    - game-networking-developer
+    - macos-developer
+    - marketplace-platform-builder
+    - observability-engineer
+    - website-builder
+    - resilience-pattern-engineer
+    - library-linkage-architect
+    - app-launch-performance-engineer
+    - caching-architect
   feeds_into:
-  - shipping-and-launch
-  - gameplay-programmer
-  - game-engine-architect
-  - build-system-design
-  - browser-testing-with-devtools
-  - android-developer
-  - backend-developer
-  - civic-tech-developer
-  - desktop-developer
-  - devops-engineer
-  - embedded-engineer
-  - fintech-app-developer
-  - game-developer
-  - game-networking-developer
-  - hardware-architect
-  - macos-developer
-  - marketplace-platform-builder
-  - site-reliability-engineer
-  - website-builder
-  - app-launch-performance-engineer
-  - native-interop-engineer
-  - caching-architect
+    - engineering-quality
+    - shipping-and-launch
+    - gameplay-programmer
+    - game-engine-architect
+    - build-system-design
+    - browser-testing-with-devtools
+    - android-developer
+    - backend-developer
+    - civic-tech-developer
+    - desktop-developer
+    - devops-engineer
+    - embedded-engineer
+    - fintech-app-developer
+    - game-developer
+    - game-networking-developer
+    - hardware-architect
+    - macos-developer
+    - marketplace-platform-builder
+    - site-reliability-engineer
+    - website-builder
+    - app-launch-performance-engineer
+    - native-interop-engineer
+    - caching-architect
+    - capacity-planning-engineer
+
 workflow:
   artifacts:
     inputs: [service-design, traffic-model]

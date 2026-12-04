@@ -24,40 +24,41 @@ chain:
   consumes_from:
   - using-agent-skills
   feeds_into:
-    - cross-skill-communication
-    - backend-developer
-    - frontend-developer
-    - fullstack-developer
-    - mobile-developer
-    - system-architect
-    - api-designer
-    - database-designer
-    - ui-ux-designer
-    - product-manager
-    - product-strategist
-    - devops-engineer
-    - code-reviewer
-    - qa-engineer
-    - security-reviewer
-    - engineering-manager
-    - staff-engineer
-    - director-engineering
-    - vp-engineering
-    - cloud-architect
-    - platform-engineer
-    - site-reliability-engineer
-    - observability-engineer
-    - docker-kubernetes
-    - ci-cd-builder
-    - business-strategist
-    - ceo-strategist
-    - cto-advisor
-    - ux-researcher
-    - brand-guidelines
-    - accessibility-auditor
-    - networking-engineer
-    - tdd-guide
-    - scrum-master
+  - skill-curator
+  - cross-skill-communication
+  - backend-developer
+  - frontend-developer
+  - fullstack-developer
+  - mobile-developer
+  - system-architect
+  - api-designer
+  - database-designer
+  - ui-ux-designer
+  - product-manager
+  - product-strategist
+  - devops-engineer
+  - code-reviewer
+  - qa-engineer
+  - security-reviewer
+  - engineering-manager
+  - staff-engineer
+  - director-engineering
+  - vp-engineering
+  - cloud-architect
+  - platform-engineer
+  - site-reliability-engineer
+  - observability-engineer
+  - docker-kubernetes
+  - ci-cd-builder
+  - business-strategist
+  - ceo-strategist
+  - cto-advisor
+  - ux-researcher
+  - brand-guidelines
+  - accessibility-auditor
+  - networking-engineer
+  - tdd-guide
+  - scrum-master
 
 license: MIT
 output: "reference"

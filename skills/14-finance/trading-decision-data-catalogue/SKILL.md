@@ -39,12 +39,12 @@ tags:
   - edgar
   - base-rate
   - data-quality
-token_budget: 4500
+token_budget: 6000
 chain:
   examples:
   - skills/14-finance/trading-decision-data-catalogue/examples/backtest
-  consumes_from: []
-  feeds_into: [equity-position-lifecycle, options-position-lifecycle, market-data-engineer]
+  consumes_from: [trade-performance-analyst]
+  feeds_into: [equity-position-lifecycle, options-position-lifecycle, market-data-engineer, equity-risk-and-capital-engineer, trading-desk-sheets]
 ---
 
 # Trading Decision Data Catalogue
@@ -162,7 +162,7 @@ What is the user actually trying to decide?
 | "It's a threshold security, so it's being manipulated." | The SEC states appearance on the threshold list "should not be interpreted as connoting anything negative about the particular issuer" `[VERIFIED — SEC]`. The list is a **CONSTRAINT** that changes what a short seller can do, not a SIGNAL about the company. |
 | "I read that 0DTE is 59% of SPX volume." | That figure sits on a marketing page with **no as-of date** `[ESTIMATED — undated vendor marketing page]`. An undated market-share statistic is not a statistic; it is a claim that was true on a day nobody recorded, if ever. Do not put it in a chart, and say why when asked. |
 
-## Ground Rules
+## Ground Rules — Read Before Anything Else
 
 **Read before anything else.** Every rule below has a mechanical trigger and a specific violation
 response. The triggers make these rules enforceable by a machine and reviewable by a person; an

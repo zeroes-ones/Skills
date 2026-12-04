@@ -1,0 +1,89 @@
+{
+  "skill": "capacity-planning-engineer",
+  "description": "Golden regression cases for capacity-planning-engineer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "headroom-policy",
+      "input": "Plan capacity for a service that is hitting saturation during peaks.",
+      "expected_behavior": "The plan states utilization targets and a headroom policy with numbers.",
+      "checks": [
+        {
+          "label": "headroom",
+          "patterns": [
+            "headroom"
+          ]
+        },
+        {
+          "label": "utilization",
+          "patterns": [
+            "utilization",
+            "percent"
+          ]
+        },
+        {
+          "label": "shed alert",
+          "patterns": [
+            "shed",
+            "alert"
+          ]
+        }
+      ],
+      "reference_output": "Set pooled utilization target <= 0.7, headroom policy with target 30 percent spare, floor 10 percent, and an alert that fires at 70 percent of the shed threshold."
+    },
+    {
+      "id": "shed-order",
+      "input": "Design overload behaviour before a known launch peak.",
+      "expected_behavior": "A shed order is written before the incident, in balancer units.",
+      "checks": [
+        {
+          "label": "shed order",
+          "patterns": [
+            "shed",
+            "order"
+          ]
+        },
+        {
+          "label": "graceful",
+          "patterns": [
+            "429",
+            "retry-after"
+          ]
+        },
+        {
+          "label": "last resort",
+          "patterns": [
+            "503"
+          ]
+        }
+      ],
+      "reference_output": "Shed order decided ahead of the peak: non-critical reads first, 429 with Retry-After at 85 percent capacity, hard 503 only as the last resort."
+    },
+    {
+      "id": "autoscaling-failure-modes",
+      "input": "Audit an autoscaling policy.",
+      "expected_behavior": "The audit names the policy's failure modes and their fixes.",
+      "checks": [
+        {
+          "label": "flapping",
+          "patterns": [
+            "flapping"
+          ]
+        },
+        {
+          "label": "cold start",
+          "patterns": [
+            "cold",
+            "stampede"
+          ]
+        },
+        {
+          "label": "cooldown",
+          "patterns": [
+            "cooldown"
+          ]
+        }
+      ],
+      "reference_output": "Failure modes: flapping from cooldown shorter than warm-up, cold-start stampede when scaling on lag, and quota ceilings; set cooldown >= warm-up."
+    }
+  ]
+}

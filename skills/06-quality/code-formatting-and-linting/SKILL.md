@@ -41,26 +41,28 @@ tags:
 token_budget: 3500
 chain:
   examples:
-    - skills/06-quality/code-formatting-and-linting/examples/backtest
+  - skills/06-quality/code-formatting-and-linting/examples/backtest
   consumes_from:
-    - code-reviewer
-    - repo-scaffolding
-    - build-system-design
-    - git-workflow
-    - ci-cd-builder
-    - typography-designer
+  - code-reviewer
+  - repo-scaffolding
+  - build-system-design
+  - git-workflow
+  - ci-cd-builder
+  - typography-designer
   feeds_into:
-    - verifier-design
-    - code-reviewer
-    - repo-scaffolding
-    - ci-cd-builder
-    - git-workflow
-    - merge-conflict-resolver
-    - dependency-governance
-    - frontend-developer
-    - backend-developer
-    - ios-developer
-    - android-developer
+  - verifier-design
+  - code-reviewer
+  - repo-scaffolding
+  - ci-cd-builder
+  - git-workflow
+  - merge-conflict-resolver
+  - dependency-governance
+  - frontend-developer
+  - backend-developer
+  - ios-developer
+  - android-developer
+  - static-analysis-engineer
+
 portability: works with Claude Code, Copilot CLI, Cursor, OpenClaw, Gemini CLI
 workflow:
   artifacts:
@@ -167,6 +169,8 @@ And the expert knows that enforcement location determines whether the standard e
 - **A research or prototype branch may relax linting entirely**, because the code is not intended to survive. State that it is a prototype, and keep the policy for anything merged.
 - **A single-language repo may skip `.editorconfig`**, because the language's formatter already decides everything. Break R5's "portable policy" by observing that there is nothing to make portable yet.
 - **A team mid-migration may run two formatters with a documented cutover date.** That is a migration, not a policy; record the date and the rule that the end state has one formatter per language.
+
+<!-- DEEP: 10+min — drills below are the full practice progression -->
 
 ## Deliberate Practice **(STANDARD)**
 

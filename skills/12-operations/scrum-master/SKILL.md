@@ -1,7 +1,7 @@
 ---
 name: scrum-master
 description: >
-  Use when facilitating sprint ceremonies, coaching backlog refinement, diagnosing delivery bottlenecks
+  Use when planning the next sprint and prioritizing the backlog, facilitating sprint ceremonies, coaching backlog refinement, diagnosing delivery bottlenecks
   with agile metrics, removing team impediments, assessing team health and psychological safety, or
   enforcing Definition of Done. Handles Scrum framework implementation, continuous improvement,
   and team coaching. Do NOT use for project planning (WBS/Gantt), cross-team program management,
@@ -21,7 +21,7 @@ type: operations
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 5400
 chain:
   consumes_from:
   - skill-levels

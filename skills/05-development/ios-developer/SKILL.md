@@ -6,6 +6,7 @@ author: Sandeep Kumar Penchala
 license: MIT
 portability: spec_level
 type: development
+parent: mobile-engineering
 status: stable
 version: 1.0.0
 updated: 2026-07-24
@@ -22,6 +23,7 @@ tags:
 token_budget: 4500
 chain:
   consumes_from:
+    - mobile-engineering
     - using-agent-skills
     - personal-productivity-developer
     - on-device-ai-engineer
@@ -37,6 +39,7 @@ chain:
     - code-formatting-and-linting
     - access-modifiers
   feeds_into:
+    - mobile-engineering
     - mobile-architecture-patterns
     - access-tech-developer
     - automation-engineer

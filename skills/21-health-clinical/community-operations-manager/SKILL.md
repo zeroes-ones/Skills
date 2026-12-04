@@ -22,7 +22,7 @@ tags:
 - patient-engagement
 - health-community
 - support-groups
-token_budget: 4000
+token_budget: 5500
 chain:
   consumes_from:
   - content-policy-manager

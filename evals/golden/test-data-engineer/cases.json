@@ -1,0 +1,91 @@
+{
+  "skill": "test-data-engineer",
+  "description": "Golden regression cases for test-data-engineer: core decision trees, hard rules, and verification behaviour.",
+  "cases": [
+    {
+      "id": "privacy-pipeline",
+      "input": "Replace copy-production with a legal pipeline.",
+      "expected_behavior": "PII is scrubbed at extraction, in the pipeline.",
+      "checks": [
+        {
+          "label": "no raw pii",
+          "patterns": [
+            "pii",
+            "raw"
+          ]
+        },
+        {
+          "label": "at extraction",
+          "patterns": [
+            "extraction",
+            "pipeline"
+          ]
+        },
+        {
+          "label": "by construction",
+          "patterns": [
+            "construction",
+            "code"
+          ]
+        }
+      ],
+      "reference_output": "No raw PII crosses into non-production environments; scrubbing happens in the pipeline at extraction, by construction, never as a manual step."
+    },
+    {
+      "id": "production-shape",
+      "input": "Make synthetic data behave like production.",
+      "expected_behavior": "Property lists and distribution verification.",
+      "checks": [
+        {
+          "label": "properties",
+          "patterns": [
+            "propert",
+            "distribution"
+          ]
+        },
+        {
+          "label": "shape",
+          "patterns": [
+            "shape",
+            "referential"
+          ]
+        },
+        {
+          "label": "verify",
+          "patterns": [
+            "verify",
+            "test"
+          ]
+        }
+      ],
+      "reference_output": "State the production properties the dataset preserves and verify them with distribution and referential-integrity tests."
+    },
+    {
+      "id": "determinism",
+      "input": "Make test fixtures reproducible.",
+      "expected_behavior": "Seeded, versioned, deterministic fixtures.",
+      "checks": [
+        {
+          "label": "seed",
+          "patterns": [
+            "seed"
+          ]
+        },
+        {
+          "label": "version",
+          "patterns": [
+            "version"
+          ]
+        },
+        {
+          "label": "deterministic",
+          "patterns": [
+            "deterministic",
+            "reproduc"
+          ]
+        }
+      ],
+      "reference_output": "Fixtures are versioned and generators seeded; the same seed reproduces the same dataset on every machine and run."
+    }
+  ]
+}

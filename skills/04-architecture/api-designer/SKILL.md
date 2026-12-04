@@ -20,7 +20,7 @@ type: architecture
 status: stable
 version: 1.1.0
 updated: 2026-07-23
-token_budget: 4000
+token_budget: 6400
 chain:
   examples:
   - skills/04-architecture/api-designer/examples/backtest
@@ -35,6 +35,7 @@ chain:
   - system-architect
   - plugin-ecosystem-architect
   - access-modifiers
+  - distributed-consistency-engineer
   feeds_into:
   - deprecation-engineer
   - website-builder
@@ -64,6 +65,9 @@ chain:
   - access-modifiers
   - caching-architect
   - contract-completeness-review
+  - api-evolution-engineer
+  - mcp-server-builder
+
 workflow:
   artifacts:
     inputs: [domain-model]
