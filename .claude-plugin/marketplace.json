@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "zeroes-ones-all",
-      "description": "All 329 skills in one plugin (flat discovery layer)",
+      "description": "All 363 skills in one plugin (flat discovery layer)",
       "source": "./plugins/zeroes-ones-all"
     },
     {
@@ -18,7 +18,7 @@
     },
     {
       "name": "framework",
-      "description": "6 skills: agent-persona-orchestrator, cross-skill-communication, senior-engineer-mode-router, skill-levels, using-agent-skills, writing-great-skills, \u2026 (00-framework)",
+      "description": "8 skills: agent-persona-orchestrator, cross-skill-communication, papercut-filer, senior-engineer-mode-router, skill-curator, skill-levels, \u2026 (00-framework)",
       "source": "./plugins/framework"
     },
     {
@@ -33,37 +33,37 @@
     },
     {
       "name": "design",
-      "description": "13 skills: accessibility-auditor, apple-hig-expert, brand-guidelines, design-system-architect, fintech-ui-designer, game-ui-designer, \u2026 (03-design)",
+      "description": "14 skills: accessibility-auditor, apple-hig-expert, brand-guidelines, design-and-ux, design-system-architect, fintech-ui-designer, \u2026 (03-design)",
       "source": "./plugins/design"
     },
     {
       "name": "architecture",
-      "description": "15 skills: api-designer, caching-architect, codebase-design, database-designer, desktop-architecture-patterns, event-driven-architect, \u2026 (04-architecture)",
+      "description": "19 skills: adr-and-decision-records, api-designer, api-evolution-engineer, caching-architect, codebase-design, database-designer, \u2026 (04-architecture)",
       "source": "./plugins/architecture"
     },
     {
       "name": "development",
-      "description": "30 skills: access-modifiers, android-developer, backend-developer, blockchain-developer, casual-game-developer, coding-interview-prep, \u2026 (05-development)",
+      "description": "31 skills: access-modifiers, android-developer, backend-developer, blockchain-developer, casual-game-developer, coding-interview-prep, \u2026 (05-development)",
       "source": "./plugins/development"
     },
     {
       "name": "quality",
-      "description": "14 skills: accessibility-testing, api-test-suite-builder, app-launch-performance-engineer, browser-testing-with-devtools, code-formatting-and-linting, code-reviewer, \u2026 (06-quality)",
+      "description": "18 skills: accessibility-testing, api-test-suite-builder, app-launch-performance-engineer, browser-testing-with-devtools, code-formatting-and-linting, code-reviewer, \u2026 (06-quality)",
       "source": "./plugins/quality"
     },
     {
       "name": "devops",
-      "description": "18 skills: automation-engineer, build-system-design, ci-cd-builder, cloud-architect, configuration-change-safety, dependency-governance, \u2026 (07-devops)",
+      "description": "20 skills: automation-engineer, build-system-design, capacity-planning-engineer, ci-cd-builder, cloud-architect, configuration-change-safety, \u2026 (07-devops)",
       "source": "./plugins/devops"
     },
     {
       "name": "security",
-      "description": "11 skills: appsec-engineer, cloud-security, compliance-officer, cryptography, iam-architect, incident-responder, \u2026 (08-security)",
+      "description": "12 skills: appsec-engineer, cloud-security, compliance-officer, cryptography, iam-architect, incident-responder, \u2026 (08-security)",
       "source": "./plugins/security"
     },
     {
       "name": "data",
-      "description": "9 skills: ab-testing-specialist, analytics-engineer, data-engineer, data-governance-officer, data-scientist, data-visualization-engineer, \u2026 (09-data)",
+      "description": "10 skills: ab-testing-specialist, analytics-engineer, data-engineer, data-governance-officer, data-scientist, data-visualization-engineer, \u2026 (09-data)",
       "source": "./plugins/data"
     },
     {
@@ -78,17 +78,17 @@
     },
     {
       "name": "operations",
-      "description": "12 skills: consulting-effort-estimator, customer-support-engineer, event-planner, handoff, implementation-planner, project-manager, \u2026 (12-operations)",
+      "description": "14 skills: consulting-effort-estimator, customer-support-engineer, event-planner, handoff, implementation-planner, office-document-engineer, \u2026 (12-operations)",
       "source": "./plugins/operations"
     },
     {
       "name": "specialized",
-      "description": "18 skills: agent-handoff-protocol, brownfield-adoption-planner, chaos-engineer, cross-agent-skills-packaging, cross-repo-refactoring, deprecation-engineer, \u2026 (13-specialized)",
+      "description": "21 skills: agent-handoff-protocol, brownfield-adoption-planner, chaos-engineer, cross-agent-skills-packaging, cross-repo-refactoring, deprecation-engineer, \u2026 (13-specialized)",
       "source": "./plugins/specialized"
     },
     {
       "name": "finance",
-      "description": "28 skills: advanced-options-structures, algorithmic-trader, commodities-analyst, crypto-trader, financial-security, fixed-income-analyst, \u2026 (14-finance)",
+      "description": "38 skills: advanced-options-structures, algorithmic-trader, commodities-analyst, crypto-trader, edge-and-payoff-engineering, equity-position-lifecycle, \u2026 (14-finance)",
       "source": "./plugins/finance"
     },
     {
@@ -118,7 +118,7 @@
     },
     {
       "name": "hardware",
-      "description": "4 skills: embedded-engineer, firmware-developer, game-engine-architect, hardware-architect, \u2026 (20-hardware)",
+      "description": "5 skills: embedded-engineer, firmware-developer, game-development, game-engine-architect, hardware-architect, \u2026 (20-hardware)",
       "source": "./plugins/hardware"
     },
     {
@@ -128,7 +128,7 @@
     },
     {
       "name": "ai-engineering",
-      "description": "19 skills: agent-eval-pipeline, agent-memory-architect, agent-runtime-economy, agentic-complexity-ladder, ai-engineer, ai-safety-engineer, \u2026 (22-ai-engineering)",
+      "description": "20 skills: agent-eval-pipeline, agent-memory-architect, agent-runtime-economy, agentic-complexity-ladder, ai-engineer, ai-safety-engineer, \u2026 (22-ai-engineering)",
       "source": "./plugins/ai-engineering"
     },
     {
@@ -143,7 +143,7 @@
     },
     {
       "name": "engineering-leadership",
-      "description": "5 skills: director-engineering, engineering-leadership-interview-prep, engineering-manager, staff-engineer, vp-engineering, \u2026 (25-engineering-leadership)",
+      "description": "6 skills: director-engineering, engineering-leadership-interview-prep, engineering-manager, internal-communications, staff-engineer, vp-engineering, \u2026 (25-engineering-leadership)",
       "source": "./plugins/engineering-leadership"
     },
     {
