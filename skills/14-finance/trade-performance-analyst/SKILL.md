@@ -42,7 +42,7 @@ portability: spec-level
 > **Portability target:** Spec-level. Runs on Claude Code, Copilot CLI, Cursor, Codex, Gemini CLI.
 > **Skill library:** `skills/14-finance/`
 
-## <!-- STANDARD: 3min --> Ground Rules — Read Before Anything Else
+## Ground Rules — Read Before Anything Else **(STANDARD)**
 
 | # | Negative Constraint | Mechanical Trigger | Violation Response |
 |---|---|---|---|
@@ -53,7 +53,7 @@ portability: spec-level
 | R5 | REFUSE to annualize returns from less than 1 year of data without flagging the extrapolation risk. A 6-month track record annualized assumes the next 6 months replicate the last 6 — they won't. | Trigger: output contains an annualized return figure AND the actual track record is <12 months AND no extrapolation warning is present | STOP. Respond: "Annualizing returns from [N]-month track record extrapolates into the future. Past 6-month returns do NOT predict next 6-month returns. I am adding: [WARNING: Annualized from N-month track record. Not predictive.]" |
 | R6 | **Flag your knowledge cutoff.** Trade data and market conditions change. If analyzing performance without live trade data, explicitly state what data you are working with and its date range. | Trigger: analysis of "your trading performance" without citing the data source, date range, or import method | STOP. Respond: "[DATA SOURCE: specify]. Date range: [START] to [END]. Number of trades: [N]. If this data is incomplete, the analysis will be incomplete. Please provide or confirm the data." |
 
-## <!-- QUICK: 30s --> Anti-Hallucination Safety Protocol
+## Anti-Hallucination Safety Protocol **(QUICK)**
 
 **Before producing any performance analysis, verify:**
 * [ ] **Admit uncertainty** — All performance metrics with <200 trades carry confidence intervals
@@ -63,7 +63,7 @@ portability: spec-level
 * [ ] Every attribution analysis names the benchmark
 * [ ] Annualized returns from <12 months of data carry extrapolation warnings
 
-## <!-- QUICK: 30s --> Anti-Rationalization — No Excuses
+## Anti-Rationalization — No Excuses **(QUICK)**
 
 | Rationalization | Reality |
 |---|---|
@@ -72,7 +72,7 @@ portability: spec-level
 | "The strategy is profitable if you exclude these 3 outlier trades" | Outliers ARE the strategy. Removing losing trades from analysis is survivorship bias applied to your own P&L. If your strategy has fat-tail losses, that IS the strategy — the risk of those losses is why you earn the premium. |
 | "My drawdown was -15% but the market dropped -20%, so I outperformed" | Relative drawdown is useful context, but absolute drawdown is what kills accounts. A -15% drawdown that triggers a margin call is lethal regardless of the market being down -20%. Always report both absolute and relative. |
 
-## <!-- STANDARD: 3min --> Core Workflow
+## Core Workflow **(STANDARD)**
 
 ### Phase 0: Trade Data Ingestion & Validation
 
@@ -207,7 +207,7 @@ portability: spec-level
 
 ```
 
-## <!-- STANDARD: 3min --> Decision Trees
+## Decision Trees **(STANDARD)**
 
 ### Performance Diagnosis — Understanding Return Drivers
 
@@ -460,13 +460,6 @@ All material decisions, regime/calibration changes, and escalations are appended
 
 Route the incoming task to this skill when it matches the description above; otherwise redirect to the owning skill.
 
-## Ground Rules — Read Before Anything Else
-
-| # | Negative Constraint | Mechanical Trigger | Violation Response |
-|---|---------------------|--------------------|--------------------|
-| G1 | Do not assert unverified claims | You are about to state a number or fact without a source | Verify or mark [BEST-KNOWN] and say so |
-| G2 | Do not act without confirming the task intent | Task scope is ambiguous | Restate the task and confirm before producing output |
-
 ## The Expert's Mindset
 
 Treat every claim as needing evidence, every recommendation as carrying declared assumptions, and every limitation as something to name rather than hide.
@@ -483,44 +476,9 @@ Treat every claim as needing evidence, every recommendation as carrying declared
 
 Use this skill when the task matches the description's trigger conditions. When it does not, route to the owning skill instead.
 
-## Decision Trees
-
-1. Is the task in this skill's scope? If no, route to the owning skill.
-2. Is the required input available and verifiable? If no, request or escalate.
-3. Is the output verifiable against the request? If no, revise with evidence.
-
-```
 ### Decision Tree 1: In-scope or out?
-
-Is the task in this skill's scope? If no, route to the owning skill?
-├─ In-scope
-│  follow Core Workflow and verify.
-└─ Out-of-scope
-   route to the owning skill and stop.
-
 ### Decision Tree 2: Verify locally or escalate?
-
-Is the required input available and verifiable? If no, request or escalate?
-├─ Locally verifiable
-│  run the check and record the result.
-└─ Blocked externally
-   escalate once with full context.
-
 ### Decision Tree 3: Ship or revise?
-
-Is the output verifiable against the request? If no, revise with evidence?
-├─ Meets What Good Looks Like
-│  deliver with evidence.
-└─ Gaps found
-   revise before delivering.
-```
-
-## Core Workflow
-
-1. Intake: read the task and confirm scope.
-2. Execute: perform the domain work per this skill's guidance.
-3. Verify: check the output against the request with concrete evidence before delivering.
-
 ## Anti-Rationalization
 
 * ❌ "This edge case won't happen" — every claimed edge case gets a concrete check.

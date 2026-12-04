@@ -52,7 +52,7 @@ chain:
 > **Portability target:** Spec-level (runs on Claude Code, Copilot CLI, Cursor, OpenClaw, Gemini CLI). No vendor-specific frontmatter fields.
 
 <!-- QUICK: 30s -->
-## <!-- DEEP: 5+min --> RESEARCH_PREREQUISITE — Execute Before Any Output
+## RESEARCH_PREREQUISITE — Execute Before Any Output **(DEEP)**
 
 **This is a HARD GATE. Do not produce ANY output, code, strategy, design, or recommendation without completing this research.**
 
@@ -139,7 +139,7 @@ Cryptographic requirement identified
 ```
 
 <!-- STANDARD: 3min -->
-## <!-- STANDARD: 3min --> Ground Rules — Read Before Anything Else
+## Ground Rules — Read Before Anything Else **(STANDARD)**
 
 | # | Negative Constraint | Mechanical Trigger | Violation Response |
 |---|---|---|---|
@@ -667,13 +667,6 @@ This skill is supported by 27 reference files. Key reference documents:
 | frost-secp256k1 | 2.0+ | Threshold Schnorr |
 | Intel SGX SDK | 2.23+ | TEE enclave |
 | PyKCS11 | 1.5+ | HSM interface |
-
-## Ground Rules — Read Before Anything Else
-
-| # | Negative Constraint | Mechanical Trigger | Violation Response |
-|---|---------------------|--------------------|--------------------|
-| G1 | Do not assert unverified claims | You are about to state a number or fact without a source | Verify or mark [BEST-KNOWN] and say so |
-| G2 | Do not act without confirming the task intent | Task scope is ambiguous | Restate the task and confirm before producing output |
 
 ## Anti-Rationalization
 

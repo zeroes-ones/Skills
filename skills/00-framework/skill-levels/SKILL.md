@@ -82,7 +82,7 @@ A 5-level mastery taxonomy defining what separates practitioners at every stage,
 **Inspired by**: Google Engineering Ladder (L3→L9), Stripe Engineering Levels, Dropbox Career Framework, Dreyfus Model of Skill Acquisition, Nielsen Norman Design Maturity, SVPG Product Career Levels.
 
 ---
-## <!-- DEEP: 5+min --> RESEARCH_PREREQUISITE — Execute Before Any Output
+## RESEARCH_PREREQUISITE — Execute Before Any Output **(DEEP)**
 
 **This is a HARD GATE. Do not produce ANY output, code, strategy, design, or recommendation without completing this research.**
 
@@ -131,7 +131,7 @@ This ensures the agent pauses to re-verify ALL research dimensions before making
 
 > **Compliance:** Research must be executed before any substantial output AND re-executed at every decision point. For each research loop, document findings inline. Partial research = partial quality. Zero research = zero credibility. Stale research = dangerous confidence.
 
-## <!-- QUICK: 30s --> Route the Request
+## Route the Request **(QUICK)**
 
 ```
 What are you trying to do?
@@ -176,7 +176,7 @@ Levels are a map, not the territory. The best practitioners don't think about th
 
 ---
 
-## <!-- STANDARD: 3min --> Ground Rules — Read Before Anything Else
+## Ground Rules — Read Before Anything Else **(STANDARD)**
 
 - **Levels describe capability, not title.** Titles vary across companies. L3 at Google ≠ L3 at a startup. Use the behavioral anchors, not the number.
 - **Level is a range, not a point.** A person can operate at L3 in architecture but L2 in communication. Level is the intersection of multiple dimensions.
@@ -186,7 +186,7 @@ Levels are a map, not the territory. The best practitioners don't think about th
 
 ---
 
-## <!-- STANDARD: 3min --> Operating at Different Levels — The Five Levels
+## Operating at Different Levels — The Five Levels **(STANDARD)**
 
 ### Overview
 
@@ -306,7 +306,7 @@ An L5 practitioner doesn't just operate within the current understanding of the 
 
 ---
 
-## <!-- STANDARD: 3min --> Role Family Calibration
+## Role Family Calibration **(STANDARD)**
 
 Each role family maps the universal levels to domain-specific behavioral anchors.
 
@@ -404,7 +404,7 @@ Each role family maps the universal levels to domain-specific behavioral anchors
 
 ---
 
-## <!-- STANDARD: 3min --> Level Transitions
+## Level Transitions **(STANDARD)**
 
 The hardest transitions in most careers:
 
@@ -449,7 +449,7 @@ If no level is specified:
 - **Architecture skills** default to **L3** (senior) — system-level design with trade-offs
 - **Strategy skills** default to **L4** (staff/lead) — org-level thinking
 
-## <!-- DEEP: 10+min --> Gotchas
+## Gotchas **(DEEP)**
 
 | Symptom | Root Cause | Fix | Lesson |
 |---------|-----------|-----|--------|
@@ -460,14 +460,6 @@ If no level is specified:
 | Not updating leveling criteria as the company scales (seed → Series A → Series C → public) | Leveling criteria designed for a 20-person company break at 200 people; what was "wears all hats" becomes "lacks specialization" | Review and recalibrate leveling ladder every 18-24 months or at each major scale milestone (50 → 150 → 500 → 2000 people). Grandfather existing employees with a 12-month transition window | **$2M-$10M/yr** — Engineers hired at Series A get trapped at L3 because the L4 bar shifted to "cross-org influence" that didn't exist at hiring time. Recalibrate at every scale milestone. |
 | Using level as a proxy for respect, decision authority, or idea quality | When level determines who gets heard, organizations lose the best ideas from junior contributors and silence healthy challenge | Explicitly separate "decision rights" from "level." A L2 engineer with data should be able to challenge an L5 architect's design. Formalize this in your RFC/design review process: all levels participate, decisions are made on evidence not authority | **Immeasurable** — Junior engineers stop proposing ideas; senior engineers stop questioning bad decisions; psychological safety erodes; innovation collapses. Decouple decision rights from level. |
 | No terminal (career) level — requiring continuous promotion to remain in good standing | Without a terminal level, the only growth path is management, forcing deep practitioners into roles they don't want | Define a terminal level (typically L4 or L5) where an engineer can stay indefinitely with cost-of-living adjustments. Career growth at terminal level means *deepening* craft, not climbing ladder. ~40% of engineers should be at or near terminal level in a healthy org | **$500K-$1.5M/yr** — Loses deep technical expertise; creates managers who resent managing. Terminal levels retain craft excellence and prevent forced management conversions. |
-
-## Gotchas
-
-- **Level inflation — everyone is "Senior" or "Lead."** A 30-person startup with 15 "Senior Engineers" and 8 "Staff Engineers" has no actual leveling — just title generosity as a retention tactic. When titles inflate, real senior people lose motivation (their title means nothing), and junior people stop growing (they already have the title). The fix: define level criteria before assigning titles, and be willing to have the hard conversation when someone's title doesn't match their scope. **Total cost: $300K-$800K annually** — inflated titles create compensation arms races (every "Senior" expects senior-market pay), make external hiring confusing (candidates can't gauge actual seniority), and cause real senior talent to leave when their hard-earned level is diluted.
-
-- **Levels that don't translate across functions.** Your engineering ladder has granular levels (L1-L7) with detailed behavioral anchors, but Design, Product, and Marketing have "Junior / Mid / Senior / Director" with no shared criteria. Cross-functional calibration becomes impossible — is a "Senior PM" equivalent to an L5 Engineer or an L4? Compensation bands drift, internal transfers create equity disputes, and IC paths disappear in functions without engineering's rigor. **Total cost: $200K-$500K annually** — misaligned leveling across functions creates comp inequity that surfaces in every promotion cycle and exit interview. Designers and PMs leave for companies where their career path is as clearly defined as engineering's.
-
-- **Using levels to justify compensation without performance calibration.** Two L4 engineers on the same team: one is a top performer delivering 3x the output, the other is coasting. Both get the same "L4 band" raise because "that's the compa-ratio for the level." Within 6 months, the top performer leaves for a company that pays for performance, and the coaster stays forever. Levels define responsibility scope — they are not a substitute for differentiating pay based on impact. **Total cost: $150K-$400K per departure** — losing a top performer costs 1.5-2x salary in recruiting + onboarding + lost productivity. Over 3-5 years, performance-blind leveling systematically drives out your best people while retaining mediocrity.
 
 ## Error Recovery
 
@@ -568,7 +560,7 @@ The leveling system doesn't rank people — it creates clarity. Everyone knows w
 | ☐ | CR08 | Complete when a level assignment is reproducible: a different calibrator, given the same behavioral evidence, reaches the same level or the one adjacent | Replay the evidence with a second rater; outcomes agree exactly or within one level, and disagreements are logged with the axis that split them |
 | ☐ | CR09 | Complete when the ladder is checked for gaps — every role family in scope maps to a level, and no level is defined only by absence of the level above it | Cross-reference the role families against the ladder; each level has a positive definition, not "not yet L(N+1)" |
 | ☐ | CR10 | Complete when a level transition is described by observable behavior, so the person can tell what evidence would move them up | Each transition names the behavior that appears at the next level and disappears at the current one, drawn from real work |
-## <!-- DEEP: 10+min --> Anti-Rationalization — No Excuses
+## Anti-Rationalization — No Excuses **(DEEP)**
 
 | Rationalization | Reality |
 |---|---|

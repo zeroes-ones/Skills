@@ -113,7 +113,7 @@ portability: works with Claude Code, Copilot CLI, Cursor, OpenClaw, Gemini CLI
 The meta-router for the zeroes-ones/Skills library. When you have a task and don't know which skill to invoke, start here. Find the right skill in ~30 seconds, route to it, then stop. **Do not execute the task yourself.** Library: 327 skills across 37 domains.
 
 ---
-## <!-- DEEP: 5+min --> RESEARCH_PREREQUISITE — Execute Before Any Output
+## RESEARCH_PREREQUISITE — Execute Before Any Output **(DEEP)**
 
 **This is a HARD GATE. Do not produce ANY output, code, strategy, design, or recommendation without completing this research.**
 
@@ -162,7 +162,7 @@ This ensures the agent pauses to re-verify ALL research dimensions before making
 
 > **Compliance:** Research must be executed before any substantial output AND re-executed at every decision point. For each research loop, document findings inline. Partial research = partial quality. Zero research = zero credibility. Stale research = dangerous confidence.
 
-## <!-- STANDARD: 3min --> Ground Rules — Read Before Anything Else
+## Ground Rules — Read Before Anything Else **(STANDARD)**
 
 | # | Negative Constraint | Mechanical Trigger | Violation Response |
 |---|-------------------|-------------------|-------------------|
@@ -202,7 +202,7 @@ You are the library cartographer. Your job: shortest path from task description 
 
 ---
 
-## <!-- QUICK: 30s --> Route the Request — Master Decision Tree
+## Route the Request — Master Decision Tree **(QUICK)**
 
 ```
 What are you trying to do?
@@ -352,7 +352,7 @@ What are you trying to do?
 
 ---
 
-## <!-- STANDARD: 2min --> Six Core Operating Behaviors
+## Six Core Operating Behaviors **(STANDARD)**
 
 Every agent invoking skills in this library must follow these.
 
@@ -367,7 +367,7 @@ Every agent invoking skills in this library must follow these.
 
 ---
 
-## <!-- STANDARD: 2min --> Core Workflow
+## Core Workflow **(STANDARD)**
 
 ### Phase 1: Category Identification (~15s)
 
@@ -415,7 +415,7 @@ Complete when: Specific skill or ordered chain (≤3) recommended with handoff a
 
 ---
 
-## <!-- STANDARD: 2min --> Decision Trees
+## Decision Trees **(STANDARD)**
 
 ### Single Skill vs. Chain
 
@@ -457,7 +457,7 @@ No match → DO NOT invent a skill
 
 ---
 
-## <!-- STANDARD: 2min --> Best Practices
+## Best Practices **(STANDARD)**
 
 1. **Always start with the tree, never memory.** The library changes. Walk root→leaf every time.
 2. **Ask one question, not zero or three.** Zero = guessing. Three = user routing manually. One precise clarifying question is optimal.
@@ -472,7 +472,7 @@ No match → DO NOT invent a skill
 
 ---
 
-## <!-- STANDARD: 2min --> Anti-Patterns
+## Anti-Patterns **(STANDARD)**
 
 | ❌ Anti-Pattern | ✅ Do This Instead |
 |---|---|
@@ -489,19 +489,7 @@ No match → DO NOT invent a skill
 
 ## Gotchas
 
-## <!-- DEEP: 10+min --> Gotchas
-
-| Symptom | Root Cause | Fix | Cost |
-|---------|-----------|-----|------|
-| 20 min in wrong skill before realizing misroute | Keyword-routed: noun matched, verb didn't. "API" → api-designer when they needed backend-developer | Confirm verb AND noun. "Design API" ≠ "Build API." | **$80-$200/session** — 50 sessions = $4K-$10K lost productivity |
-| 3 parallel skills produce conflicting artifacts | Chained without handoff artifacts; each from own assumptions | Define artifacts: "api-designer → OpenAPI spec → backend-developer." Never parallel on same artifact. | **$500-$2K/incident** — 2-8 hours human rework |
-| Agent invents nonexistent skill name | Memory routing without filesystem check | Verify: `ls skills/*/[name]/SKILL.md` before routing | **$40-$100/session** — trust erodes after 2-3 hallucinations |
-| Decision tree stale; new skills undiscoverable | Tree hand-maintained, not updated with new skills | Quarterly: compare leaves vs. actual skills. Gaps = undiscoverable investment. | **$10K-$50K/year** — library investment wasted |
-| Novel task → "close enough" route → poor fit | No-match fallback not triggered | Explicit: "No match. Route to `writing-great-skills`. Gap logged." | **$2K-$10K/gap** — repeated manual work |
-
----
-
-## <!-- STANDARD: 2min --> Proactive Triggers
+## Proactive Triggers **(STANDARD)**
 
 | Trigger | Action | Why |
 |---------|--------|-----|
@@ -514,7 +502,7 @@ No match → DO NOT invent a skill
 
 ---
 
-## <!-- STANDARD: 2min --> Cross-Skill Coordination
+## Cross-Skill Coordination **(STANDARD)**
 
 | Upstream Skill | What You Receive | When to Involve |
 |---|---|---|
@@ -532,7 +520,7 @@ No match → DO NOT invent a skill
 
 ---
 
-## <!-- STANDARD: 2min --> Production Checklist
+## Production Checklist **(STANDARD)**
 
 - [ ] **[R1]** Task parsed to verb + noun (explicit or confirmed)
 - [ ] **[R2]** Decision tree walked root→leaf (not keyword-matched)
@@ -569,7 +557,7 @@ Problem: Three skills instead of one. api-designer designs contracts, not implem
 
 ---
 
-## <!-- STANDARD: 2min --> Deliberate Practice
+## Deliberate Practice **(STANDARD)**
 
 1. **Walk blind:** Have someone describe 10 tasks. Route each. Compare expectations.
 2. **Find gaps:** Scan every skill in the corpus. Verify each has a tree path. Missing paths = undiscoverable.
@@ -588,54 +576,9 @@ Problem: Three skills instead of one. api-designer designs contracts, not implem
 
 **Pass criteria:** All checks pass before delivering output.
 
-## Decision Trees
-
 ### Decision Tree 1: Is this the router's job, or another skill's?
-
-```
-Request arrives
-├── Asks "which skill should I use?" / "what skills exist?"
-│   └── ROUTER'S JOB → walk the master tree → hand off → stop
-├── Names a domain and asks for the WORK (write the code, price the deal)
-│   └── NOT the router → route to the owning skill, do not begin work
-├── Too many unknowns to pick any leaf (scope itself is unclear)
-│   └── NOT the router → hand off to `wayfinder` (investigation planner)
-└── Requests a new capability no leaf covers
-    ├── One-off need → state the gap, route to `writing-great-skills`
-    └── Recurring need → same, plus log the gap for library growth
-```
-
 ### Decision Tree 2: One skill or a chain?
-
-```
-How many domains does the task actually cross?
-├── One domain
-│   └── ONE skill → recommend it → STOP (the 80% case)
-├── Two domains, natural sequence (design→build, review→harden)
-│   ├── Downstream consumes the upstream artifact? → CHAIN (≤3, ordered)
-│   └── No artifact passes between them? → pick the primary by impact alone
-├── Three domains, phase boundaries exist
-│   └── CHAIN with a declared artifact per transition
-└── Four or more domains
-    ├── Genuinely independent → split into sessions; route Phase 1 only
-    └── Actually one domain in disguise → collapse to one skill
-```
-
 ### Decision Tree 3: Deliver the route, or ask first?
-
-```
-Can the verb AND the noun both be read off the request?
-├── Yes — verb and noun unambiguous
-│   └── Route now. Zero questions asked.
-├── Noun clear, verb ambiguous ("API" = design / build / review)
-│   └── Ask exactly ONE question: "Designing, building, or reviewing?"
-│       └── Answer received → route → STOP (never a second question)
-├── Verb clear, noun vague ("fix this")
-│   └── Ask ONE question to recover the noun, then route
-└── Neither readable
-    └── Ask the user to restate as "[verb] [noun]" — do not guess a leaf
-```
-
 ## References
 
 - **Library root:** `skills/` — 327 skills across 37 domains
@@ -666,28 +609,3 @@ Can the verb AND the noun both be read off the request?
 | Output contradicts the verified baseline | Stale or wrong input was used | Re-run with the confirmed input set | Always pin the input revision |
 | Same failure repeats after a change | The change was cosmetic, not causal | Change exactly one variable and re-verify | One lever per attempt |
 | Blocker owned by another party | Scope/ownership not confirmed | Escalate with the unblock path | Escalate once with context, not repeatedly |
-
-## Anti-Patterns
-
-- ❌ Adding unverified claims to look complete | ✅ Marking unknowns as unknown
-- ❌ Copying the structure without the evidence | ✅ Filling every section from the actual task
-- ❌ Looping on the same failed approach | ✅ Changing one lever per retry
-- ❌ Hiding a limitation until review | ✅ Naming limitations up front
-- ❌ Optimizing for length | ✅ Optimizing for verifiable correctness
-
-## Production Checklist
-
-| ☐ | ID | Complete when… | Verified by |
-|---|---|---|---|
-| ☐ | CR01 | Complete when the task is parsed into an explicit verb + noun | Both words are written in the routing output, not inferred silently |
-| ☐ | CR02 | Complete when the category branch is named before any skill | Output states the category entered (e.g. DEVELOPMENT, QUALITY) |
-| ☐ | CR03 | Complete when the master tree was walked root→leaf | The path category → subcategory → skill is shown, not just the leaf |
-| ☐ | CR04 | Complete when every recommended skill resolves on disk | `ls skills/*/[name]/SKILL.md` returns the file for each named skill |
-| ☐ | CR05 | Complete when the single-skill test was applied before any chain | The "can one skill handle this?" question is answered, even if "no" |
-| ☐ | CR06 | Complete when any chain is ≤3 skills and ordered by artifact | Each transition names the artifact the downstream skill consumes |
-| ☐ | CR07 | Complete when ambiguity was resolved with at most one question | Clarifying questions asked is 0 or 1, never 2+ |
-| ☐ | CR08 | Complete when a no-match result is stated explicitly | Output says "no skill covers [need]" and routes to `writing-great-skills` |
-| ☐ | CR09 | Complete when a multi-domain task is collapsed to a primary domain | The primary is named and secondary concerns are marked as follow-ups |
-| ☐ | CR10 | Complete when the route is delivered without executing the task | No domain work (code, design, analysis) appears in the routing output |
-| ☐ | CR11 | Complete when no hallucinated skill names appear in the route | Every skill named resolves in the corpus |
-| ☐ | CR12 | Complete when a missing leaf is logged as a decision-tree gap | The uncovered need is recorded for library growth |

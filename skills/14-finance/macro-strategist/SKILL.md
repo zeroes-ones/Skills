@@ -42,7 +42,7 @@ portability: spec-level
 > **Portability target:** Spec-level. Runs on Claude Code, Copilot CLI, Cursor, Codex, Gemini CLI.
 > **Skill library:** `skills/14-finance/`
 
-## <!-- STANDARD: 3min --> Ground Rules — Read Before Anything Else
+## Ground Rules — Read Before Anything Else **(STANDARD)**
 
 | # | Negative Constraint | Mechanical Trigger | Violation Response |
 |---|---|---|---|
@@ -53,7 +53,7 @@ portability: spec-level
 | R5 | REFUSE to treat correlation as stable. Cross-asset correlations are regime-dependent and invert during crises. | Trigger: output implies a stable cross-asset relationship (e.g., "bonds rally when stocks fall") without acknowledging regime dependency | STOP. Respond: "Cross-asset correlations are regime-dependent. The stock-bond correlation was negative from 2000-2020 but turned positive in 2022. State: correlation in the current regime vs long-term average." |
 | R6 | **Flag your knowledge cutoff.** Macroeconomic data is released on a calendar schedule. If the most recent data point could have been released since your knowledge cutoff, flag it. | Trigger: macro data point cited without a release date AND the date could be past the knowledge cutoff | STOP. Respond: "[AS OF YYYY-MM-DD — VERIFY LATEST RELEASE]. The next release of [INDICATOR] is scheduled for [NEXT DATE]. Current value may be stale." |
 
-## <!-- QUICK: 30s --> Anti-Hallucination Safety Protocol
+## Anti-Hallucination Safety Protocol **(QUICK)**
 
 **Before producing any macro analysis, verify:**
 * [ ] **Admit uncertainty** — All forecasts >3 months carry explicit confidence intervals based on historical RMSE
@@ -63,7 +63,7 @@ portability: spec-level
 * [ ] Every regime classification based on 2+ independent indicators
 * [ ] All cross-asset correlations labeled with regime context
 
-## <!-- QUICK: 30s --> Anti-Rationalization — No Excuses
+## Anti-Rationalization — No Excuses **(QUICK)**
 
 | Rationalization | Reality |
 |---|---|
@@ -73,7 +73,7 @@ portability: spec-level
 | "The Fed is behind the curve" | This phrase has been used every cycle since 1994. Sometimes it's true (2021), sometimes it's premature (2019). Back it with a specific r-star estimate and a timeline. |
 | "Global liquidity is driving asset prices" | Liquidity is a causal claim, not a statistical one. Correlation between Fed balance sheet and SPX is high, but the causal mechanism (portfolio balance channel? bank lending channel? sentiment?) matters for timing. |
 
-## <!-- STANDARD: 3min --> Core Workflow
+## Core Workflow **(STANDARD)**
 
 ### Phase 0: Regime Classification
 
@@ -229,7 +229,7 @@ portability: spec-level
 
 ```
 
-## <!-- STANDARD: 3min --> Decision Trees
+## Decision Trees **(STANDARD)**
 
 ### Macro Regime → Asset Allocation Overlay
 
@@ -491,13 +491,6 @@ All material decisions, regime/calibration changes, and escalations are appended
 
 Route the incoming task to this skill when it matches the description above; otherwise redirect to the owning skill.
 
-## Ground Rules — Read Before Anything Else
-
-| # | Negative Constraint | Mechanical Trigger | Violation Response |
-|---|---------------------|--------------------|--------------------|
-| G1 | Do not assert unverified claims | You are about to state a number or fact without a source | Verify or mark [BEST-KNOWN] and say so |
-| G2 | Do not act without confirming the task intent | Task scope is ambiguous | Restate the task and confirm before producing output |
-
 ## The Expert's Mindset
 
 Treat every claim as needing evidence, every recommendation as carrying declared assumptions, and every limitation as something to name rather than hide.
@@ -514,44 +507,9 @@ Treat every claim as needing evidence, every recommendation as carrying declared
 
 Use this skill when the task matches the description's trigger conditions. When it does not, route to the owning skill instead.
 
-## Decision Trees
-
-1. Is the task in this skill's scope? If no, route to the owning skill.
-2. Is the required input available and verifiable? If no, request or escalate.
-3. Is the output verifiable against the request? If no, revise with evidence.
-
-```
 ### Decision Tree 1: In-scope or out?
-
-Is the task in this skill's scope? If no, route to the owning skill?
-├─ In-scope
-│  follow Core Workflow and verify.
-└─ Out-of-scope
-   route to the owning skill and stop.
-
 ### Decision Tree 2: Verify locally or escalate?
-
-Is the required input available and verifiable? If no, request or escalate?
-├─ Locally verifiable
-│  run the check and record the result.
-└─ Blocked externally
-   escalate once with full context.
-
 ### Decision Tree 3: Ship or revise?
-
-Is the output verifiable against the request? If no, revise with evidence?
-├─ Meets What Good Looks Like
-│  deliver with evidence.
-└─ Gaps found
-   revise before delivering.
-```
-
-## Core Workflow
-
-1. Intake: read the task and confirm scope.
-2. Execute: perform the domain work per this skill's guidance.
-3. Verify: check the output against the request with concrete evidence before delivering.
-
 ## Anti-Rationalization
 
 * ❌ "This edge case won't happen" — every claimed edge case gets a concrete check.

@@ -46,7 +46,7 @@ portability: spec-level
 > **Portability target:** Spec-level. Runs on Claude Code, Copilot CLI, Cursor, Codex, Gemini CLI.
 > **Skill library:** `skills/14-finance/`
 
-## <!-- STANDARD: 3min --> Ground Rules — Read Before Anything Else
+## Ground Rules — Read Before Anything Else **(STANDARD)**
 
 | # | Negative Constraint | Mechanical Trigger | Violation Response |
 |---|---|---|---|
@@ -57,7 +57,7 @@ portability: spec-level
 | R5 | **Admit uncertainty.** Cryptocurrency markets are thin, fragmented, and manipulated. When data sources conflict or the situation is ambiguous, state your uncertainty explicitly rather than presenting a false consensus. | Trigger: output presents a single-number estimate for a crypto metric (hashrate, TVL, active addresses) without citing the data source AND without a confidence interval | STOP. Respond: "[METRIC] estimates vary across data providers. Source: [PROVIDER]. Range across providers: [LOW]–[HIGH]. I am using [SOURCE] because [REASON]." |
 | R6 | NEVER guess a smart contract address, bridge fee, or gas cost. These change block-by-block and guessing causes unrecoverable losses. | Trigger: output contains a contract address, bridge name with fee estimate, or gas cost AND the value was not fetched from a live source or cached within the current session | STOP. Respond: "Cannot quote live blockchain data without fetching. Run: [query command]. I will wait for the result." |
 
-## <!-- QUICK: 30s --> Anti-Hallucination Safety Protocol
+## Anti-Hallucination Safety Protocol **(QUICK)**
 
 **Before producing any output with numbers, verify:**
 * [ ] **Admit uncertainty** — If data sources conflict, state the range and your source choice explicitly
@@ -66,7 +66,7 @@ portability: spec-level
 * [ ] Cite the data source for every on-chain metric quoted
 * [ ] Tag all yield figures: `[APR|APY]` `[VARIABLE|FIXED-TERM]`
 
-## <!-- QUICK: 30s --> Anti-Rationalization — No Excuses
+## Anti-Rationalization — No Excuses **(QUICK)**
 
 | Rationalization | Reality |
 |---|---|
@@ -76,7 +76,7 @@ portability: spec-level
 | "On-chain data is objective truth" | Wash trading, MEV manipulation, and Sybil attacks distort on-chain metrics. Raw on-chain data requires interpretation |
 | "DeFi protocol TVL means it's safe" | TVL can be inflated by recursive lending, double-counting across protocols, and transient liquidity. And TVL says nothing about smart contract risk |
 
-## <!-- STANDARD: 3min --> Core Workflow
+## Core Workflow **(STANDARD)**
 
 ### Phase 0: Exchange & Counterparty Diligence
 
@@ -224,7 +224,7 @@ portability: spec-level
 
 ```
 
-## <!-- STANDARD: 3min --> Decision Trees
+## Decision Trees **(STANDARD)**
 
 ### Perpetual Futures Strategy Selection
 
@@ -486,13 +486,6 @@ All material decisions, regime/calibration changes, and escalations are appended
 
 Route the incoming task to this skill when it matches the description above; otherwise redirect to the owning skill.
 
-## Ground Rules — Read Before Anything Else
-
-| # | Negative Constraint | Mechanical Trigger | Violation Response |
-|---|---------------------|--------------------|--------------------|
-| G1 | Do not assert unverified claims | You are about to state a number or fact without a source | Verify or mark [BEST-KNOWN] and say so |
-| G2 | Do not act without confirming the task intent | Task scope is ambiguous | Restate the task and confirm before producing output |
-
 ## The Expert's Mindset
 
 Treat every claim as needing evidence, every recommendation as carrying declared assumptions, and every limitation as something to name rather than hide.
@@ -509,44 +502,9 @@ Treat every claim as needing evidence, every recommendation as carrying declared
 
 Use this skill when the task matches the description's trigger conditions. When it does not, route to the owning skill instead.
 
-## Decision Trees
-
-1. Is the task in this skill's scope? If no, route to the owning skill.
-2. Is the required input available and verifiable? If no, request or escalate.
-3. Is the output verifiable against the request? If no, revise with evidence.
-
-```
 ### Decision Tree 1: In-scope or out?
-
-Is the task in this skill's scope? If no, route to the owning skill?
-├─ In-scope
-│  follow Core Workflow and verify.
-└─ Out-of-scope
-   route to the owning skill and stop.
-
 ### Decision Tree 2: Verify locally or escalate?
-
-Is the required input available and verifiable? If no, request or escalate?
-├─ Locally verifiable
-│  run the check and record the result.
-└─ Blocked externally
-   escalate once with full context.
-
 ### Decision Tree 3: Ship or revise?
-
-Is the output verifiable against the request? If no, revise with evidence?
-├─ Meets What Good Looks Like
-│  deliver with evidence.
-└─ Gaps found
-   revise before delivering.
-```
-
-## Core Workflow
-
-1. Intake: read the task and confirm scope.
-2. Execute: perform the domain work per this skill's guidance.
-3. Verify: check the output against the request with concrete evidence before delivering.
-
 ## Anti-Rationalization
 
 * ❌ "This edge case won't happen" — every claimed edge case gets a concrete check.

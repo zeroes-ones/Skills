@@ -55,7 +55,7 @@ A framework for orchestrating multiple agent personas in complex workflows. Defi
 **Inspired by**: GitHub Copilot agent personas, Cursor rules system, multi-agent orchestration patterns, hexagonal architecture, and Unix pipeline composition.
 
 ---
-## <!-- DEEP: 5+min --> RESEARCH_PREREQUISITE — Execute Before Any Output
+## RESEARCH_PREREQUISITE — Execute Before Any Output **(DEEP)**
 
 **This is a HARD GATE. Do not produce ANY output, code, strategy, design, or recommendation without completing this research.**
 
@@ -104,7 +104,7 @@ This ensures the agent pauses to re-verify ALL research dimensions before making
 
 > **Compliance:** Research must be executed before any substantial output AND re-executed at every decision point. For each research loop, document findings inline. Partial research = partial quality. Zero research = zero credibility. Stale research = dangerous confidence.
 
-## <!-- QUICK: 30s --> Route the Request
+## Route the Request **(QUICK)**
 
 ```
 What are you trying to do?
@@ -151,7 +151,7 @@ Personas are isolated execution contexts, not just prompt prefixes. The orchestr
 
 ---
 
-## <!-- STANDARD: 3min --> Ground Rules — Read Before Anything Else
+## Ground Rules — Read Before Anything Else **(STANDARD)**
 
 - **Personas cannot invoke other personas.** No persona may spawn, call, or delegate to another persona. Only the user or a slash command routes between personas. This is a hard constraint, not a guideline.
 - **Personas are tool-restricted by design.** A read-only persona that can write files has been misconfigured. Audit allowed_tools at persona creation and on every modification.
@@ -162,7 +162,7 @@ Personas are isolated execution contexts, not just prompt prefixes. The orchestr
 
 ---
 
-## <!-- STANDARD: 3min --> Three-Layer Architecture
+## Three-Layer Architecture **(STANDARD)**
 
 ```
 ┌─────────────────────────────────────────────┐
@@ -197,7 +197,7 @@ Personas are isolated execution contexts, not just prompt prefixes. The orchestr
 
 ---
 
-## <!-- STANDARD: 3min --> The Four Initial Personas
+## The Four Initial Personas **(STANDARD)**
 
 ### Persona Definition Format
 
@@ -290,7 +290,7 @@ orchestration:
 
 ---
 
-## <!-- STANDARD: 3min --> Parallel Fan-Out Pattern
+## Parallel Fan-Out Pattern **(STANDARD)**
 
 The default multi-persona pattern: independent audits run in parallel and merge at the orchestrator. No persona-to-persona invocation and no nested delegation. (Sequencing personas is also valid when one stage consumes the prior stage's explicit artifact — see Ground Rules.)
 
@@ -347,7 +347,7 @@ User/Slash Command (Orchestrator)
 
 ---
 
-## <!-- STANDARD: 3min --> Decision Tree: Single Persona vs. Fan-Out
+## Decision Tree: Single Persona vs. Fan-Out **(STANDARD)**
 
 ```
 What's the risk profile of this change?
@@ -374,7 +374,7 @@ How many personas can this workflow support?
 
 ---
 
-## <!-- STANDARD: 3min --> Core Workflow
+## Core Workflow **(STANDARD)**
 
 ### Step 1: Identify the Trigger
 
@@ -428,7 +428,7 @@ else:
 
 ---
 
-## <!-- STANDARD: 3min --> Best Practices
+## Best Practices **(STANDARD)**
 
 | Practice | Rationale |
 |---|---|
@@ -441,7 +441,7 @@ else:
 
 ---
 
-## <!-- STANDARD: 3min --> Anti-Patterns
+## Anti-Patterns **(STANDARD)**
 
 | Anti-Pattern | Why It Fails | Fix |
 |---|---|---|
@@ -454,7 +454,7 @@ else:
 
 ---
 
-## <!-- STANDARD: 3min --> Production Checklist
+## Production Checklist **(STANDARD)**
 
 Before deploying a persona-orchestrated workflow to production:
 
@@ -472,7 +472,7 @@ Before deploying a persona-orchestrated workflow to production:
 
 ---
 
-## <!-- DEEP: 10+min --> Gotchas
+## Gotchas **(DEEP)**
 
 | Symptom | Root Cause | Fix | Lesson |
 |---|---|---|---|
@@ -485,7 +485,7 @@ Before deploying a persona-orchestrated workflow to production:
 
 ---
 
-## <!-- STANDARD: 3min --> Error Recovery
+## Error Recovery **(STANDARD)**
 
 | Symptom | Root Cause | Fix | Lesson |
 |---|---|---|---|
@@ -494,7 +494,7 @@ Before deploying a persona-orchestrated workflow to production:
 
 ---
 
-## <!-- STANDARD: 3min --> Adding New Personas
+## Adding New Personas **(STANDARD)**
 
 ### Checklist for New Persona Creation
 
@@ -527,7 +527,7 @@ Before deploying a persona-orchestrated workflow to production:
 
 ---
 
-## <!-- STANDARD: 3min --> Cross-Skill Coordination
+## Cross-Skill Coordination **(STANDARD)**
 
 | Upstream Skill | What You Receive | When to Involve |
 |---|---|---|
@@ -546,7 +546,7 @@ Before deploying a persona-orchestrated workflow to production:
 
 ---
 
-## <!-- DEEP: 10+min --> Anti-Rationalization — No Excuses
+## Anti-Rationalization — No Excuses **(DEEP)**
 
 | Rationalization | Reality |
 |---|---|
@@ -558,7 +558,7 @@ Before deploying a persona-orchestrated workflow to production:
 
 ---
 
-## <!-- STANDARD: 3min --> Proactive Triggers
+## Proactive Triggers **(STANDARD)**
 
 | Trigger | Action | Why |
 |---|---|---|
@@ -603,7 +603,7 @@ To build persona orchestration instinct:
 
 ---
 
-## <!-- STANDARD: 3min --> Anti-Hallucination — Output Integrity Guardrails
+## Anti-Hallucination — Output Integrity Guardrails **(STANDARD)**
 
 Before delivering persona orchestration work, verify:
 
@@ -624,7 +624,7 @@ Before delivering persona orchestration work, verify:
 
 **Pass criteria:** All checks pass before delivering output.
 
-## <!-- STANDARD: 3min --> Mechanical Triggers
+## Mechanical Triggers **(STANDARD)**
 
 | Trigger (grep-able phrase) | Action | Why |
 |---|---|---|
@@ -646,10 +646,6 @@ Before delivering persona orchestration work, verify:
 | ☐ | Every merge report surfaces degraded/invalid personas explicitly in the output — no silent ingestion of failures | Test with one persona configured to time out; merge output includes "⚠ Incomplete: [persona-name] degraded (timeout 120s)" |
 | ☐ | Gate rules are enforceable in CI/CD — Critical+High findings block deployment with documented waiver requirement | Test deployment pipeline with simulated Critical finding; CI reports BLOCK, waiver mechanism exists |
 | ☐ | Persona output schemas are versioned (semver) and merge logic validates schema version before processing | Test with v1.3 schema passed to v1.2 merge logic; merge rejects with "Schema version mismatch" |
-
-## Gotchas
-
-See the Gotchas section above for detailed failure modes with root causes and fixes.
 
 ## Anti-Hallucination
 <!-- STANDARD: 3min -->
@@ -706,24 +702,3 @@ Detailed reference material loaded on demand:
 | Output contradicts the verified baseline | Stale or wrong input was used | Re-run with the confirmed input set | Always pin the input revision |
 | Same failure repeats after a change | The change was cosmetic, not causal | Change exactly one variable and re-verify | One lever per attempt |
 | Blocker owned by another party | Scope/ownership not confirmed | Escalate with the unblock path | Escalate once with context, not repeatedly |
-
-## Anti-Patterns
-
-- ❌ Adding unverified claims to look complete | ✅ Marking unknowns as unknown
-- ❌ Copying the structure without the evidence | ✅ Filling every section from the actual task
-- ❌ Looping on the same failed approach | ✅ Changing one lever per retry
-- ❌ Hiding a limitation until review | ✅ Naming limitations up front
-- ❌ Optimizing for length | ✅ Optimizing for verifiable correctness
-
-## Production Checklist
-
-| ☐ | CR01 | Persona selection is justified: every persona in the run maps to a named risk dimension it catches | Evidence: the risk profile plus the per-persona justification, with no unjustified additions |
-| ☐ | CR02 | `allowed_tools` is respected: every tool call in each persona trace appears in that persona's allow-list | Evidence: per-persona tool-call trace with zero out-of-scope calls |
-| ☐ | CR03 | `prohibited_tools` is never exercised: read-only personas show zero Edit/Write/Bash calls | Evidence: grep result over persona traces showing zero prohibited invocations |
-| ☐ | CR04 | `can_invoke` stays empty for every persona — routing happens only at the orchestrator | Evidence: persona definitions with `can_invoke: []` and no direct persona-to-persona calls in the run trace |
-| ☐ | CR05 | Sequential stages, where used, hand off an explicit named artifact and preserve separation of duties | Evidence: the artifact passed between stages plus proof the producing and reviewing personas differ |
-| ☐ | CR06 | Merge de-duplicates on (file_path, line_number, category) — two personas flagging one issue yield one entry | Evidence: merged report showing a single row for a deliberately duplicated finding |
-| ☐ | CR07 | Severity normalization maps each persona's labels onto the canonical scale before gating | Evidence: the normalization table plus a merged report where cross-persona severities are comparable |
-| ☐ | CR08 | Every persona has its own timeout; a timed-out persona leaves the others unaffected | Evidence: timeout configuration per persona and a forced-timeout run where the merge still completes |
-| ☐ | CR09 | Degraded and invalid personas are surfaced in the merge report, never silently ingested | Evidence: merge output naming the degraded persona, its failure mode, and the timeout or schema error |
-| ☐ | CR10 | Gate rules are enforceable: Critical/High findings block with a documented waiver path, not an override | Evidence: a run against a simulated Critical finding showing BLOCK plus the waiver record |
