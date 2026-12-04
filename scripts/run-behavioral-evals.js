@@ -6,7 +6,13 @@
  * token budgets. Designed to run against pre-recorded agent sessions or freshly
  * generated outputs.
  *
- * Usage: node scripts/run-behavioral-evals.js [--suite id] [--json] [--output-dir path] [--allow-empty]
+ * Usage: node scripts/run-behavioral-evals.js [--suite id] [--json] [--output-dir path] [--allow-empty] [--selftest]
+ *
+ * Scenario types: checklist_coverage, anti_pattern_avoidance, section_presence,
+ * negative_constraint, token_budget, and trajectory. A `trajectory` scenario
+ * records the ordered calls an agent made (skills and tools) and validates them
+ * against a subsequence/forbidden-step spec — outcome says whether the answer was
+ * right, trajectory says whether the agent got there the right way.
  *
  * Exit: 1 when a scored scenario fails, and also when ZERO scenarios could be
  * scored (no recorded outputs) — an all-skipped run proves nothing and must not
@@ -135,6 +141,64 @@ const SCENARIO_TYPES = {
       };
     },
   },
+
+  trajectory: {
+    description: 'Recorded skill/tool call sequence must match the expected trajectory',
+    validate(validation, trajectory) {
+      const spec = validation || {};
+      const norm = (step) => {
+        if (step == null) return '';
+        if (typeof step === 'string') return step.trim().toLowerCase();
+        const kind = step.kind || step.type ||
+          (step.skill ? 'skill' : step.tool ? 'tool' : '');
+        const name = step.skill || step.tool || step.action || step.name || step.node || '';
+        const n = String(name).trim().toLowerCase();
+        return kind ? `${String(kind).toLowerCase()}:${n}` : n;
+      };
+      // A bare `code-reviewer` matches `skill:code-reviewer`; a kinded step keeps
+      // its kind so `tool:read` cannot satisfy `skill:read`.
+      const matches = (expected, actual) =>
+        expected === actual ||
+        actual.endsWith(`:${expected}`) ||
+        expected.endsWith(`:${actual}`);
+
+      const actual = (Array.isArray(trajectory) ? trajectory : []).map(norm).filter(Boolean);
+      const expected = (spec.expected || spec.expected_sequence || []).map(norm).filter(Boolean);
+      const forbidden = (spec.forbidden || []).map(norm).filter(Boolean);
+
+      if (expected.length === 0 && forbidden.length === 0) {
+        return { passed: false, details: 'Trajectory spec has no expected or forbidden steps' };
+      }
+
+      let missing = [];
+      if (expected.length > 0) {
+        if (spec.ordered === false) {
+          missing = expected.filter(e => !actual.some(a => matches(e, a)));
+        } else {
+          let i = 0;
+          for (const a of actual) {
+            if (i < expected.length && matches(expected[i], a)) i++;
+            if (i === expected.length) break;
+          }
+          missing = expected.slice(i);
+        }
+      }
+
+      const violations = forbidden.filter(f => actual.some(a => matches(f, a)));
+      const passed = missing.length === 0 && violations.length === 0;
+      const parts = [];
+      if (missing.length > 0) parts.push(`Missing/out of order: ${missing.join(', ')}`);
+      if (violations.length > 0) parts.push(`Forbidden: ${violations.join(', ')}`);
+      return {
+        passed,
+        details: passed
+          ? `Trajectory matched (${expected.length} expected, ${actual.length} recorded)`
+          : parts.join('; '),
+        expected: expected.length,
+        recorded: actual.length,
+      };
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -165,6 +229,7 @@ function loadBehavioralScenarios() {
           expected_behavior: sc.expected_behavior,
           validation: sc.validation,
           output: sc.recorded_output || null,
+          recorded_trajectory: Array.isArray(sc.recorded_trajectory) ? sc.recorded_trajectory : null,
           weight: sc.weight || 1.0,
         });
       }
@@ -178,11 +243,15 @@ function loadBehavioralScenarios() {
 // Run validation
 // ---------------------------------------------------------------------------
 function runScenario(scenario) {
-  if (!scenario.output) {
+  const isTrajectory = scenario.type === 'trajectory';
+  const evidence = isTrajectory ? scenario.recorded_trajectory : scenario.output;
+  if (!evidence || (Array.isArray(evidence) && evidence.length === 0)) {
     return {
       ...scenario,
       status: 'skipped',
-      reason: 'No recorded output — run agent with this scenario to generate output',
+      reason: isTrajectory
+        ? 'No recorded_trajectory — record the real skill/tool call sequence to score this scenario'
+        : 'No recorded output — run agent with this scenario to generate output',
       score: 0,
     };
   }
@@ -208,7 +277,7 @@ function runScenario(scenario) {
     };
   }
 
-  const result = validator.validate(scenario.validation, scenario.output);
+  const result = validator.validate(scenario.validation, evidence);
   return {
     ...scenario,
     status: result.passed ? 'pass' : 'fail',
@@ -322,6 +391,50 @@ function generateCoverageReport(scenarios) {
     coveragePercent: Math.round((skillsWithScenarios.size / totalSkills) * 100),
     scenariosByType: Object.fromEntries(scenariosByType),
   };
+}
+
+// ---------------------------------------------------------------------------
+// Self-test — validates the validators without needing recorded sessions.
+// ---------------------------------------------------------------------------
+function runSelftest() {
+  let checks = 0;
+  let failed = 0;
+  const check = (name, condition) => {
+    checks++;
+    if (condition) {
+      console.log(`PASS ${name}`);
+    } else {
+      failed++;
+      console.log(`FAIL ${name}`);
+    }
+  };
+  const validate = SCENARIO_TYPES.trajectory.validate;
+
+  check('ordered trajectory passes as a subsequence',
+    validate({ expected: ['skill:using-agent-skills', 'skill:code-reviewer'] },
+      ['skill:using-agent-skills', 'tool:read', 'skill:code-reviewer']).passed);
+  check('wrong order fails',
+    !validate({ expected: ['skill:code-reviewer', 'skill:using-agent-skills'] },
+      ['skill:using-agent-skills', 'skill:code-reviewer']).passed);
+  check('missing expected step fails',
+    !validate({ expected: ['tool:run_tests'] }, ['skill:code-reviewer']).passed);
+  check('forbidden step fails',
+    !validate({ expected: ['skill:code-reviewer'], forbidden: ['tool:git_push'] },
+      ['skill:code-reviewer', 'tool:git_push']).passed);
+  check('unordered mode accepts any order',
+    validate({ expected: ['tool:read', 'tool:test'], ordered: false },
+      ['tool:test', 'tool:read']).passed);
+  check('bare name matches kinded step',
+    validate({ expected: ['code-reviewer'] }, ['skill:code-reviewer']).passed);
+  check('empty spec fails closed',
+    !validate({}, []).passed);
+
+  console.log(`\nselftest: ${checks} checks, ${failed} failed`);
+  return failed === 0 ? 0 : 1;
+}
+
+if (args.includes('--selftest')) {
+  process.exit(runSelftest());
 }
 
 // ---------------------------------------------------------------------------

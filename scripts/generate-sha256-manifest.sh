@@ -89,24 +89,17 @@ check_manifest() {
     echo ""
 
     local total=0 passed=0 failed=0 missing=0 untracked=0
-    declare -a manifest_entries
-    declare -A manifest_map
 
-    # Parse manifest
+    # bash 3.2 has no associative arrays: look each path up directly in the
+    # manifest instead of building a map. The manifest is small (<1k entries),
+    # and this keeps the gate runnable on the macOS system shell.
     while IFS= read -r line; do
         [[ "$line" =~ ^# ]] && continue
         [[ -z "$line" ]] && continue
         local hash="${line%%  *}"
         local path="${line#*  }"
-        manifest_map["$path"]="$hash"
-        manifest_entries+=("$path")
-    done < "$MANIFEST_FILE"
 
-    # Check each manifest entry exists and matches
-    for path in "${manifest_entries[@]}"; do
         local full_path="$REPO_ROOT/$path"
-        local expected_hash="${manifest_map[$path]}"
-
         if [[ ! -f "$full_path" ]]; then
             echo -e "  ${RED}[MISSING]${NC} $path — file no longer exists"
             missing=$((missing + 1))
@@ -116,22 +109,22 @@ check_manifest() {
         local actual_hash
         actual_hash=$(shasum -a 256 "$full_path" | awk '{print $1}')
 
-        if [[ "$actual_hash" == "$expected_hash" ]]; then
+        if [[ "$actual_hash" == "$hash" ]]; then
             echo -e "  ${GREEN}[OK]${NC} $path"
             passed=$((passed + 1))
         else
             echo -e "  ${RED}[TAMPERED]${NC} $path — hash mismatch!"
-            echo "    Expected: $expected_hash"
+            echo "    Expected: $hash"
             echo "    Actual:   $actual_hash"
             failed=$((failed + 1))
         fi
         total=$((total + 1))
-    done
+    done < "$MANIFEST_FILE"
 
     # Check for scripts NOT in manifest (potential injection)
     while IFS= read -r -d '' script_path; do
         local rel_path="${script_path#$REPO_ROOT/}"
-        if [[ -z "${manifest_map[$rel_path]:-}" ]]; then
+        if ! grep -qF "  $rel_path" "$MANIFEST_FILE"; then
             echo -e "  ${YELLOW}[UNTRACKED]${NC} $rel_path — script not in manifest (potential injection vector)"
             untracked=$((untracked + 1))
         fi

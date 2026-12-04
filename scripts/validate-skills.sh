@@ -718,6 +718,79 @@ else
     echo -e "  ${YELLOW}ADVISORY${NC} $COH_N cross-domain phrase(s) across pre-existing skills"
 fi
 
+# --- [25] FRESHNESS / ROT (updated: dates vs corpus) ---
+# Every skill must carry a valid updated: date (blocking — a skill without one
+# cannot be scheduled for review), and skills older than the corpus maximum by
+# more than the rot threshold are reported so a reviewer can refresh or retire
+# them. Advisory on age; blocking on missing dates.
+echo "[25] Freshness / rot gate..."
+FRESH_JSON="$(python3 - "$SKILLS_DIR" <<'PYFRESH'
+import datetime, json, os, pathlib, re, sys
+root = pathlib.Path(sys.argv[1])
+now = datetime.date.today()
+missing, ages = [], []
+for p in root.glob("*/**/SKILL.md"):
+    c = p.read_text()
+    m = re.search(r"^updated:\s*[\"']?(\d{4}-\d{2}-\d{2})", c, re.M)
+    if not m:
+        missing.append(p.parent.name)
+        continue
+    d = datetime.date.fromisoformat(m.group(1))
+    ages.append((p.parent.name, (now - d).days))
+ages.sort(key=lambda t: -t[1])
+print(json.dumps({"missing": missing, "oldest": [{"skill": n, "age_days": a} for n, a in ages[:5]]}))
+PYFRESH
+)"
+FRESH_MISSING="$(printf '%s' "$FRESH_JSON" | python3 -c "import sys,json;print(len(json.load(sys.stdin)['missing']))" 2>/dev/null || echo 0)"
+FRESH_OLD="$(printf '%s' "$FRESH_JSON" | python3 -c "import sys,json;d=json.load(sys.stdin)['oldest'];print('; '.join(f\"{o['skill']} ({o['age_days']}d)\" for o in d))" 2>/dev/null || echo '')"
+if [ "${FRESH_MISSING:-1}" = "0" ]; then
+    echo -e "  ${GREEN}PASS${NC} All skills carry a valid updated: date"
+else
+    echo -e "  ${RED}FAIL${NC} $FRESH_MISSING skill(s) missing updated: date — add one before merging"
+    FAIL=$((FAIL + 1))
+    ERRORS="${ERRORS}\n  FAIL: All skills carry a valid updated: date"
+fi
+if [ -n "$FRESH_OLD" ]; then
+    echo -e "  ${YELLOW}ADVISORY${NC} Oldest skills: $FRESH_OLD (review or refresh)"
+fi
+
+# --- [26] SKILL OPERATIONS TOOLING SELF-TESTS ---
+# The operating loop (trajectory evals, ablation, papercuts, cost SLIs) is only
+# trustworthy if its tools are. A broken self-test blocks the same way a broken
+# skill does; the behavioral validator self-test runs under run-evals.sh, where
+# Node is already a hard dependency.
+echo "[26] Skill operations tooling self-tests..."
+OPS_OUT=""
+if OPS_OUT=$(python3 "$SCRIPTS_DIR/ablate-skill.py" --selftest 2>&1 \
+    && python3 "$SCRIPTS_DIR/papercuts.py" --selftest 2>&1 \
+    && python3 "$SCRIPTS_DIR/skill-health.py" --selftest 2>&1); then
+    echo -e "  ${GREEN}PASS${NC} ablation + papercuts + skill-health self-tests"
+else
+    echo -e "  ${RED}FAIL${NC} skill operations tooling self-test failed"
+    echo "$OPS_OUT" | tail -20 | sed 's/^/    /'
+    FAIL=$((FAIL + 1))
+    ERRORS="${ERRORS}\n  FAIL: Skill operations tooling self-tests"
+fi
+
+# --- [27] SKILL CONTENT-SECURITY SCAN (CRITICAL threshold) ---
+# The structural linters prove a skill is well-formed, not that it is safe.
+# This deterministic scan covers the measured attack channels (invisible
+# Unicode, literal secrets, pipe-to-shell, shell pre-approval, network
+# instructions, doc-embedded payloads, path traversal). Findings above the
+# threshold block; reviewed-benign exceptions live in
+# scripts/references/security-scan-allowlist.json with written reasons.
+echo "[27] Skill content-security scan..."
+SEC_OUT=""
+if SEC_OUT=$(python3 "$SCRIPTS_DIR/check-skills-security.py" 2>&1); then
+    SEC_SUMMARY="$(printf '%s' "$SEC_OUT" | tail -1)"
+    echo -e "  ${GREEN}PASS${NC} no blocking findings ($SEC_SUMMARY)"
+else
+    echo -e "  ${RED}FAIL${NC} skill content-security findings at or above CRITICAL"
+    printf '%s\n' "$SEC_OUT" | tail -20 | sed 's/^/    /'
+    FAIL=$((FAIL + 1))
+    ERRORS="${ERRORS}\n  FAIL: Skill content-security scan"
+fi
+
 # --- SUMMARY ---
 echo ""
 echo "========================================"

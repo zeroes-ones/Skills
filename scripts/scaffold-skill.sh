@@ -59,6 +59,43 @@ echo ""
 # Create directory structure
 mkdir -p "$FULL_PATH/scripts"
 mkdir -p "$FULL_PATH/references"
+mkdir -p "$FULL_PATH/evals"
+
+# ── evals/evals.json — eval-first intake: trigger-routing cases ship with the skill.
+# Golden cases (evals/golden/<skill>/cases.json) are required before promotion to
+# stable status; see CONTRIBUTING-SKILLS.md and scripts/skill-health.py.
+cat > "$FULL_PATH/evals/evals.json" << 'EVALSEOF'
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "SKILL_NAME_PLACEHOLDER",
+  "description": "Per-skill evaluation for SKILL_NAME_PLACEHOLDER — trigger routing and core behaviour. Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Route a request about [TOPIC] to the right skill.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "SKILL_NAME_PLACEHOLDER" },
+        { "type": "output_contains", "patterns": ["SKILL_NAME_PLACEHOLDER"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Route a request about [NEIGHBOR-TOPIC] without activating this skill.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "SKILL_NAME_PLACEHOLDER" }
+      ]
+    }
+  ]
+}
+EVALSEOF
 
 # ── SKILL.md ──────────────────────────────────────────────────────────────
 cat > "$FULL_PATH/SKILL.md" << 'SKILLEOF'
@@ -443,6 +480,7 @@ SKILLEOF
 # Replace placeholders
 sed -i '' "s/SKILL_NAME_PLACEHOLDER/$SKILL_NAME/g" "$FULL_PATH/SKILL.md"
 sed -i '' "s/DATE_PLACEHOLDER/$TODAY/g" "$FULL_PATH/SKILL.md"
+sed -i '' "s/SKILL_NAME_PLACEHOLDER/$SKILL_NAME/g" "$FULL_PATH/evals/evals.json"
 
 # ── scripts/verify-skill.sh ───────────────────────────────────────────────
 cat > "$FULL_PATH/scripts/verify-skill.sh" << 'VERIFYEOF'
@@ -538,8 +576,11 @@ echo ""
 echo -e "${YELLOW}Next steps:${NC}"
 echo "  1. Fill frontmatter: author, description, tags, chain references"
 echo "  2. Fill all sections marked with [brackets]"
-echo "  3. Run: python3 scripts/lib/lint-template.py $FULL_PATH/SKILL.md"
-echo "  4. Run: bash scripts/validate-skills.sh"
-echo "  5. Run: python3 scripts/validate_chains.py"
+echo "  3. Fill evals/evals.json trigger cases ([TOPIC], [NEIGHBOR-TOPIC])"
+echo "  4. Run: python3 scripts/lib/lint-template.py $FULL_PATH/SKILL.md"
+echo "  5. Run: bash scripts/validate-skills.sh"
+echo "  6. Run: python3 scripts/validate_chains.py"
+echo "  7. Promotion gate: add evals/golden/$SKILL_NAME/cases.json and make it green"
+echo "     (bash scripts/eval-skill.sh $SKILL_NAME), then check scripts/skill-health.py"
 echo ""
-echo -e "${YELLOW}Quality target: 10/10 before merge.${NC} See CONTRIBUTING-SKILLS.md for the full guide."
+echo -e "${YELLOW}Quality target: 10/10 before merge.${NC} Eval-first: no golden cases, no stable status."

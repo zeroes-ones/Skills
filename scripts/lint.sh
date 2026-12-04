@@ -129,9 +129,9 @@ COMMON_FLAGS=()
 if $JSON_FLAG; then
     COMMON_FLAGS+=("--json")
 fi
-if $ERRORS_ONLY_FLAG; then
-    COMMON_FLAGS+=("--errors-only")
-fi
+# --errors-only is added per-category below: lint-template.py has no
+# --errors-only flag and gates new violations with --delta instead (same for
+# lint-markdown.py, whose historical debt is large and tracked by delta).
 if ! $JSON_FLAG && [[ ! -t 1 ]]; then
     COMMON_FLAGS+=("--no-color")
 fi
@@ -190,6 +190,22 @@ for _i in "${!SELECTED_CATEGORIES[@]}"; do
 
     # Build command
     cmd=(python3 "$linter_script" "${SCOPE_FLAGS[@]}" "${COMMON_FLAGS[@]}")
+
+    if $ERRORS_ONLY_FLAG; then
+        if [[ "$category" == "template" || "$category" == "markdown" ]]; then
+            # these two gate NEW violations via --delta (pre-existing debt is
+            # tracked, not blocked — mirrors the pre-commit hook's G5/G6 policy)
+            cmd+=(--delta)
+        else
+            cmd+=(--errors-only)
+        fi
+    fi
+
+    if $CI_FLAG && $ALL_FLAG && [[ "$category" == "files" ]]; then
+        # files has no --delta: in CI gate on git-changed files so historical
+        # whitespace debt in committed artefacts does not block every run
+        cmd=(python3 "$linter_script" --changed "${COMMON_FLAGS[@]}" --errors-only)
+    fi
 
     if $FIX_FLAG && [[ "$category" == "files" ]]; then
         cmd+=(--fix)

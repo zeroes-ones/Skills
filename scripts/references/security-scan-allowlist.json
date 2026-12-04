@@ -1,0 +1,23 @@
+{
+  "description": "Reviewed exceptions for scripts/check-skills-security.py. Each entry names a finding location and the reason it is benign. Line numbers drift when the file is edited — update or remove the entry as part of that edit, and never allowlist a finding without reading the line and writing the reason.",
+  "entries": [
+    {
+      "check": "pipe-to-shell",
+      "file": "skills/22-ai-engineering/ai-security/SKILL.md",
+      "line": 684,
+      "reason": "Attack example inside the T10 threat table; the surrounding text instructs agents never to run untrusted piped code."
+    },
+    {
+      "check": "pipe-to-shell",
+      "file": "skills/22-ai-engineering/ai-security/references/sandbox-execution.md",
+      "line": 37,
+      "reason": "A detection regex taught to scanners, not an instruction to run anything."
+    },
+    {
+      "check": "pipe-to-shell",
+      "file": "skills/13-specialized/documentation-engineer/references/developer-experience.md",
+      "line": 6,
+      "reason": "Documents the legitimate one-command installer pattern using an example.com placeholder URL."
+    }
+  ]
+}

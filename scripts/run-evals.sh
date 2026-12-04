@@ -86,6 +86,15 @@ else
     SUITE_FILTER=".suites[]"
 fi
 
+# Tooling self-test: the behavioral validators are part of the evidence chain,
+# so a broken validator must fail the run before any tier reports a pass.
+echo "--- Tooling self-test: behavioral eval validators ---"
+if ! node "$SCRIPT_DIR/run-behavioral-evals.js" --selftest; then
+    echo "Behavioral validator self-test failed" >&2
+    exit 1
+fi
+echo ""
+
 # Tier 1: Structural validation (evals.json scenarios)
 if [[ "$TIER" == "1" || "$TIER" == "all" ]]; then
 
@@ -173,7 +182,7 @@ echo "========================================"
 if [[ "$TIER" == "2" || "$TIER" == "all" ]]; then
     echo ""
     echo "--- Tier 2: TF-IDF Routing Evals ---"
-    if node "$SCRIPT_DIR/run-routing-evals.js" 2>&1; then
+    if node "$SCRIPT_DIR/run-routing-evals.js" --ratchet 2>&1; then
         tier2_rc=0
     else
         tier2_rc=$?

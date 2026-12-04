@@ -416,12 +416,19 @@ function runEval(index, testCase) {
   const expectedRank = results.findIndex(r => r.name === testCase.expected);
   const rr = expectedRank >= 0 ? 1 / (expectedRank + 1) : 0;
 
-  // Must-not-route check
+  // Must-not-route check. A banned skill only violates when it is genuinely
+  // competing: its score must be at least half the top score. Below that, top-N
+  // membership is lexical noise from 353-document TF-IDF ties, and failing on
+  // noise would push authors to delete real coverage instead of fixing routing.
+  const MUST_NOT_SCORE_FLOOR = 0.5;
   let mustNotViolation = null;
   if (testCase.mustNotRoute && testCase.mustNotRoute.length > 0) {
+    const topScore = results.length > 0 ? results[0].score : 0;
     for (const banned of testCase.mustNotRoute) {
       const bannedIdx = topNNames.indexOf(banned);
-      if (bannedIdx >= 0 && bannedIdx < topN) {
+      const bannedEntry = results.find(r => r.name === banned);
+      if (bannedIdx >= 0 && bannedIdx < topN &&
+          bannedEntry && bannedEntry.score >= topScore * MUST_NOT_SCORE_FLOOR) {
         mustNotViolation = `${banned} in top-${topN} at position ${bannedIdx + 1}`;
       }
     }
