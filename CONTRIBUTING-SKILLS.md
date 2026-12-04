@@ -266,6 +266,35 @@ Verify:
 
 ---
 
+### Promotion gate: golden cases
+
+Structural validation is the entry bar, not the finish line. Before a skill moves to `stable`, add
+`evals/golden/<skill>/cases.json` and make it green:
+
+```bash
+bash scripts/eval-skill.sh <skill>       # run this skill's golden cases
+python3 scripts/skill-health.py          # see keep / promote / repair / needs-evals / refresh
+python3 scripts/skill-health.py --enforce  # fail if any declared golden case is red
+```
+
+No golden cases, no stable status. The scaffold now ships `evals/evals.json` with trigger-routing
+cases; golden cases are the evidence that the skill behaves as written, not merely that it parses.
+
+### Optional: prove the skill helps
+
+Passing golden cases proves the skill behaves as written, not that it improves the outcome.
+Before promoting a high-traffic skill, run a blind with/without ablation on real prompts:
+
+```bash
+python3 scripts/ablate-skill.py plan --skill <skill> --prompts prompts.jsonl --out /tmp/ablation
+# run the paired prompts, fill results.jsonl, judge blind
+python3 scripts/ablate-skill.py score --plan /tmp/ablation/plan.json --results /tmp/ablation/results.jsonl
+```
+
+An interval straddling 50% means "inconclusive", not "keep". See `docs/skill-operations.md`.
+
+---
+
 ## Step 7: Open a PR
 
 ```bash

@@ -44,6 +44,16 @@ reasonix.toml
 .cursor/skills
 .openclaw/workspace/skills
 .gemini/skills
+.agents
+.github/skills
+.codex/skills
+.windsurf/skills
+.cline/skills
+.opencode/skills
+.kimi-code
+
+# Local papercut reports (agent session friction); use --dir for shared storage.
+papercuts/
 
 # Dev tool scripts (should not be versioned)
 _gen.py
@@ -59,3 +69,10 @@ skills/*/*/examples/*/data/
 skills/*/*/examples/*/out/
 skills/*/*/examples/*/tradelogs/
 skills/*/*/examples/*/engine-output/
+.agents/skills
+.kimi-code/skills
+
+# Generated during local installation/activation: per-project bootstrap symlink
+# and harness-created subskill backups. Never commit these.
+.skills-bootstrap.md
+.subskill-backup-*/

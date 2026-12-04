@@ -11,7 +11,7 @@
 
 This repository is **two things at once**:
 
-1. **A skill library** — 327 written playbooks (`SKILL.md` files) that tell an AI agent how to do
+1. **A skill library** — 363 written playbooks (`SKILL.md` files) that tell an AI agent how to do
    one professional job (review code, design a database, price a consulting engagement, audit
    accessibility, etc.). Each skill is a markdown file with YAML frontmatter, plus optional
    supporting `scripts/`, `references/`, `examples/`, and `evals/` directories.
@@ -32,25 +32,27 @@ that reads the open `SKILL.md` format. It is distributed via shell installer, np
 
 | Fact | Value | How to re-check |
 |---|---|---|
-| Skills | **327** in **37** domain directories | `find skills -name SKILL.md \| wc -l` |
-| Flat discovery entries | 327 symlinks, no collisions | `python3 scripts/check-flat-index.py` |
-| Library audit score | **9.8/10** — a report, not a gate; exits 0 | `python3 scripts/audit-library.py` |
+| Skills | **363** in **37** domain directories | `find skills -name SKILL.md \| wc -l` |
+| Flat discovery entries | 363 symlinks, no collisions | `python3 scripts/check-flat-index.py` |
+| Library audit score | **9.9/10** — a report, not a gate; exits 0 | `python3 scripts/audit-library.py` |
 | Governance gate | `PASS: 14  FAIL: 0` | `bash scripts/validate-skills.sh` |
 | Engine self-test | `selftest: 41 checks, 0 failed` | `python3 scripts/workflow-runner.py --selftest` |
 | Manifest validator self-test | `selftest: 34 checks, 0 failed` | `python3 scripts/validate-workflows.py --selftest` |
 | Workflow manifests | 6 in `workflow/manifests/` (+ examples) | `ls workflow/manifests/*.yaml` |
 | Declared workflow contracts | 64 skills carry a `workflow:` block | `grep -rl '^workflow:' skills --include=SKILL.md \| wc -l` |
-| Compile coverage / token budget | 327/327 compiled; budget comparison UNMEASURED without tiktoken (exit 2) | `python3 scripts/check-token-budget.py` |
+| Compile coverage / token budget | 363/363 compiled; all within declared budget (real BPE tokenizer) | `python3 scripts/check-token-budget.py` |
 
 > **Token-measurement caveat:** `scripts/_compile_skill.py:136` falls back to `len(text.split())`
-> when `tiktoken` is absent (it is absent here), so the toolchain's "token" figures are **word
-> counts** and understate real cost by 1.5–2.3×. Measured with a real BPE tokenizer
-> (`cl100k_base`): reduction is **77.9%**, not 86%; mean raw 13,895 / compiled 3,066 tokens per
-> skill. Full benchmark: [`docs/token-context-benchmark.md`](docs/token-context-benchmark.md).
+> when `tiktoken` is absent (it is absent on some hosts), so the toolchain's "token" figures are
+> **word counts** and understate real cost by 1.5–2.3×. Measured with a real BPE tokenizer
+> (`cl100k_base`): reduction is **76.7%** (measured across 363 skills, real BPE); the 2026-09-14 benchmark measured
+> 77.9% (mean raw 13,895 / compiled 3,066 tokens per skill). Full benchmark:
+> [`docs/token-context-benchmark.md`](docs/token-context-benchmark.md).
 
 > **Count caveat:** the docs were swept on 2026-09-14 and refreshed on 2026-09-19 after the
-> authenticity remediation (see `docs/authenticity-remediation-2026-09-19.md`). The single source of
-> truth is always the filesystem: **327 today**. When you touch a
+> authenticity remediation (see `docs/authenticity-remediation-2026-09-19.md`); the corpus expanded
+> on 2026-12-03 with 16 frontier engineering skills. The single source of
+> truth is always the filesystem: **363 today**. When you touch a
 > count, prefer computing it (or phrasing it count-free) over hardcoding; where a number is part of
 > a historical narrative or a dated build log, leave it and add a dated note rather than rewriting.
 
@@ -61,7 +63,7 @@ that reads the open `SKILL.md` format. It is distributed via shell installer, np
 ```
 Skills/
 ├── skills/<domain>/<name>/SKILL.md      # CANONICAL skill store — two levels deep, 37 domains
-├── skills-flat/<name> -> ../skills/...  # committed flat discovery layer (327 symlinks)
+├── skills-flat/<name> -> ../skills/...  # committed flat discovery layer (363 symlinks)
 ├── .skills-compiled/<name>/             # compiled XML + metadata.json (gitignored build output)
 ├── workflow/
 │   ├── manifests/*.yaml                 # 6 executable workflow manifests
@@ -250,7 +252,20 @@ python3 scripts/behavioral-evals.py
 python3 scripts/benchmark-skills.py --root skills --markdown
 python3 scripts/run-effectiveness.py      # score any run 0-100
 python3 scripts/audit-library.py --brief  # library quality score
+python3 scripts/skill-health.py           # per-skill SLIs + promote/repair/refresh suggestion
+python3 scripts/skill-health.py --states <dir> --traces <dir>  # add usage/cost/latency SLIs
+python3 scripts/skill-health.py --enforce # fail when a skill's golden cases are red
+
+# Operating loops (see docs/skill-operations.md)
+node scripts/run-behavioral-evals.js --selftest   # trajectory validator self-test
+python3 scripts/ablate-skill.py --selftest        # blind with/without-skill harness
+python3 scripts/papercuts.py --selftest           # agent-filed friction reports
+python3 scripts/check-skills-security.py          # content-security scan (CRITICAL gate)
+python3 scripts/check-skills-security.py --threshold WARN  # full advisory report
 ```
+
+Tier 3 also supports `type: "trajectory"` scenarios (ordered/forbidden skill and tool calls),
+and `ablate-skill.py plan|score` runs the blind ablation loop without a model API.
 
 `npm test` is wired to `bash scripts/run-evals.sh`; `npm run validate` and `npm run lint` map to the
 governance suite and master linter. `prepublishOnly` runs lint + validate.
@@ -276,10 +291,10 @@ This is the most important section if you are adding or editing a skill.
 <name>/
 ├── SKILL.md           # required — instructions, workflow, checklist
 ├── scripts/           # per-skill deterministic tools (verify-skill.sh lives here)
-├── references/        # deep knowledge loaded on demand (326/327 skills have this)
-├── examples/          # worked scenarios (133/327)
-├── evals/             # per-skill eval data (224/327)
-└── assets/            # templates/samples (7/327)
+├── references/        # deep knowledge loaded on demand (362/363 skills have this)
+├── examples/          # worked scenarios (143/363)
+├── evals/             # per-skill eval data (234/363)
+└── assets/            # templates/samples (7/363)
 ```
 
 ### Frontmatter
@@ -472,6 +487,8 @@ Policy lives in `docs/git-ci-efficiency.md`. The short version:
   start) and `hooks/SIMPLIFY-IGNORE.md` protect marked code from accidental deletion;
   `hooks/SDD-CACHE.md` caches WebFetch responses with HTTP revalidation. Hook tests:
   `bash hooks/session-start-test.sh`, `bash hooks/simplify-ignore-test.sh`.
+- **Friction reports:** `papercuts/` is gitignored by default; reports can contain session
+  details, so they are local unless a team deliberately points `--dir` at shared storage.
 - **Untrusted input:** manifest parsing deliberately uses a strict, small YAML subset
   (`scripts/lib/safe_yaml.py`) that rejects anchors/aliases/flow maps and fails with a line number —
   keep it strict; do not swap in a permissive parser.
@@ -542,6 +559,8 @@ python3 scripts/emit-marketplace.py --check
 | Canonical 22-section template | `scripts/references/10-10-template.md` |
 | Workflow spec | `WORKFLOW-SYSTEM.md`, `workflow/manifests/README.md` |
 | MCP server | `docs/mcp-server.md` |
+| Operating the corpus (trajectories, ablation, papercuts, cost) | `docs/skill-operations.md` |
+| Ecosystem research (standard, adoption, security, academic frontier) | `docs/skills-landscape-2026-12.md` |
 | Agent discovery layout | `docs/agent-support-matrix.md` |
 | Install exit criteria | `docs/install-exit-criteria.md` |
 | Git/CI cost policy | `docs/git-ci-efficiency.md` |
