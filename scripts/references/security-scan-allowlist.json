@@ -1,10 +1,10 @@
 {
-  "description": "Reviewed exceptions for scripts/check-skills-security.py. Each entry names a finding location and the reason it is benign. Line numbers drift when the file is edited — update or remove the entry as part of that edit, and never allowlist a finding without reading the line and writing the reason.",
+  "description": "Reviewed exceptions for scripts/check-skills-security.py. Each entry names a finding location and the reason it is benign. Line numbers drift when the file is edited \u2014 update or remove the entry as part of that edit, and never allowlist a finding without reading the line and writing the reason.",
   "entries": [
     {
       "check": "pipe-to-shell",
       "file": "skills/22-ai-engineering/ai-security/SKILL.md",
-      "line": 684,
+      "line": 685,
       "reason": "Attack example inside the T10 threat table; the surrounding text instructs agents never to run untrusted piped code."
     },
     {
