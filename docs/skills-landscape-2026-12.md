@@ -111,7 +111,7 @@ and agentskills.io's guides converge on the same rules:
   output paths.
 
 One structural tension worth naming: this repo's skills are **far larger** than the
-industry's recommended envelope — 315 of 363 exceed the 500-line advisory budget
+industry's recommended envelope — 316 of 381 exceed the 500-line advisory budget
 (`marketplace-platform-builder` is 1,297 lines). That works for this repo's own engine
 (which compiles to XML and loads selectively), but raw-loading agents read the full
 `SKILL.md` body on trigger. See §7 for the implication.
@@ -275,7 +275,7 @@ capability, MalSkillBench and the SkillScan corpus for safety.
 
 Measured against the landscape, the repo's tooling is ahead of most public libraries:
 it validates against the spec, keeps a flat discovery layer, models a dependency graph
-(2,354 directed edges), and operates a 3-tier eval system (structural, TF-IDF routing
+(2,427 directed edges), and operates a 3-tier eval system (structural, TF-IDF routing
 with a ratchet floor, behavioral with trajectory), golden cases, a blind ablation
 harness, a papercut loop, and cost/latency SLIs (`docs/skill-operations.md`). The
 research sharpens seven gaps:
@@ -287,12 +287,12 @@ research sharpens seven gaps:
    Remaining gap: semantic/LLM-assisted vetting and runtime sandbox auditing for
    high-value skills (the `skill-security-reviewer` skill covers the human pass).
 
-2. **Ambient description cost is unmeasured.** ~363 descriptions are always in every
+2. **Ambient description cost is unmeasured.** ~381 descriptions are always in every
    session's prompt, and the hosts that matter truncate listings (Claude Code at 1,536
    chars, Codex at 2% of context). The repo should gate total ambient token cost and
    per-description front-loading, not just the 1,024-char ceiling.
 
-3. **Raw-loading divergence is real.** 315/363 skills exceed the 500-line envelope
+3. **Raw-loading divergence is real.** 316/381 skills exceed the 500-line envelope
    that host docs recommend; fine for the repo's own compiled-XML loader, heavy for
    every raw-loading agent. Options: slim the largest skills, or ship compiled/lean
    variants alongside the canonical ones (Uber's per-model compilation is the
@@ -305,7 +305,7 @@ research sharpens seven gaps:
    Personalized-PageRank bundle is the natural upgrade.
 
 5. **Curation tiers and recall budget.** Anthropic's 20-skills-per-request ceiling
-   and recall warnings mean the flat 363-skill always-available set is a selection
+   and recall warnings mean the flat 381-skill always-available set is a selection
    problem, not just an install problem. Solo/grow/full tiers exist; a curated
    always-on set with graduation rules (Uber's domain/core/always-on) does not.
 

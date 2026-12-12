@@ -11,7 +11,7 @@
 
 This repository is **two things at once**:
 
-1. **A skill library** — 363 written playbooks (`SKILL.md` files) that tell an AI agent how to do
+1. **A skill library** — 381 written playbooks (`SKILL.md` files) that tell an AI agent how to do
    one professional job (review code, design a database, price a consulting engagement, audit
    accessibility, etc.). Each skill is a markdown file with YAML frontmatter, plus optional
    supporting `scripts/`, `references/`, `examples/`, and `evals/` directories.
@@ -32,27 +32,27 @@ that reads the open `SKILL.md` format. It is distributed via shell installer, np
 
 | Fact | Value | How to re-check |
 |---|---|---|
-| Skills | **363** in **37** domain directories | `find skills -name SKILL.md \| wc -l` |
-| Flat discovery entries | 363 symlinks, no collisions | `python3 scripts/check-flat-index.py` |
-| Library audit score | **9.9/10** — a report, not a gate; exits 0 | `python3 scripts/audit-library.py` |
+| Skills | **381** in **37** domain directories | `find skills -name SKILL.md \| wc -l` |
+| Flat discovery entries | 381 symlinks, no collisions | `python3 scripts/check-flat-index.py` |
+| Library audit score | **9.8/10** — a report, not a gate; exits 0 | `python3 scripts/audit-library.py` |
 | Governance gate | `PASS: 14  FAIL: 0` | `bash scripts/validate-skills.sh` |
 | Engine self-test | `selftest: 41 checks, 0 failed` | `python3 scripts/workflow-runner.py --selftest` |
 | Manifest validator self-test | `selftest: 34 checks, 0 failed` | `python3 scripts/validate-workflows.py --selftest` |
 | Workflow manifests | 6 in `workflow/manifests/` (+ examples) | `ls workflow/manifests/*.yaml` |
 | Declared workflow contracts | 64 skills carry a `workflow:` block | `grep -rl '^workflow:' skills --include=SKILL.md \| wc -l` |
-| Compile coverage / token budget | 363/363 compiled; all within declared budget (real BPE tokenizer) | `python3 scripts/check-token-budget.py` |
+| Compile coverage / token budget | 381/381 compiled; all within declared budget (real BPE tokenizer) | `python3 scripts/check-token-budget.py` |
 
 > **Token-measurement caveat:** `scripts/_compile_skill.py:136` falls back to `len(text.split())`
 > when `tiktoken` is absent (it is absent on some hosts), so the toolchain's "token" figures are
 > **word counts** and understate real cost by 1.5–2.3×. Measured with a real BPE tokenizer
-> (`cl100k_base`): reduction is **76.7%** (measured across 363 skills, real BPE); the 2026-09-14 benchmark measured
+> (`cl100k_base`): reduction is **76.4%** (measured across 381 skills, real BPE); the 2026-09-14 benchmark measured
 > 77.9% (mean raw 13,895 / compiled 3,066 tokens per skill). Full benchmark:
 > [`docs/token-context-benchmark.md`](docs/token-context-benchmark.md).
 
 > **Count caveat:** the docs were swept on 2026-09-14 and refreshed on 2026-09-19 after the
 > authenticity remediation (see `docs/authenticity-remediation-2026-09-19.md`); the corpus expanded
 > on 2026-12-03 with 16 frontier engineering skills. The single source of
-> truth is always the filesystem: **363 today**. When you touch a
+> truth is always the filesystem: **381 today**. When you touch a
 > count, prefer computing it (or phrasing it count-free) over hardcoding; where a number is part of
 > a historical narrative or a dated build log, leave it and add a dated note rather than rewriting.
 
@@ -63,7 +63,7 @@ that reads the open `SKILL.md` format. It is distributed via shell installer, np
 ```
 Skills/
 ├── skills/<domain>/<name>/SKILL.md      # CANONICAL skill store — two levels deep, 37 domains
-├── skills-flat/<name> -> ../skills/...  # committed flat discovery layer (363 symlinks)
+├── skills-flat/<name> -> ../skills/...  # committed flat discovery layer (381 symlinks)
 ├── .skills-compiled/<name>/             # compiled XML + metadata.json (gitignored build output)
 ├── workflow/
 │   ├── manifests/*.yaml                 # 6 executable workflow manifests
@@ -291,10 +291,10 @@ This is the most important section if you are adding or editing a skill.
 <name>/
 ├── SKILL.md           # required — instructions, workflow, checklist
 ├── scripts/           # per-skill deterministic tools (verify-skill.sh lives here)
-├── references/        # deep knowledge loaded on demand (362/363 skills have this)
-├── examples/          # worked scenarios (143/363)
-├── evals/             # per-skill eval data (234/363)
-└── assets/            # templates/samples (7/363)
+├── references/        # deep knowledge loaded on demand (380/381 skills have this)
+├── examples/          # worked scenarios (185/381)
+├── evals/             # per-skill eval data (252/381)
+└── assets/            # templates/samples (7/381)
 ```
 
 ### Frontmatter
