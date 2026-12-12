@@ -60,6 +60,8 @@ chain:
   - people-ops
   - regulatory-specialist
   - treasury-manager
+  - open-source-licensing
+  - procurement-manager
 workflow:
   artifacts:
     inputs: [business-context, jurisdiction-list]

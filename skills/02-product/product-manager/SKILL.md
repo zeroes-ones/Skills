@@ -84,6 +84,7 @@ chain:
     - platform-hig-architect
     - ui-ux-excellence
     - implementation-planner
+    - ai-product-manager
 workflow:
   artifacts:
     inputs: [market-context]

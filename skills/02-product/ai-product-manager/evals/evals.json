@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "ai-product-manager",
+  "description": "Per-skill evaluation for ai-product-manager — trigger routing and core behaviour. Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Our support team wants an AI assistant that drafts replies to customer tickets. Decide whether we should build it, what the failure behaviour should be, and what must be true before launch.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "ai-product-manager" },
+        { "type": "output_contains", "patterns": ["ai-product-manager"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Choose a base model for our retrieval pipeline, implement the reranking step, and tune serving latency and batching.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "ai-product-manager" }
+      ]
+    }
+  ]
+}

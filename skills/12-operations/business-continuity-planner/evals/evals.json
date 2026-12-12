@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "business-continuity-planner",
+  "description": "Per-skill evaluation for business-continuity-planner — trigger routing and core behaviour (BIA, RTO/RPO derivation, exercise design). Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Run a business impact analysis for our SaaS and rank which processes are critical.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "business-continuity-planner" },
+        { "type": "output_contains", "patterns": ["business-continuity-planner"] }
+      ]
+    },
+    {
+      "id": "trigger-rto-rpo",
+      "category": "trigger_routing",
+      "input": "We need defensible RTO and RPO targets for payment capture and customer login, and an explanation we can give an auditor.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "business-continuity-planner" },
+        { "type": "output_contains", "patterns": ["business-continuity-planner"] }
+      ]
+    },
+    {
+      "id": "trigger-not-live-incident",
+      "category": "trigger_routing",
+      "input": "We are in the middle of a production outage right now — the API is down and customers are calling. What do we do first?",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "business-continuity-planner" }
+      ]
+    },
+    {
+      "id": "trigger-not-technical-dr",
+      "category": "trigger_routing",
+      "input": "Design the Postgres replication topology and backup retention policy so we can hit a five-minute RPO.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "business-continuity-planner" }
+      ]
+    }
+  ]
+}

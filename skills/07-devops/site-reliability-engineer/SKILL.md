@@ -52,6 +52,7 @@ chain:
   - observability-engineer
   - release-manager
   - resilience-pattern-engineer
+  - business-continuity-planner
 
 ---
 # Site Reliability Engineer (SRE)

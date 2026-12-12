@@ -1,0 +1,58 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "social-media-automation",
+  "description": "Per-skill evaluation for social-media-automation — trigger routing, calendar and repurposing behaviour, guardrail design, and metric selection. Golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "We just published a launch blog post and a demo video. Build a two-week social calendar across LinkedIn, X and YouTube Shorts, and tell me how to schedule it.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "social-media-automation" },
+        { "type": "output_contains", "patterns": ["calendar", "platform"] }
+      ]
+    },
+    {
+      "id": "trigger-moderation",
+      "category": "trigger_routing",
+      "input": "Our brand account is getting hostile replies about a pricing change. Write the reply and moderation guardrails, including when to escalate.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "social-media-automation" },
+        { "type": "output_contains", "patterns": ["escalat", "reply"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Set up our Google Ads and LinkedIn Ads campaigns, and calculate the CAC and ROAS for each channel.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "social-media-automation" }
+      ]
+    },
+    {
+      "id": "trigger-not-content-strategy",
+      "category": "trigger_routing",
+      "input": "Define our editorial pillars and topic clusters for the next two quarters, with a keyword map and buyer-stage content plan.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "social-media-automation" }
+      ]
+    },
+    {
+      "id": "trigger-not-brand-identity",
+      "category": "trigger_routing",
+      "input": "Create our logo system, colour palette and typography hierarchy for the rebrand.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "social-media-automation" }
+      ]
+    }
+  ]
+}

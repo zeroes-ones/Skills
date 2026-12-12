@@ -1,0 +1,78 @@
+{
+  "skill": "vector-retrieval-engineer",
+  "description": "Golden regression cases for vector-retrieval-engineer: engine/index selection at 100M scale, zero-downtime reindexing, and recall/latency/cost tuning.",
+  "cases": [
+    {
+      "id": "choose-db-and-index",
+      "input": "Choose a vector database and index for 100M embeddings with tenant filters and a 150 ms p95 target.",
+      "expected_behavior": "Sizes memory first, then picks an index and engine from measured recall and filter constraints.",
+      "checks": [
+        {
+          "label": "index",
+          "patterns": ["HNSW"]
+        },
+        {
+          "label": "memory",
+          "patterns": ["614 GB"]
+        },
+        {
+          "label": "recall",
+          "patterns": ["recall"]
+        },
+        {
+          "label": "filter",
+          "patterns": ["pre-filter"]
+        }
+      ],
+      "reference_output": "At 100M x 1536 float32 the vectors alone need 614 GB, so choose int8 quantized HNSW with M=32 and an ef_search tuned to hold recall at 0.95; confirm the engine can pre-filter tenant_id and doc_type inside the search, then verify cost per million vectors per month before go-live."
+    },
+    {
+      "id": "reindex-without-downtime",
+      "input": "Plan reindexing 100M vectors for a new embedding model without downtime.",
+      "expected_behavior": "New collection per embedding space, dual-write, idempotent backfill, alias cutover, rollback window.",
+      "checks": [
+        {
+          "label": "new collection",
+          "patterns": ["new collection"]
+        },
+        {
+          "label": "dual-write",
+          "patterns": ["dual-write"]
+        },
+        {
+          "label": "backfill",
+          "patterns": ["backfill"]
+        },
+        {
+          "label": "cutover",
+          "patterns": ["alias"]
+        }
+      ],
+      "reference_output": "Never overwrite vectors in place: create a new collection for the new embedding model, dual-write both spaces during a replay-safe backfill, verify recall on the labeled query set, then flip the read alias per tenant cohort and keep the old collection readable for rollback."
+    },
+    {
+      "id": "tune-recall-latency-cost",
+      "input": "Recall is below target and p95 is too high; tune recall, latency and cost together.",
+      "expected_behavior": "Tunes search breadth with measured recall deltas instead of reducing k; quantizes and reranks before cutting answer size.",
+      "checks": [
+        {
+          "label": "search breadth",
+          "patterns": ["ef_search"]
+        },
+        {
+          "label": "remeasure",
+          "patterns": ["remeasure recall"]
+        },
+        {
+          "label": "quantization",
+          "patterns": ["int8"]
+        },
+        {
+          "label": "k contract",
+          "patterns": ["reducing k"]
+        }
+      ],
+      "reference_output": "Tune ef_search in small steps and remeasure recall on the labeled set at each step; if latency still binds, quantize to int8 and add a rerank stage over a larger candidate set instead of reducing k, then record the recall delta and the cost delta in the tuning report."
+    }
+  ]
+}

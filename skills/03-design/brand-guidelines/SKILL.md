@@ -41,6 +41,7 @@ chain:
   - platform-hig-architect
   - document-specialist
   - design-system-architect
+  - ai-image-generator
 
 ---
 # Brand Guidelines

@@ -30,6 +30,7 @@ chain:
     - llm-engineer
     - medical-content-reviewer
     - incident-responder
+    - scam-and-deepfake-defense
   alternatives: []
 ---
 # AI Security Engineer

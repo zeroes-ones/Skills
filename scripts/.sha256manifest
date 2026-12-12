@@ -1,7 +1,7 @@
 # SHA256 Script Integrity Manifest
-# Generated: 2026-12-04T04:03:46Z
+# Generated: 2026-12-12T14:55:15Z
 # Repository: https://github.com/zeroes-ones/Skills.git
-# Commit:    ca8bbebda4bce26452394bce4797c9baeaa2a2cf
+# Commit:    8cc627aa29e9633293068bd304394adf8688ea04
 #
 # Format: SHA256  *relative/path
 # Verify:  ./scripts/verify-script-integrity.sh
@@ -100,6 +100,7 @@ ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/01-stra
 91f4126687c7cb20f9a23a96c496aefa9df8fdc1ecadb31388338e4dc0a9c949  skills/01-strategy/enterprise-pricing-strategist/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/01-strategy/product-strategist/scripts/verify-skill.sh
 d443d284924b6ac2ac402f82fbde1977368f023a9cac701efcaeefeb6ea3b7a7  skills/01-strategy/roi-gate/scripts/verify-skill.sh
+e436140981d3ef485608c6c63466194a1ced25b3c090b057286e4a87ec8e31b5  skills/02-product/ai-product-manager/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/02-product/brainstorming/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/02-product/grilling/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/02-product/idea-to-spec/scripts/verify-skill.sh
@@ -230,6 +231,7 @@ ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/09-data
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/09-data/analytics-engineer/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/09-data/data-engineer/scripts/verify-skill.sh
 80cc8a599af5439937bdd825a6851a59020d4a829051d72e7ab78b08d14dbe64  skills/09-data/data-governance-officer/scripts/verify-skill.sh
+aa7cd124137d3d54083124612ff60f7b104e03a4fdc1de3502a94d6cac044339  skills/09-data/data-labeling-engineer/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/09-data/data-scientist/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/09-data/data-visualization-engineer/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/09-data/database-reliability-engineer/scripts/verify-skill.sh
@@ -244,6 +246,7 @@ b69df3247eedf076c63862697c705f82f8f2bcea3b6e203053147f779fb86e94  skills/09-data
 f0cf0a24dea01a7ab258b422d3eac66b7c5cd061706b7c87a9f608505476dcc7  skills/09-data/ml-engineer/scripts/verify_reproducibility.py
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/09-data/ml-engineer/scripts/verify-skill.sh
 28e030d7fd7bad061761ee4490b0a92f16c6c2987593f50f9f659715ac2bb6fb  skills/09-data/test-data-engineer/scripts/verify-skill.sh
+4da9e4b080d7e361ba7661bfae1101eaff095507f7213b08ab60408c7d7d538f  skills/09-data/vector-retrieval-engineer/scripts/verify-skill.sh
 e6b6d485a7b45dd9ea0d37c916c3aeea49a36a4eddeec84f8b43c7b16355322d  skills/10-growth/ad-monetization-engineer/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/10-growth/content-strategist/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/10-growth/devrel-advocate/scripts/verify-skill.sh
@@ -251,10 +254,13 @@ ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/10-grow
 525c7f2a9e9a3b272c82b83dc3731e6471a4783828d11c289f4325e60beef0e5  skills/10-growth/llm-search-optimizer/scripts/verify-skill.sh
 4d149764db47480f0f9c91a2cdee41062bac2100657b9b535cff72a2c923fed5  skills/10-growth/pricing-purchase-optimizer/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/10-growth/seo-specialist/scripts/verify-skill.sh
+30c4aa8c7b52429ad38311105e28755ea8c6edf5da495fa2017c9990d840b283  skills/10-growth/social-media-automation/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/11-legal/gdpr-privacy/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/11-legal/legal-advisor/scripts/verify-skill.sh
+1627e3b592d56beb8ea49a40e4c311310a2ee74fd07d7d5701dc0531325135a1  skills/11-legal/open-source-licensing/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/11-legal/regulatory-specialist/scripts/verify-skill.sh
 b9ca00db39bbef2d627bb7a56865718c1950d77f79240f9fe131dd87fc6bfa7d  skills/11-legal/statement-of-work-authoring/scripts/verify-skill.sh
+cbab0a6cebaddbe4d6cb139d572d9e73155eacb3d491a4f8debf3675158199f9  skills/12-operations/business-continuity-planner/scripts/verify-skill.sh
 b9ca00db39bbef2d627bb7a56865718c1950d77f79240f9fe131dd87fc6bfa7d  skills/12-operations/consulting-effort-estimator/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/12-operations/customer-support-engineer/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/12-operations/event-planner/scripts/verify-skill.sh
@@ -262,6 +268,7 @@ d1dbc30c9938eb2038c3a54a3f2fd3cf41effe294e14c39b03849323e3a64ff1  skills/12-oper
 88451b840cd35ef611dab40b4e2835ddc365c2974ae07c7a06122b5220dc42fa  skills/12-operations/implementation-planner/scripts/verify-skill.sh
 c88190ef8d4ad8887428b3485be2cdac598d3f1ddd8e107c2a421dae6c6f4452  skills/12-operations/office-document-engineer/scripts/verify-skill.sh
 98aabced187307809857664afa350a39baa9eb8912bf67481fdc6e12b804e9c4  skills/12-operations/postmortem-facilitator/scripts/verify-skill.sh
+ff5d3a5f483450484f944c5170363a116143fe76f1919d5ed2ebacbd651c0e66  skills/12-operations/procurement-manager/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/12-operations/project-manager/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/12-operations/scrum-master/scripts/verify-skill.sh
 b9ca00db39bbef2d627bb7a56865718c1950d77f79240f9fe131dd87fc6bfa7d  skills/12-operations/software-project-estimator/scripts/verify-skill.sh
@@ -271,6 +278,7 @@ ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/12-oper
 d1dbc30c9938eb2038c3a54a3f2fd3cf41effe294e14c39b03849323e3a64ff1  skills/12-operations/wayfinder/scripts/verify-skill.sh
 ae1ffc2b370a851f4f1230e62dfa7fa14aa38632b20340085b26a7f72e10880c  skills/13-specialized/agent-handoff-protocol/scripts/verify-skill.sh
 d35aaafec8060e67f4b2ff5a5e140bad18c41962719b8ab448abe97018db5506  skills/13-specialized/brownfield-adoption-planner/scripts/verify-skill.sh
+33f8c7abf38e4471c9427b70814de8db1f71aaec0a64de6d01aa3bff03e51fc3  skills/13-specialized/browser-automation-engineer/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/13-specialized/chaos-engineer/scripts/verify-skill.sh
 8dacc7d20feb812be53c67bed4f2584d0fc5311580e1497cb26250009d175327  skills/13-specialized/cross-agent-skills-packaging/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/13-specialized/cross-repo-refactoring/scripts/verify-skill.sh
@@ -414,9 +422,11 @@ ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/17-cust
 da78d308bd50a1098b315e5d2869826d9a8fa72755184095eba940ba792d5da8  skills/17-customer-success/customer-onboarding-specialist/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/17-customer-success/customer-success-manager/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/18-corporate-finance/accountant/scripts/verify-skill.sh
+96c98b391e7ed0e2c8a25fa6e2a0693265686cd29bf83940b7ca9e4d6d5b6662  skills/18-corporate-finance/cfo-advisor/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/18-corporate-finance/fp-and-a-analyst/scripts/verify-skill.sh
 6eee7fe7851db1d89981432efc86d42e6897e93e04617f53edc3d318b914747d  skills/18-corporate-finance/m-and-a-strategist/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/18-corporate-finance/treasury-manager/scripts/verify-skill.sh
+5752e655c28782fec68e1d586bd650e32838da26c4e18c4d69da9b8508fe62f7  skills/19-governance/ai-governance-officer/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/19-governance/board-manager/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/19-governance/investor-relations/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/20-hardware/embedded-engineer/scripts/verify-skill.sh
@@ -436,6 +446,7 @@ ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/21-heal
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/21-health-clinical/patient-health-educator/scripts/verify-skill.sh
 4148d39b99e8146104018bd16e92550f05036b490f1a4d5d4406619e90839bac  skills/22-ai-engineering/agent-eval-pipeline/scripts/verify-skill.sh
 c4c566d4afa22402895a67171d884de97a7b8948d1ccde697142905b6159bdd9  skills/22-ai-engineering/agent-memory-architect/scripts/verify-skill.sh
+880a14b169d81949277a1b3ee1443cc9d65a3b8d501662a385c9fe452dfa3882  skills/22-ai-engineering/agent-observability/scripts/verify-skill.sh
 67b20edf62557cc8b5e30dd8ddf838b6e2191297be78b929fea4926a1ffc38b1  skills/22-ai-engineering/agent-runtime-economy/scripts/verify-skill.sh
 d195129ed30a2140b109e24140447867f812384398b2478236793203f620b9ee  skills/22-ai-engineering/agentic-complexity-ladder/scripts/verify-skill.sh
 d9209adf5443e2f20788282a4ccee5abce5025337e7e5c78c6bda6d25524154c  skills/22-ai-engineering/ai-engineer/scripts/benchmark_latency.py
@@ -454,6 +465,7 @@ ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/22-ai-e
 a3fdec38572b2e33d6d65052ccf4948d01975a4a3724ebccf1e46e4fc170f1ec  skills/22-ai-engineering/context-optimizer/scripts/verify-skill.sh
 7cd533e29d11f5c87fe66b19a2bc27cfabd2c5f70812126338ae1d7de59719b9  skills/22-ai-engineering/cost-accounting/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/22-ai-engineering/doubt-driven-development/scripts/verify-skill.sh
+5ec54eb6c8ffa50ff25c15c311bb0a529d51a1e82238960f5f6f1a255eaeac64  skills/22-ai-engineering/fine-tuning-engineer/scripts/verify-skill.sh
 eeec7d18e7df2ae8cc4487329c7464aaa8a1b2969af3dcf59a07a49152e35876  skills/22-ai-engineering/llm-engineer/scripts/check_token_budget.py
 bcca777a9aa3324bb676d916a81c6af4a8eb214065233993fe4e9a978809cab8  skills/22-ai-engineering/llm-engineer/scripts/estimate_cost.py
 a443ef0094862bd512bb85aae2e611a63b2f489b0ca9c0d60dc1ff18dba2e231  skills/22-ai-engineering/llm-engineer/scripts/run_eval.py
@@ -467,6 +479,7 @@ f01f49b824d367c1f81436bbf98a4ed39191337f9ddf2038226af535ae99367b  skills/22-ai-e
 03c4945a85c75c45f03b2f6822307bf58f8fd6bf5ce021c38d1ca9732c6e0023  skills/22-ai-engineering/mlops-engineer/scripts/verify_registry.py
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/22-ai-engineering/mlops-engineer/scripts/verify-skill.sh
 db4b2ab24cd67ea3350909e7164962eec40fe6c9808506fcce67595dc373b95a  skills/22-ai-engineering/on-device-ai-engineer/scripts/verify-skill.sh
+7e89d8b60cbf247879af1c383fe9244f40f676ed4580e8fba94cf79e690f024f  skills/22-ai-engineering/rag-engineer/scripts/verify-skill.sh
 198dbce18d2545cf2c9102d01d490aaa931f0e454bb1abcddd2d450715362631  skills/22-ai-engineering/token-efficiency/scripts/token-cost-calculator.py
 349b4e7f70350bbb44a4a95af48c227756fbb0c7c3094cf1d2161c2db2a40df3  skills/22-ai-engineering/token-efficiency/scripts/verify-skill.sh
 8eec66a84e81bcb3d8c7eebbb80bd1d17d02f2971da49ad1007509dc4e55e134  skills/23-trust-safety/applying-llm-guardrails/scripts/verify-skill.sh
@@ -475,7 +488,11 @@ ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/23-trus
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/23-trust-safety/patient-community-safety/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/23-trust-safety/privacy-engineer/scripts/verify-skill.sh
 57d9a53120a1c9cb29173b6191e8a44f25ffb2d3e5f144ebedf3c0c71021a1f2  skills/23-trust-safety/privacy-engineering/scripts/verify-skill.sh
+1beca2ce79dd0b3557b88a6d59f43ddf81ef617191f639ed766c4e8fdca91b5f  skills/23-trust-safety/scam-and-deepfake-defense/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/23-trust-safety/trust-safety-engineer/scripts/verify-skill.sh
+72a22c944e76eb5676cb75f88b84efa402e5623778771069ef6b473d9008b365  skills/24-creative/ai-image-generator/scripts/verify-skill.sh
+915c7451fad5012fb2de99bc233845e361ff4ccb0a69a5a45bd0d87c84e1853f  skills/24-creative/ai-video-producer/scripts/verify-skill.sh
+091a732a4fb88ad5e5de2ef9660a3a22146e0d19b2076c116cd594bf1af95f3c  skills/24-creative/audio-music-producer/scripts/verify-skill.sh
 a0820e15b2df9e68656c01be80d005d43600647dac8ca0064b7559b5f5fae9e7  skills/24-creative/document-specialist/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/24-creative/email-composer/scripts/verify-skill.sh
 ca9608f97c97f5e0710604e54386eb21c09c7c99722baf6f1d87fb44c1c69885  skills/24-creative/medical-illustrator/scripts/verify-skill.sh
@@ -514,6 +531,7 @@ a2e8e379b555623988ddba12a7797ae98c1cfa255813618c4ad7e200c4cca04b  skills/29-pers
 0132d7cef54733984cca14f5bce460f14c0a36024e93a86ff83523fb5c8891d9  skills/29-personal-finance/side-hustle-builder/scripts/verify-skill.sh
 e9603a75fa511dc0f96fd5236ce430ed8d16808fd0766538ec966c2a003a3815  skills/29-personal-finance/tax-strategist/scripts/verify-skill.sh
 4c3eb8a5671f0c32bd7163e4abc0e310f91046338947b89aa71a362bda290601  skills/29-personal-finance/wealth-management-advisor/scripts/verify-skill.sh
+f4872c6bd4799e04dabe13cbe76c282d9f7d36583b9288c04f1ba985d3b2651f  skills/30-health-wellness/caregiver-coordinator/scripts/verify-skill.sh
 4ca4f322c93d4fd735eb11e27c96b3b1fe0b6cfa2206ba8636016151eb4e2d4b  skills/30-health-wellness/fitness-programmer/scripts/verify-skill.sh
 13cb20042606a4b224509492cc872dbd9bdbd75eb2626065119908de5b790f1c  skills/30-health-wellness/habit-engineer/scripts/verify-skill.sh
 6c4157936d7c4b23b6501f57b28ea0b777ff984b72b56cf33dfcc26f84e31e65  skills/30-health-wellness/longevity-biohacker/scripts/verify-skill.sh

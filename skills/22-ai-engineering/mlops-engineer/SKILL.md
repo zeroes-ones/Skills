@@ -38,6 +38,8 @@ chain:
     - devops-engineer
     - data-engineer
     - llm-engineer
+    - data-labeling-engineer
+    - fine-tuning-engineer
   feeds_into:
     - ml-ai-engineer
     - llm-engineer

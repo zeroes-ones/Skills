@@ -40,6 +40,7 @@ chain:
     - home-buying
     - accountant
     - fp-and-a-analyst
+    - scam-and-deepfake-defense
   feeds_into:
     - home-buying
     - wealth-management-advisor

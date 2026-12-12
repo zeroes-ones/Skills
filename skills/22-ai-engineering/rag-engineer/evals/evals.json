@@ -1,0 +1,64 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "rag-engineer",
+  "description": "Per-skill evaluation for rag-engineer — trigger routing and core behaviour across chunking design, hybrid retrieval and failure diagnosis.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "description": "Agent should activate rag-engineer for a retrieval-augmented generation build request",
+      "input": "We need to build a retrieval-augmented assistant over 40,000 help-center articles — design the chunking, retrieval and evaluation plan.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "rag-engineer" },
+        { "type": "output_contains", "patterns": ["chunk", "recall", "groundedness"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "description": "Agent should not activate rag-engineer for pure prompt engineering without retrieval",
+      "input": "Tune the system prompt and few-shot examples for our classifier; there is no document corpus involved.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "rag-engineer" },
+        { "type": "skill_activated", "skill": "llm-engineer" }
+      ]
+    },
+    {
+      "id": "trigger-not-vector-db",
+      "category": "trigger_routing",
+      "description": "Agent should not activate rag-engineer for index operations alone",
+      "input": "Size the HNSW index and set ef_search for our Postgres vector store; no prompt or answer layer is involved.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "rag-engineer" },
+        { "type": "skill_activated", "skill": "vector-retrieval-engineer" }
+      ]
+    },
+    {
+      "id": "hybrid-and-rerank",
+      "category": "core_behaviour",
+      "description": "Retrieval architecture must combine lexical and dense retrieval and justify rerank cost",
+      "input": "Users search for error codes and paraphrased symptoms. Which retrieval architecture should we use?",
+      "expected_behavior": "Hybrid BM25 plus dense with fused ranks, reranker conditional on measured precision",
+      "assertions": [
+        { "type": "output_contains", "patterns": ["BM25", "hybrid", "rerank"] }
+      ]
+    },
+    {
+      "id": "diagnose-wrong-answer",
+      "category": "core_behaviour",
+      "description": "Diagnosis must separate retrieval failure from generation failure",
+      "input": "The assistant keeps giving wrong answers about refund windows. Is the model hallucinating?",
+      "expected_behavior": "Check gold-passage presence before blaming generation",
+      "assertions": [
+        { "type": "output_contains", "patterns": ["retrieval", "gold passage", "generation"] }
+      ]
+    }
+  ]
+}

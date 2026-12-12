@@ -33,6 +33,7 @@ chain:
   feeds_into:
   - patient-health-educator
   - clinical-informatics-specialist
+  - caregiver-coordinator
   alternatives: []
 ---
 # Health Condition Supporter

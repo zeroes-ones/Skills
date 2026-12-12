@@ -29,6 +29,7 @@ chain:
     - marketing-manager
     - product-manager
     - brand-guidelines
+    - ai-video-producer
   feeds_into:
     - marketing-manager
     - sales-engineer

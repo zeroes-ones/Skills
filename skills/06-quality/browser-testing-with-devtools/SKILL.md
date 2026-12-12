@@ -43,6 +43,7 @@ chain:
     - accessibility-auditor
     - qa-engineer
     - performance-engineer
+    - browser-automation-engineer
   feeds_into:
     - frontend-developer
     - ui-ux-designer

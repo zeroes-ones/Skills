@@ -30,6 +30,7 @@ chain:
   - patient-health-educator
   - ui-ux-designer
   - ux-writer
+  - ai-image-generator
   feeds_into:
   - brand-guidelines
   - patient-health-educator

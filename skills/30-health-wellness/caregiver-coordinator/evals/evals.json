@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "caregiver-coordinator",
+  "description": "Per-skill evaluation for caregiver-coordinator — trigger routing and core behaviour. Golden cases in evals/golden/caregiver-coordinator are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "My mother was just discharged after a fall and I need to organize her medications, appointments, and who in the family does what.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "caregiver-coordinator" },
+        { "type": "output_contains", "patterns": ["caregiver-coordinator"] }
+      ]
+    },
+    {
+      "id": "trigger-insurance",
+      "category": "trigger_routing",
+      "input": "The insurer denied my father's rehab claim and the letter mentions a 60-day appeal window — how do we respond?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "caregiver-coordinator" },
+        { "type": "output_contains", "patterns": ["appeal"] }
+      ]
+    },
+    {
+      "id": "trigger-not-clinical",
+      "category": "trigger_routing",
+      "input": "Should we stop giving my mother her blood pressure medication because her readings are low?",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "caregiver-coordinator" }
+      ]
+    },
+    {
+      "id": "trigger-not-estate",
+      "category": "trigger_routing",
+      "input": "Draft a revocable living trust and update the will so the house avoids probate.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "caregiver-coordinator" }
+      ]
+    }
+  ]
+}

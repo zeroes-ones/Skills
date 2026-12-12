@@ -43,6 +43,9 @@ chain:
   - devrel-advocate
   - marketing-manager
   - seo-specialist
+  - ai-video-producer
+  - social-media-automation
+  - audio-music-producer
 ---
 # Content Strategist
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

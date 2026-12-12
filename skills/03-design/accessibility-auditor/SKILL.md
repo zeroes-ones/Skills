@@ -1,6 +1,6 @@
 ---
 name: accessibility-auditor
-description: '''Use when running manual accessibility audits of digital products for WCAG 2.2 AA compliance, testing with assistive technologies, evaluating semantic HTML, or assessing legal exposure under ADA, Section 508, or EN 301 549. Handles automated auditing (axe-core, pa11y, Lighthouse), screen reader testing (VoiceOver, NVDA, JAWS), focus management audits, accessible forms validation, and remediation prioritization. Do NOT use for implementing accessibility fixes, general UI design, or non-digital accessibility consulting. '''
+description: 'Use when running manual accessibility audits of digital products for WCAG 2.2 AA compliance, testing with assistive technologies, evaluating semantic HTML, or assessing legal exposure under ADA, Section 508, or EN 301 549. Handles automated auditing (axe-core, pa11y, Lighthouse), screen reader testing (VoiceOver, NVDA, JAWS), focus management audits, accessible forms validation, and remediation prioritization. Do NOT use for implementing accessibility fixes, general UI design, or non-digital accessibility consulting.'
 license: MIT
 allowed-tools: Read Grep Glob
 tags:

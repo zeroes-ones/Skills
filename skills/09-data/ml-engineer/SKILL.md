@@ -45,6 +45,8 @@ chain:
     - mlops-engineer
     - data-scientist
     - quantitative-analyst
+    - data-labeling-engineer
+    - fine-tuning-engineer
 ---
 # ML Engineer
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

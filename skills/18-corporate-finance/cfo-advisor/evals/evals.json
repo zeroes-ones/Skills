@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "cfo-advisor",
+  "description": "Per-skill evaluation for cfo-advisor — trigger routing and core behaviour. Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "We have $6.2M in the bank and burned $520k last month. Bookings might drop 25% next quarter — how long is our runway, and what downside case should I take to the board?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "cfo-advisor" },
+        { "type": "output_contains", "patterns": ["cfo-advisor"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Post the month-end journal entries for deferred rent and reconcile the prepaid insurance account in the ledger.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "cfo-advisor" }
+      ]
+    }
+  ]
+}

@@ -69,6 +69,7 @@ chain:
   - verification-independence-engineer
   - capacity-planning-engineer
   - postmortem-facilitator
+  - agent-observability
 
 workflow:
   artifacts:

@@ -29,11 +29,14 @@ chain:
   - frontend-developer
   - technical-writer
   - plugin-ecosystem-architect
+  - ai-video-producer
+  - audio-music-producer
   feeds_into:
   - content-strategist
   - documentation-engineer
   - growth-engineer
   - marketing-manager
+  - social-media-automation
 ---
 # Developer Relations / Developer Advocate
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

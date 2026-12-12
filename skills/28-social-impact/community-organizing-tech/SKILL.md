@@ -43,6 +43,7 @@ chain:
     - qa-engineer
     - security-engineer
     - ux-researcher
+    - social-media-automation
   feeds_into:
     - qa-engineer
     - civic-tech-developer

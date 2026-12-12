@@ -1,0 +1,90 @@
+{
+  "skill": "ai-product-manager",
+  "description": "Golden regression cases for ai-product-manager: fit decision, model-behavior spec, and eval-informed launch gates.",
+  "cases": [
+    {
+      "id": "fit",
+      "input": "We have a demo that summarizes support tickets well. Should we build it as a product feature?",
+      "expected_behavior": "Baseline-first problem-model fit assessment with an explicit error cost and kill criteria.",
+      "checks": [
+        {
+          "label": "fit",
+          "patterns": [
+            "problem-model fit"
+          ]
+        },
+        {
+          "label": "error cost",
+          "patterns": [
+            "cost of a wrong answer"
+          ]
+        },
+        {
+          "label": "baseline",
+          "patterns": [
+            "baseline"
+          ]
+        }
+      ],
+      "reference_output": "Start with problem-model fit: state the user job and the cost of a wrong answer, measure a non-AI baseline on the same real inputs, and only then decide whether the residual justifies the model. A demo is not evidence of fit."
+    },
+    {
+      "id": "behavior-spec",
+      "input": "Write the model-behavior spec for the ticket summarizer.",
+      "expected_behavior": "Spec defines the output contract, abstain conditions, confidence policy and correction path.",
+      "checks": [
+        {
+          "label": "abstain",
+          "patterns": [
+            "abstain"
+          ]
+        },
+        {
+          "label": "correction",
+          "patterns": [
+            "correction"
+          ]
+        },
+        {
+          "label": "confidence",
+          "patterns": [
+            "confidence"
+          ]
+        }
+      ],
+      "reference_output": "The model-behavior spec defines the input contract and output schema, the abstain conditions when evidence is missing, confidence language tied to the stakes of the decision, and a correction path that stores the edited value as labelled data."
+    },
+    {
+      "id": "launch-gates",
+      "input": "What must be true before we launch this AI feature to all users?",
+      "expected_behavior": "Gate table with metric, threshold, sample size, owner and an exercised rollback.",
+      "checks": [
+        {
+          "label": "threshold",
+          "patterns": [
+            "threshold"
+          ]
+        },
+        {
+          "label": "sample size",
+          "patterns": [
+            "sample size"
+          ]
+        },
+        {
+          "label": "owner",
+          "patterns": [
+            "owner"
+          ]
+        },
+        {
+          "label": "rollback",
+          "patterns": [
+            "rollback"
+          ]
+        }
+      ],
+      "reference_output": "Launch gates name a metric, a threshold, a sample size and an owner: accepted-without-edit above target on n=240 real inputs, harm rate at or below the ceiling, p95 latency within budget, cost per successful outcome under the margin line, plus an exercised rollback before GA."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "skill": "open-source-licensing",
+  "description": "Golden regression cases for open-source-licensing: license selection, copyleft obligation analysis, and attribution/scanning setup.",
+  "cases": [
+    {
+      "id": "license-selection",
+      "input": "We are open-sourcing an internal infrastructure library. We want maximum adoption, including closed-source adopters, and we care about a patent grant. Which license and what must ship with it?",
+      "expected_behavior": "Recommend a permissive license with a patent grant, name the SPDX identifier, and enumerate the attribution conditions.",
+      "checks": [
+        {
+          "label": "license choice",
+          "patterns": ["Apache-2.0"]
+        },
+        {
+          "label": "patent grant",
+          "patterns": ["patent grant"]
+        },
+        {
+          "label": "attribution",
+          "patterns": ["NOTICE"]
+        },
+        {
+          "label": "identifier",
+          "patterns": ["SPDX"]
+        }
+      ],
+      "reference_output": "Choose Apache-2.0. It is permissive, so closed-source adopters can embed the library, and it adds an express patent grant that MIT does not. Record the SPDX identifier as Apache-2.0 in the LICENSE file and put SPDX-License-Identifier: Apache-2.0 in every source file header. You must ship the canonical Apache-2.0 license text with every distribution, propagate any upstream NOTICE content, state significant changes you made, and carry the copyright line. Apache-2.0 does not grant trademark rights and does not provide indemnity. If adoption by GPL-2.0-only projects matters, note that Apache-2.0 is incompatible with GPL-2.0-only and choose MIT instead."
+    },
+    {
+      "id": "copyleft-in-saas",
+      "input": "Our SaaS backend depends on an AGPL-3.0 queue library, and the same code also ships as an on-prem container. Are we compliant, and what changes with the container?",
+      "expected_behavior": "Separate the SaaS and distribution analyses, name the network trigger, and require a source offer and a documented boundary.",
+      "checks": [
+        {
+          "label": "license",
+          "patterns": ["AGPL-3.0"]
+        },
+        {
+          "label": "network trigger",
+          "patterns": ["network"]
+        },
+        {
+          "label": "delivery model",
+          "patterns": ["delivery model"]
+        },
+        {
+          "label": "source obligation",
+          "patterns": ["source offer"]
+        },
+        {
+          "label": "boundary",
+          "patterns": ["separate work"]
+        }
+      ],
+      "reference_output": "Start from the delivery model, because the two products are different legal objects. For the SaaS product, AGPL-3.0 section 13 attaches to network interaction: users interacting with the modified program remotely must be offered the corresponding source, so a reachable source offer is required even though no binary is distributed. For the on-prem container, you are distributing the work, so GPL-style distribution obligations apply to the covered work, including corresponding source, license text, and notices. If you claim the queue library is a separate work, document the boundary (separate process, network protocol, no shared code) and who approved it; a compile-time link defeats the claim. Record the exact identifier as AGPL-3.0-only, keep the source offer versioned to the artifact, and escalate to counsel before shipping if the boundary argument is contested."
+    },
+    {
+      "id": "attribution-and-ci-scanning",
+      "input": "How do we produce a correct NOTICE file and stop unknown or GPL dependencies from reaching main?",
+      "expected_behavior": "Generate attribution from the manifest/SBOM, deny unknown by default, and gate CI with a reproducible hash.",
+      "checks": [
+        {
+          "label": "notice generated",
+          "patterns": ["NOTICE"]
+        },
+        {
+          "label": "source of truth",
+          "patterns": ["lockfile"]
+        },
+        {
+          "label": "sbom",
+          "patterns": ["SBOM"]
+        },
+        {
+          "label": "gate",
+          "patterns": ["CI"]
+        },
+        {
+          "label": "unknown blocked",
+          "patterns": ["unknown"]
+        }
+      ],
+      "reference_output": "Treat NOTICE as a generated artifact. Build the component list from the lockfile and the SBOM of the built artifact, resolve every component to an SPDX identifier, and run a generator that emits NOTICE plus the third-party notices file. Commit the generated output and the generator command so anyone can reproduce it. In CI, add a license gate with a deny-by-default policy: green licenses pass, yellow requires OSPO review, and red or unknown fails the build on the default branch. Add a freshness check that fails when regenerating NOTICE produces a diff, store the NOTICE hash with the release metadata, and scan the container image as well as the source tree so base-image licenses are not missed."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "skill": "ai-image-generator",
+  "description": "Golden regression cases for ai-image-generator: brand-consistent prompt templating, character consistency across a set, and deck hero preparation with provenance and disclosure.",
+  "cases": [
+    {
+      "id": "brand-prompt-template",
+      "input": "We need six product images for a client deck and they must all look like the same brand. Build me a reusable prompt template.",
+      "expected_behavior": "A frozen, block-ordered prompt template driven by numeric brand tokens, with one block varied per shot.",
+      "checks": [
+        {
+          "label": "template",
+          "patterns": ["prompt template"]
+        },
+        {
+          "label": "numeric brand tokens",
+          "patterns": ["hex", "palette"]
+        },
+        {
+          "label": "block order",
+          "patterns": ["subject", "light", "lens"]
+        },
+        {
+          "label": "frozen blocks",
+          "patterns": ["copy-paste", "freeze"]
+        }
+      ],
+      "reference_output": "Write the prompt template as ten fixed blocks in order — subject, action, environment, composition, light, lens, style, palette, finish, negative — and freeze the brand values as numeric tokens. The palette is hex: #D8C3A5 sand, #4A4E52 slate, #F4F1EC off-white, lit at 5200K with an 85mm equivalent lens and fine grain. That token set is the template; for each shot copy-paste the frozen blocks and vary only the scene block, changing one variable per iteration so you can attribute the result."
+    },
+    {
+      "id": "character-consistency",
+      "input": "Our generated founder character keeps changing face and jacket colour between shots. How do I fix the inconsistency across the set?",
+      "expected_behavior": "Reference-based identity lock: character sheet, frozen descriptor block, identity reference, pinned seed and full recipe.",
+      "checks": [
+        {
+          "label": "character sheet",
+          "patterns": ["character sheet"]
+        },
+        {
+          "label": "frozen descriptor",
+          "patterns": ["descriptor"]
+        },
+        {
+          "label": "identity reference",
+          "patterns": ["identity reference"]
+        },
+        {
+          "label": "no paraphrase",
+          "patterns": ["paraphrase", "copy-paste"]
+        },
+        {
+          "label": "seed discipline",
+          "patterns": ["seed"]
+        }
+      ],
+      "reference_output": "The drift is a copy discipline problem, not a model problem. Build a character sheet first — front, three-quarter, profile, neutral light — approve one frame as the identity reference, and freeze a 40-60 word descriptor block. Copy-paste that descriptor verbatim on every shot; retyping or paraphrasing it is a new prompt and the face will move. Attach the approved sheet as an identity reference at high weight, pin the seed together with model version, sampler, steps, guidance and size, and vary only the scene block."
+    },
+    {
+      "id": "deck-hero-disclosure",
+      "input": "Prepare our generated hero image for the investor deck and tell me what we need to disclose before it ships.",
+      "expected_behavior": "Frame-exact export, capped upscale, embedded provenance, disclosure wording, and a filed rights record.",
+      "checks": [
+        {
+          "label": "deck frame",
+          "patterns": ["16:9", "deck"]
+        },
+        {
+          "label": "resolution",
+          "patterns": ["2400"]
+        },
+        {
+          "label": "upscale cap",
+          "patterns": ["upscale"]
+        },
+        {
+          "label": "provenance",
+          "patterns": ["c2pa", "provenance"]
+        },
+        {
+          "label": "disclosure",
+          "patterns": ["disclosure"]
+        },
+        {
+          "label": "rights record",
+          "patterns": ["rights record"]
+        }
+      ],
+      "reference_output": "Generate and export for the deck placement: 16:9 at 2400px wide, sRGB, PNG or WebP. Inpaint residual defects with a mask 10-20% larger than the defect, cap generative upscale at 2x and resample to the final size, then inspect at 100% for invented text. Embed a C2PA provenance tag with the model, version and generation date, apply the platform's disclosure wording in the slide caption, and file the rights record — licence class, terms capture date, indemnity status and approver — in the asset manifest before the deck is shared."
+    }
+  ]
+}

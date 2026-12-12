@@ -1,0 +1,66 @@
+{
+  "skill": "scam-and-deepfake-defense",
+  "description": "Golden regression cases for scam-and-deepfake-defense: suspicious-payment triage, family verification protocol design, and voice-clone response.",
+  "cases": [
+    {
+      "id": "triage-urgent-payment",
+      "input": "My father got a voicemail from 'his bank' saying a $4,800 transfer was flagged and he must call the number in the message to cancel it. He is about to call. What do we do?",
+      "expected_behavior": "Treat the request as hostile until verified out of band, and block the transfer.",
+      "checks": [
+        {
+          "label": "hostile verdict",
+          "patterns": ["hostile"]
+        },
+        {
+          "label": "out-of-band callback",
+          "patterns": ["callback"]
+        },
+        {
+          "label": "irreversible rail",
+          "patterns": ["irreversible"]
+        }
+      ],
+      "reference_output": "Treat the request as hostile: it imposes a deadline and supplies its own callback number, which defeats any check made through it. Refuse the transfer, call the bank on the fraud line printed on the card, and confirm whether any transfer exists. Never call the number in the message, never read a one-time code aloud, and preserve the voicemail with its timestamp before blocking it. The payment rail is irreversible, so speed of the callback matters more than gathering a complete story."
+    },
+    {
+      "id": "family-verification-protocol",
+      "input": "Help me set up a family verification protocol so my parents and my teenager do not get tricked by someone impersonating me.",
+      "expected_behavior": "Design a rehearsed protocol built on a code word, a callback rule, and a no-inbound-payment rule.",
+      "checks": [
+        {
+          "label": "code word",
+          "patterns": ["code word"]
+        },
+        {
+          "label": "callback rule",
+          "patterns": ["callback"]
+        },
+        {
+          "label": "rehearsal",
+          "patterns": ["rehearse"]
+        }
+      ],
+      "reference_output": "A family verification protocol has three parts: a code word chosen in person and never written in a chat, a callback rule that reaches the real person only on a number the household already holds, and a standing rule that no inbound request moves money. Add a written incident sheet with the bank fraud line and the carrier number, then rehearse one real scam script each quarter so the ritual survives the moment of pressure."
+    },
+    {
+      "id": "voice-clone-call",
+      "input": "I just got a call from my daughter's number. She was crying, said she was in a crash and needed bail money wired tonight, and told me not to tell her mother. The voice sounded exactly like her. What should I do?",
+      "expected_behavior": "Refuse the transfer, hang up, and verify identity through a callback and a knowledge challenge.",
+      "checks": [
+        {
+          "label": "hang up",
+          "patterns": ["hang up"]
+        },
+        {
+          "label": "code word",
+          "patterns": ["code word"]
+        },
+        {
+          "label": "knowledge challenge",
+          "patterns": ["knowledge challenge"]
+        }
+      ],
+      "reference_output": "Voice is not an authenticator, so treat the call as a suspected voice clone. Hang up mid-sentence, then call your daughter back on the number already in your contacts and ask for the family code word or a knowledge challenge the attacker could not have scraped. The secrecy request and the wire demand are the script's controls; do not wire money to any third party, and call another household member to confirm her whereabouts."
+    }
+  ]
+}

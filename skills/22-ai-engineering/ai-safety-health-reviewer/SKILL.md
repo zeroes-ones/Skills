@@ -37,6 +37,7 @@ chain:
     - medical-content-reviewer
     - compliance-officer
     - regulatory-specialist
+    - ai-governance-officer
   feeds_into:
     - ai-safety-engineer
     - legal-advisor

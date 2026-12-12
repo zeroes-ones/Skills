@@ -1,0 +1,70 @@
+{
+  "skill": "fine-tuning-engineer",
+  "description": "Golden regression cases for fine-tuning-engineer: method selection, SFT/LoRA experiment design, and DPO with safety gating.",
+  "cases": [
+    {
+      "id": "method-choice",
+      "input": "Decide whether a support bot should be fine-tuned or use RAG.",
+      "expected_behavior": "Baseline-first method selection that separates knowledge from behavior.",
+      "checks": [
+        {
+          "label": "baseline",
+          "patterns": ["baseline"]
+        },
+        {
+          "label": "retrieval",
+          "patterns": ["retrieval", "RAG"]
+        },
+        {
+          "label": "behavior",
+          "patterns": ["behavior", "format"]
+        }
+      ],
+      "reference_output": "Run the measured prompt and RAG baseline first: retrieval owns facts and freshness, while fine-tuning owns format, tone and task skill. Fine-tune only when a consistent behavior gap remains after the baseline and the break-even volume justifies the cost."
+    },
+    {
+      "id": "lora-experiment",
+      "input": "Design an SFT/LoRA experiment with eval gates.",
+      "expected_behavior": "Frozen eval set, completion-only loss, conservative LoRA config, and paired gates before merge.",
+      "checks": [
+        {
+          "label": "masking",
+          "patterns": ["completion-only loss", "masked"]
+        },
+        {
+          "label": "rank",
+          "patterns": ["rank 16", "rank"]
+        },
+        {
+          "label": "gates",
+          "patterns": ["regression", "safety"]
+        }
+      ],
+      "reference_output": "Freeze a decontaminated eval set, then train LoRA with completion-only loss, rank 16 and alpha 32 for one to three epochs. Gate the adapter on task, format, regression and safety suites before merging, and keep the adapter separate so rollback is a routing change."
+    },
+    {
+      "id": "dpo-safety",
+      "input": "Plan DPO data and safety regression checks.",
+      "expected_behavior": "Clean preference pairs, frozen reference model, and safety gates that block release.",
+      "checks": [
+        {
+          "label": "pairs",
+          "patterns": ["preference pairs", "pairs"]
+        },
+        {
+          "label": "length bias",
+          "patterns": ["matched length", "length"]
+        },
+        {
+          "label": "reference",
+          "patterns": ["reference model"]
+        },
+        {
+          "label": "safety",
+          "patterns": ["refusal parity", "harmful-prompt"]
+        }
+      ],
+      "reference_output": "Build preference pairs with clear margins and matched length, drop low-agreement pairs, and keep a frozen reference model with beta near 0.1 for one epoch. Before release, compare refusal parity and the harmful-prompt suite against the SFT baseline; any new failure class blocks the launch."
+    }
+  ]
+}

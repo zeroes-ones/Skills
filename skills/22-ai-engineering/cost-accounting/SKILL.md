@@ -43,6 +43,7 @@ chain:
     - agentic-complexity-ladder
     - observability-engineer
     - agent-runtime-economy
+    - agent-observability
   feeds_into:
     - token-efficiency
     - agentic-complexity-ladder

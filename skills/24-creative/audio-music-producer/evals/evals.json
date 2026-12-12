@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "audio-music-producer",
+  "description": "Per-skill evaluation for audio-music-producer — trigger routing and core behaviour. Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Turn this 2-minute product script into a narrated explainer with a TTS voice, a music bed and a loudness-compliant master for YouTube, and tell me what it costs per finished minute.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "audio-music-producer" },
+        { "type": "output_contains", "patterns": ["audio-music-producer"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Cut this footage into three social edits, add captions and burn in the lower thirds for each platform.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "audio-music-producer" }
+      ]
+    }
+  ]
+}

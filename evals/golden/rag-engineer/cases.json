@@ -1,0 +1,121 @@
+{
+  "skill": "rag-engineer",
+  "description": "Golden regression cases for rag-engineer: chunk and metadata design, hybrid retrieval with reranking, and retrieval-versus-generation failure diagnosis.",
+  "cases": [
+    {
+      "id": "chunk-and-metadata",
+      "input": "Design chunking and metadata for a 40,000-article documentation corpus.",
+      "expected_behavior": "Structure-first chunking, provenance metadata, and citation-sized units.",
+      "checks": [
+        {
+          "label": "structure",
+          "patterns": [
+            "Chunk on document structure",
+            "headings"
+          ]
+        },
+        {
+          "label": "metadata",
+          "patterns": [
+            "metadata",
+            "access-control"
+          ]
+        },
+        {
+          "label": "citation",
+          "patterns": [
+            "citation",
+            "parent-document"
+          ]
+        },
+        {
+          "label": "size",
+          "patterns": [
+            "300-500",
+            "overlap"
+          ]
+        }
+      ],
+      "reference_output": "Chunk on document structure first: split at headings so each section stays whole, then fall back to 300-500 token windows with 10-15% overlap only for oversized sections. Keep tables intact and repeat the header row. Attach metadata to every chunk — source URI, section path, version, updated date and access-control tags — and prepend the title and section path to the chunk text so it is readable alone. Store a parent-document ID so a small chunk can return its wider section for citation."
+    },
+    {
+      "id": "hybrid-and-rerank",
+      "input": "Choose hybrid retrieval and reranking for a support assistant over product docs.",
+      "expected_behavior": "BM25 plus dense fused by rank, cross-encoder rerank bounded by a latency budget.",
+      "checks": [
+        {
+          "label": "hybrid",
+          "patterns": [
+            "hybrid",
+            "BM25"
+          ]
+        },
+        {
+          "label": "fusion",
+          "patterns": [
+            "reciprocal rank fusion",
+            "fuse"
+          ]
+        },
+        {
+          "label": "rerank",
+          "patterns": [
+            "cross-encoder",
+            "rerank"
+          ]
+        },
+        {
+          "label": "latency",
+          "patterns": [
+            "250 ms",
+            "p95"
+          ]
+        },
+        {
+          "label": "metrics",
+          "patterns": [
+            "recall@20",
+            "nDCG@10"
+          ]
+        }
+      ],
+      "reference_output": "Use hybrid retrieval: BM25 catches error codes, plan names and exact product terms, while dense embeddings catch paraphrased symptoms, then fuse the two ranked lists with reciprocal rank fusion. Add a cross-encoder reranker over the top 50 candidates and keep the top 5 for the prompt. Hold p95 retrieval plus rerank inside 250 ms and cap the reranker with a timeout that fails open to the fused order. Track recall@20 on the union and nDCG@10 after rerank to justify the added latency."
+    },
+    {
+      "id": "diagnose-wrong-answers",
+      "input": "Diagnose wrong answers in a RAG assistant: is it retrieval or generation?",
+      "expected_behavior": "Check gold-passage presence and prompt order before blaming the model.",
+      "checks": [
+        {
+          "label": "retrieval",
+          "patterns": [
+            "retrieval",
+            "gold passage"
+          ]
+        },
+        {
+          "label": "assembly",
+          "patterns": [
+            "prompt order",
+            "dedupe"
+          ]
+        },
+        {
+          "label": "generation",
+          "patterns": [
+            "generation failure",
+            "grounding"
+          ]
+        },
+        {
+          "label": "metrics",
+          "patterns": [
+            "recall@k",
+            "groundedness"
+          ]
+        }
+      ],
+      "reference_output": "Start by checking whether the gold passage appears in the top-k candidates. If it is missing, the failure is retrieval: fix chunking, the embedding model, or query rewriting. If the passage is present but the answer is still wrong, compare the candidate order to the prompt order — truncation, dedupe or ordering may have dropped it — otherwise it is a generation failure: tighten grounding instructions, require citations, and reduce k. Instrument recall@k and claim-level groundedness separately so retrieval and generation failures are never conflated."
+    }
+  ]
+}

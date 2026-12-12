@@ -53,6 +53,7 @@ chain:
   - security-engineer
   - security-reviewer
   - system-architect
+  - open-source-licensing
 ---
 # Supply Chain Security Engineer
 

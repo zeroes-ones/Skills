@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "procurement-manager",
+  "description": "Per-skill evaluation for procurement-manager — trigger routing and core behaviour. Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Route a request about running an RFP with weighted vendor scoring to the right skill.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "procurement-manager" },
+        { "type": "output_contains", "patterns": ["procurement-manager"] }
+      ]
+    },
+    {
+      "id": "trigger-negotiation",
+      "category": "trigger_routing",
+      "input": "We have two SaaS proposals and need a three-year TCO comparison and a negotiation plan before Thursday.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "procurement-manager" },
+        { "type": "output_contains", "patterns": ["procurement-manager"] }
+      ]
+    },
+    {
+      "id": "trigger-renewal",
+      "category": "trigger_routing",
+      "input": "Our analytics contract auto-renews in 45 days and the invoice is up 9% — what do we do?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "procurement-manager" },
+        { "type": "output_contains", "patterns": ["procurement-manager"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Route a request about drafting the liability and indemnity clauses of a vendor contract without activating this skill.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "procurement-manager" }
+      ]
+    }
+  ]
+}

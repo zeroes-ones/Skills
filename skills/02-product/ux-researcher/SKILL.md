@@ -30,6 +30,7 @@ chain:
     - using-agent-skills
     - skill-levels
     - product-manager
+    - ai-product-manager
   feeds_into:
     - design-and-ux
     - website-builder

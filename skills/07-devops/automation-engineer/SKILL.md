@@ -61,6 +61,7 @@ chain:
     - compliance-officer
     - marketing-manager
     - configuration-change-safety
+    - browser-automation-engineer
   alternatives:
     - ci-cd-builder
     - release-manager

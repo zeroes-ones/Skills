@@ -50,6 +50,7 @@ chain:
   - revops-manager
   - treasury-manager
   - vp-engineering
+  - cfo-advisor
 workflow:
   artifacts:
     inputs: [financial-statements]

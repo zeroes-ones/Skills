@@ -21,6 +21,7 @@ chain:
   consumes_from:
   - mindfulness-practitioner
   - master-negotiator
+  - caregiver-coordinator
   feeds_into:
   - parenting-strategist
   alternatives:

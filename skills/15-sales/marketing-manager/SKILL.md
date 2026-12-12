@@ -41,6 +41,8 @@ chain:
   - product-strategist
   - revops-manager
   - seo-specialist
+  - ai-video-producer
+  - ai-image-generator
   feeds_into:
   - automation-engineer
   - bizdev-manager

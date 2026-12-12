@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "browser-automation-engineer",
+  "description": "Per-skill evaluation for browser-automation-engineer — trigger routing and core behaviour. Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Plan a nightly scrape of a JavaScript-rendered supplier catalogue with rate limits and validation.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "browser-automation-engineer" },
+        { "type": "output_contains", "patterns": ["browser-automation-engineer"] }
+      ]
+    },
+    {
+      "id": "trigger-canonical-session",
+      "category": "trigger_routing",
+      "input": "Our Playwright script logs in, then gets 401 halfway through the batch. How should we manage the session?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "browser-automation-engineer" },
+        { "type": "output_contains", "patterns": ["browser-automation-engineer"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Write Playwright UI regression tests for our checkout page and wire them into CI as a quality gate.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "browser-automation-engineer" }
+      ]
+    },
+    {
+      "id": "trigger-not-api",
+      "category": "trigger_routing",
+      "input": "Design the REST contract and OpenAPI spec for a product catalogue endpoint.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "browser-automation-engineer" }
+      ]
+    }
+  ]
+}

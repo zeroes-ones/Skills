@@ -16,7 +16,7 @@ description: >
   - algorithmic-trader
   - quantitative-analyst
   - portfolio-signal-manager
-token_budget: 1000
+token_budget: 2100
 chain:
   examples:
   - skills/14-finance/crypto-trader/examples/backtest

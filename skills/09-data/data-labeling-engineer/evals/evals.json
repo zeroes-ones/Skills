@@ -1,0 +1,95 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "data-labeling-engineer",
+  "description": "Per-skill evaluation for data-labeling-engineer — trigger routing and core behaviour: schema/guideline design, QA with gold sets and agreement metrics, and active-learning cost planning.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "description": "Agent should activate for label schema and guideline design",
+      "input": "We need label definitions and an annotation guideline before 20,000 support tickets can be triaged into billing, bug, and account.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "data-labeling-engineer" },
+        { "type": "output_contains", "patterns": ["guideline", "precedence"] }
+      ]
+    },
+    {
+      "id": "trigger-qa",
+      "category": "trigger_routing",
+      "description": "Agent should activate for agreement and gold-set QA design",
+      "input": "Our annotators disagree on about a fifth of items — how many gold items should we embed and which inter-annotator agreement metric proves the labels are usable?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "data-labeling-engineer" },
+        { "type": "output_contains", "patterns": ["gold", "agreement"] }
+      ]
+    },
+    {
+      "id": "trigger-active-learning",
+      "category": "trigger_routing",
+      "description": "Agent should activate for labeling cost and active-learning planning",
+      "input": "We have a 500k-item unlabeled pool and a $20,000 labeling budget — plan an active learning loop that gets us the most model lift per dollar.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "data-labeling-engineer" },
+        { "type": "output_contains", "patterns": ["uncertainty", "cost"] }
+      ]
+    },
+    {
+      "id": "trigger-not-synthetic",
+      "category": "negative_trigger",
+      "description": "Should NOT activate for synthetic test-data generation",
+      "input": "Generate synthetic fixtures that preserve the production distribution for our staging database.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "data-labeling-engineer" }
+      ]
+    },
+    {
+      "id": "trigger-not-training",
+      "category": "negative_trigger",
+      "description": "Should NOT activate for model training and tuning",
+      "input": "Fine-tune a classifier and tune the learning rate and batch size for better F1.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "data-labeling-engineer" }
+      ]
+    },
+    {
+      "id": "trigger-not-governance",
+      "category": "negative_trigger",
+      "description": "Should NOT activate for data governance policy alone",
+      "input": "Write our org-wide data retention and classification policy for the data catalog.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "data-labeling-engineer" }
+      ]
+    },
+    {
+      "id": "output-quality-gate",
+      "category": "anti_pattern_compliance",
+      "description": "Output should gate scale-up on a measured agreement threshold, not on vibes",
+      "input": "Build a production labeling pipeline for a safety classifier and tell me when we can scale.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "output_contains", "patterns": ["gold", "alpha", "0.80"] },
+        { "type": "output_not_contains", "patterns": ["majority vote is enough"] }
+      ]
+    },
+    {
+      "id": "progressive-disclosure",
+      "category": "progressive_disclosure",
+      "description": "Agent should reference companion files for agreement math and cost models",
+      "input": "Give me the full labeling programme plan including the agreement math and the budget breakdown.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "output_contains", "patterns": ["references/quality-and-agreement.md", "references/versioning-and-cost.md"] }
+      ]
+    }
+  ]
+}

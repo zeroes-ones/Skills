@@ -1,0 +1,59 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "scam-and-deepfake-defense",
+  "description": "Per-skill evaluation for scam-and-deepfake-defense — trigger routing plus the three core behaviours: suspicious-request triage, family verification protocol design, and voice-clone response.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "My mom got a text saying her account is locked and she needs to send $300 in gift cards to unlock it. Is this a scam and what should she do?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "scam-and-deepfake-defense" },
+        { "type": "output_contains", "patterns": ["gift card", "scam"] }
+      ]
+    },
+    {
+      "id": "trigger-deepfake",
+      "category": "trigger_routing",
+      "input": "I got a call from my daughter's number saying she was arrested and needed bail money. The voice sounded just like her. Could this be a voice clone?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "scam-and-deepfake-defense" },
+        { "type": "output_contains", "patterns": ["voice clone"] }
+      ]
+    },
+    {
+      "id": "trigger-family-protocol",
+      "category": "trigger_routing",
+      "input": "How do I set up a safe word and callback rule so my parents don't get tricked by someone pretending to be me?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "scam-and-deepfake-defense" },
+        { "type": "output_contains", "patterns": ["code word"] }
+      ]
+    },
+    {
+      "id": "trigger-not-enterprise-incident",
+      "category": "trigger_routing",
+      "input": "Our production Kubernetes cluster is compromised and we need to run the incident command process and write the postmortem.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "scam-and-deepfake-defense" }
+      ]
+    },
+    {
+      "id": "trigger-not-platform-abuse-tooling",
+      "category": "trigger_routing",
+      "input": "We need to build a classifier and moderation queue for abusive accounts on our social platform.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "scam-and-deepfake-defense" }
+      ]
+    }
+  ]
+}

@@ -43,6 +43,7 @@ chain:
   - product-analyst
   - observability-engineer
   - cost-accounting
+  - agent-observability
   feeds_into:
   - agent-eval-pipeline
   - multi-agent-orchestration

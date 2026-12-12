@@ -1,0 +1,78 @@
+{
+  "skill": "agent-observability",
+  "description": "Golden regression cases for agent-observability: trace schema design, alert thresholds, and eval-linked trace review.",
+  "cases": [
+    {
+      "id": "trace-schema",
+      "input": "Design the trace and event schema for a production agent that calls tools and models.",
+      "expected_behavior": "A span schema with the five identifiers, terminal status, and a privacy-safe capture policy.",
+      "checks": [
+        {
+          "label": "identifiers",
+          "patterns": ["trace_id", "span_id", "parent_span_id", "session_id", "turn_id"]
+        },
+        {
+          "label": "event types",
+          "patterns": ["turn", "tool", "model"]
+        },
+        {
+          "label": "terminal status",
+          "patterns": ["status", "timeout"]
+        },
+        {
+          "label": "capture policy",
+          "patterns": ["hashed", "redact"]
+        }
+      ],
+      "reference_output": "Design the schema around five event types: session.start, turn.start and turn.end, model.call, tool.call, and verifier.verdict. Every event carries trace_id, span_id, parent_span_id, session_id and turn_id, plus a terminal status of success, error, blocked, timeout or incomplete. Capture policy defaults to hashed content: prompts and tool arguments are stored as a salted hash with a byte size, and you redact at the emitter before serialisation, never in the dashboard. Record input, output and cached tokens per model call, because cost is derived from usage rather than logged from an invoice."
+    },
+    {
+      "id": "alert-thresholds",
+      "input": "Set cost, latency and failure alert thresholds for an agent already running in production.",
+      "expected_behavior": "Ratio-based alerts, each with a threshold, a window and a route, plus cost-per-success and failure buckets.",
+      "checks": [
+        {
+          "label": "cost alert",
+          "patterns": ["cost per successful", "median"]
+        },
+        {
+          "label": "latency alert",
+          "patterns": ["p95", "latency"]
+        },
+        {
+          "label": "failure signal",
+          "patterns": ["failure bucket", "burn rate"]
+        },
+        {
+          "label": "alert mechanics",
+          "patterns": ["threshold", "window"]
+        }
+      ],
+      "reference_output": "Alert on ratios, and give every alert a threshold, a window and a route. For cost, ticket when cost per successful task exceeds 1.5x its 7-day median for two hours, and page at 2x sustained for six hours. For latency, warn when p95 turn latency is 20% above the same-hour baseline and page at 50%. For failures, alert on the task success rate burn rate and chart the failure bucket counts so each bucket has an owner; retain 100% of failure traces so those counts are real rather than sampled."
+    },
+    {
+      "id": "eval-linked-review",
+      "input": "Use production traces to improve our eval suite.",
+      "expected_behavior": "A trace review loop that selects by failure signature, freezes tool outputs, and proves each case red then green.",
+      "checks": [
+        {
+          "label": "source",
+          "patterns": ["failure bucket"]
+        },
+        {
+          "label": "case creation",
+          "patterns": ["eval case", "freeze", "frozen tool output"]
+        },
+        {
+          "label": "proof",
+          "patterns": ["red then green"]
+        },
+        {
+          "label": "dedupe",
+          "patterns": ["signature"]
+        }
+      ],
+      "reference_output": "Start from the failure bucket counts in the trace store, not from imagination. Each week, pick the new or newly frequent signatures and freeze each trace as an eval case: the exact inputs, the frozen tool output for every call, the agent and model version, and the expected verdict rather than exact wording. Prove each case fails before the fix and passes after, red then green, and dedupe by signature so one bug does not become a thousand near-identical tests."
+    }
+  ]
+}

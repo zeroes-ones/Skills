@@ -48,6 +48,8 @@ chain:
   - legal-advisor
   - regulatory-specialist
   - security-engineer
+  - open-source-licensing
+  - business-continuity-planner
   feeds_into:
   - supply-chain-security
   - healthcare-security
@@ -69,6 +71,7 @@ chain:
   - privacy-engineer
   - regulatory-specialist
   - security-engineer
+  - ai-governance-officer
 workflow:
   artifacts:
     inputs: [system-description, jurisdiction-list]

@@ -34,6 +34,7 @@ chain:
   - technical-program-manager
   - implementation-planner
   - document-specialist
+  - procurement-manager
   feeds_into:
   - wayfinder
   - handoff

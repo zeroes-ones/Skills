@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "vector-retrieval-engineer",
+  "description": "Per-skill evaluation for vector-retrieval-engineer — trigger routing and core behaviour. Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "We have 100M embeddings in a dedicated vector store and need to pick an index type and quantization tier that holds recall at 0.95 under 150 ms p95.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "vector-retrieval-engineer" },
+        { "type": "output_contains", "patterns": ["vector-retrieval-engineer"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Rewrite our RAG prompt and context-assembly policy so the model gets better chunk selection from the retrieved passages.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "vector-retrieval-engineer" }
+      ]
+    }
+  ]
+}

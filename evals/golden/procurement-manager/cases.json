@@ -1,0 +1,90 @@
+{
+  "skill": "procurement-manager",
+  "description": "Golden regression cases for procurement-manager: weighted RFP evaluation, TCO plus negotiation planning, and renewal/auto-renew risk management.",
+  "cases": [
+    {
+      "id": "rfp-weighted-scoring",
+      "input": "Run an RFP for a new HR platform and score the vendors.",
+      "expected_behavior": "A frozen, disclosed, anchored weighted scoring process with technical scores sealed before pricing.",
+      "checks": [
+        {
+          "label": "requirements frozen",
+          "patterns": ["requirement"]
+        },
+        {
+          "label": "weighted scoring",
+          "patterns": ["weight", "score"]
+        },
+        {
+          "label": "anchored rubric",
+          "patterns": ["anchor"]
+        },
+        {
+          "label": "sealed before pricing",
+          "patterns": ["seal"]
+        },
+        {
+          "label": "shortlist",
+          "patterns": ["shortlist"]
+        }
+      ],
+      "reference_output": "Run the RFP against a frozen requirement set and a disclosed weighted scoring matrix. Score every vendor on anchored levels 1-5 with evidence per score, seal the technical scores before pricing is opened, then shortlist the top two for a BAFO round on identical scope. Requirements and weights are versioned before any vendor sees the pack."
+    },
+    {
+      "id": "tco-and-negotiation",
+      "input": "Compare two SaaS proposals and prepare the negotiation.",
+      "expected_behavior": "Three-year TCO with all cost lines, plus a written negotiation plan with BATNA, target and walk-away.",
+      "checks": [
+        {
+          "label": "three-year tco",
+          "patterns": ["tco", "three-year"]
+        },
+        {
+          "label": "cost lines",
+          "patterns": ["implementation", "exit"]
+        },
+        {
+          "label": "negotiation plan",
+          "patterns": ["negotiat", "batna"]
+        },
+        {
+          "label": "walk-away",
+          "patterns": ["walk-away"]
+        },
+        {
+          "label": "durable lever",
+          "patterns": ["uplift cap"]
+        }
+      ],
+      "reference_output": "Build a three-year TCO that includes implementation, integration, admin and exit, then write the negotiation plan before the first call: BATNA, target price, walk-away price and the tradeables. Trade term length for an uplift cap instead of chasing a one-off discount, and confirm every concession in writing the same day."
+    },
+    {
+      "id": "renewal-auto-renew",
+      "input": "Our software subscription auto-renews soon and the price went up.",
+      "expected_behavior": "Detect the notice window, right-size from usage, create leverage with a competing quote, and fix the uplift.",
+      "checks": [
+        {
+          "label": "auto-renew risk",
+          "patterns": ["auto-renew", "notice"]
+        },
+        {
+          "label": "right-size",
+          "patterns": ["right-size", "usage"]
+        },
+        {
+          "label": "reference price",
+          "patterns": ["reference price"]
+        },
+        {
+          "label": "uplift cap",
+          "patterns": ["uplift"]
+        },
+        {
+          "label": "missed-window recovery",
+          "patterns": ["goodwill extension"]
+        }
+      ],
+      "reference_output": "Check the auto-renew notice window first: 60 days before the end date, not the invoice date. Pull 90-day usage and right-size the seats, obtain one competing quote as the reference price, and negotiate a capped uplift rather than a one-off discount. If the notice has already passed, request a written goodwill extension and diarise the next cycle with a named owner."
+    }
+  ]
+}

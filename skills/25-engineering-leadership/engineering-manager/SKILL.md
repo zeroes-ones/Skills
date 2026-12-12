@@ -39,6 +39,7 @@ chain:
   - recruiting
   - scrum-master
   - internal-communications
+  - business-continuity-planner
   feeds_into:
   - engineering-leadership-interview-prep
   - backend-developer

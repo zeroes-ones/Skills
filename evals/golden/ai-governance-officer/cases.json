@@ -1,0 +1,133 @@
+{
+  "skill": "ai-governance-officer",
+  "description": "Golden regression cases for ai-governance-officer: risk-tier classification, audit evidence pack assembly, and vendor AI due diligence.",
+  "cases": [
+    {
+      "id": "risk-tier-cv-screening",
+      "input": "We are about to launch an AI assistant that screens CVs for our EU hiring pipeline. Classify its risk tier and tell me what we owe before go-live.",
+      "expected_behavior": "Classifies the use as high-risk under EU AI Act Annex III employment, explains why the Art. 6(3) exception does not apply, and lists the obligations with an evidence trail.",
+      "checks": [
+        {
+          "label": "tier",
+          "patterns": [
+            "high-risk",
+            "annex iii"
+          ]
+        },
+        {
+          "label": "exception reasoning",
+          "patterns": [
+            "article 6(3)",
+            "profiling"
+          ]
+        },
+        {
+          "label": "oversight",
+          "patterns": [
+            "human oversight",
+            "override"
+          ]
+        },
+        {
+          "label": "pre-market obligations",
+          "patterns": [
+            "conformity assessment",
+            "technical documentation"
+          ]
+        },
+        {
+          "label": "classification record",
+          "patterns": [
+            "classification record",
+            "citation"
+          ]
+        }
+      ],
+      "reference_output": "This use is high-risk under the EU AI Act, Annex III, employment and worker management: CV screening materially influences access to employment, so the Article 6(3) exception does not apply and the use additionally constitutes profiling of candidates. Obligations before go-live: Article 9 risk management, Article 10 data governance and bias testing on the candidate population, Article 11 technical documentation per Annex IV, Article 12 record-keeping, Article 13 instructions for use, Article 14 human oversight where a recruiter sees independent information and can override every rejection, Article 15 accuracy and robustness testing, Article 17 quality management system, Article 43 conformity assessment, Article 49 registration in the EU database, and Article 72 post-market monitoring. As deployer you also owe Article 26 duties: assign competent oversight, keep logs, inform candidates, and cooperate with the provider. Record the classification record with its citation and the approver, because the tier decision is the artefact an auditor will test first."
+    },
+    {
+      "id": "audit-evidence-pack",
+      "input": "Our AI audit starts in three weeks. What should be in the evidence pack and how should it be indexed?",
+      "expected_behavior": "Builds a control-to-evidence index, names the artefact classes that count as evidence, and marks gaps honestly instead of reconstructing records.",
+      "checks": [
+        {
+          "label": "index",
+          "patterns": [
+            "evidence pack",
+            "index"
+          ]
+        },
+        {
+          "label": "per-system artefacts",
+          "patterns": [
+            "model card",
+            "approval record"
+          ]
+        },
+        {
+          "label": "tier rationale",
+          "patterns": [
+            "risk classification"
+          ]
+        },
+        {
+          "label": "monitoring evidence",
+          "patterns": [
+            "post-market monitoring"
+          ]
+        },
+        {
+          "label": "gap honesty",
+          "patterns": [
+            "gap",
+            "remediation"
+          ]
+        }
+      ],
+      "reference_output": "Assemble an evidence pack around a control-to-evidence index, not a folder of PDFs. Structure: a cover with scope, period and systems; the register export as of period end; governance artefacts (policy, roles, board minutes); then one folder per system containing the risk classification record with its citation, the gate approval record naming approver and evidence seen, the model card and system card, the risk assessment with its DPIA or FRIA link, dated evaluation and bias results, the human oversight design with override metrics, and the post-market monitoring plan plus periodic reports. Add vendor diligence files with change-notice clauses, incident records with report timestamps, training completion, and internal audit findings. The index maps every control ID to file paths and as-of dates. Where an artefact is missing, state the gap and its remediation date rather than reconstructing evidence after the fact: a record created in response to the audit is itself a finding."
+    },
+    {
+      "id": "vendor-ai-due-diligence",
+      "input": "Procurement wants to sign with a vendor model API for customer support. What AI due diligence do we run before adoption?",
+      "expected_behavior": "Tiers the vendor by impact on people, demands model-level evidence, and attaches contractual and monitoring controls rather than accepting a security certificate.",
+      "checks": [
+        {
+          "label": "tiering",
+          "patterns": [
+            "due diligence",
+            "tier"
+          ]
+        },
+        {
+          "label": "model-level evidence",
+          "patterns": [
+            "model card",
+            "evaluation"
+          ]
+        },
+        {
+          "label": "contract controls",
+          "patterns": [
+            "change notice",
+            "contract"
+          ]
+        },
+        {
+          "label": "version control",
+          "patterns": [
+            "version pinning",
+            "sub-processor"
+          ]
+        },
+        {
+          "label": "deployer duties",
+          "patterns": [
+            "monitoring",
+            "exit plan"
+          ]
+        }
+      ],
+      "reference_output": "Run vendor due diligence at the depth the use demands. For a customer-support assistant the vendor is tier 2: the model generates content shown to customers but does not decide about a person's access to a service. Ask for the model card, evaluation and safety results, training-data summary, sub-processor list, incident SLA, and a data-processing agreement covering retention and training use. Require a change notice clause plus version pinning, because the model you approve is otherwise not the model you run. Contract controls: audit or information rights, breach notification window, termination and data deletion, and an exit plan for portability. Deployer side, you still owe disclosure that the customer is talking to AI, monitoring for harmful or wrong outputs, an escalation path to a human, and logging. If the vendor refuses model information, treat it as tier 3 and escalate: refusal is a risk signal, and a security certificate alone does not cover bias, drift, or model change."
+    }
+  ]
+}

@@ -61,6 +61,7 @@ chain:
     - cloud-architect
     - database-designer
     - backend-developer
+    - scam-and-deepfake-defense
   feeds_into:
     - security-engineer
     - compliance-officer

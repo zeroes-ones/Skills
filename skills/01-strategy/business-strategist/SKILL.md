@@ -38,6 +38,7 @@ chain:
   - bizdev-manager
   - product-strategist
   - ceo-strategist
+  - procurement-manager
 ---
 # Business Strategist
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

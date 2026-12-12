@@ -37,6 +37,7 @@ chain:
     - ceo-strategist
     - board-manager
     - investor-relations
+    - cfo-advisor
 ---
 # Treasury Manager — Startup Cash & Risk Operations
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

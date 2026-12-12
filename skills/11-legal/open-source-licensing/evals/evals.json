@@ -1,0 +1,69 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "open-source-licensing",
+  "description": "Per-skill evaluation for open-source-licensing — trigger routing across license selection, copyleft compliance, attribution/scanning, and contribution policy.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-license-selection",
+      "category": "trigger_routing",
+      "input": "We are open-sourcing our internal event-bus library and want maximum adoption plus a patent grant. Which license should we pick and what must we ship with it?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "open-source-licensing" },
+        { "type": "output_contains", "patterns": ["Apache-2.0", "NOTICE"] }
+      ]
+    },
+    {
+      "id": "trigger-copyleft-audit",
+      "category": "trigger_routing",
+      "input": "Our SaaS backend depends on an AGPL-3.0 queue library and we also ship an on-prem container. Do we have to publish source, and what changes when the container ships?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "open-source-licensing" },
+        { "type": "output_contains", "patterns": ["AGPL", "source offer", "delivery model"] }
+      ]
+    },
+    {
+      "id": "trigger-attribution-and-scanning",
+      "category": "trigger_routing",
+      "input": "Set up NOTICE generation from our lockfile and a CI gate that blocks unknown or GPL licenses from reaching main.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "open-source-licensing" },
+        { "type": "output_contains", "patterns": ["NOTICE", "SBOM", "unknown"] }
+      ]
+    },
+    {
+      "id": "trigger-contribution-policy",
+      "category": "trigger_routing",
+      "input": "We are accepting external pull requests and may want to dual-license later. Should we use a CLA or a DCO?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "open-source-licensing" },
+        { "type": "output_contains", "patterns": ["CLA", "DCO", "relicense"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor-vulnerability",
+      "category": "trigger_routing",
+      "input": "Triage CVE-2026-31337 in our HTTP client dependency and tell us whether to patch tonight.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "open-source-licensing" }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor-contract",
+      "category": "trigger_routing",
+      "input": "Draft the limitation-of-liability and indemnity clauses for our enterprise master services agreement.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "open-source-licensing" }
+      ]
+    }
+  ]
+}

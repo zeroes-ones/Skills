@@ -31,6 +31,7 @@ chain:
   - clinical-informatics-specialist
   - database-designer
   - database-reliability-engineer
+  - browser-automation-engineer
   feeds_into:
   - product-analyst
   - ml-ai-engineer
@@ -45,6 +46,9 @@ chain:
   - market-data-engineer
   - ml-engineer
   - mlops-engineer
+  - data-labeling-engineer
+  - rag-engineer
+  - vector-retrieval-engineer
 ---
 # Data Engineer
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

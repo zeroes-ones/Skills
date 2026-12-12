@@ -61,6 +61,7 @@ chain:
   - devops-engineer
   - security-engineer
   - postmortem-facilitator
+  - business-continuity-planner
 
 workflow:
   artifacts:

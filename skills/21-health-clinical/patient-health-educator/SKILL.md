@@ -39,6 +39,7 @@ chain:
   - community-operations-manager
   - medical-illustrator
   - ux-writer
+  - caregiver-coordinator
   alternatives:
   - content-strategist
 ---

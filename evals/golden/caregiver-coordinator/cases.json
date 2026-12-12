@@ -1,0 +1,82 @@
+{
+  "skill": "caregiver-coordinator",
+  "description": "Golden regression cases for caregiver-coordinator: care-plan construction, provider and insurance scripting, and respite/family-role design.",
+  "cases": [
+    {
+      "id": "care-plan",
+      "input": "Build a care plan for my aging father after a hospital discharge. He lives alone and I am the only nearby family.",
+      "expected_behavior": "A one-page coordination plan with goals, a reconciled medication list, appointment agendas, decision rights, and closed loops.",
+      "checks": [
+        {
+          "label": "one-page plan",
+          "patterns": ["one-page"]
+        },
+        {
+          "label": "medication reconciliation",
+          "patterns": ["reconciled"]
+        },
+        {
+          "label": "decision rights",
+          "patterns": ["decision rights"]
+        },
+        {
+          "label": "loop ownership",
+          "patterns": ["owner and a date"]
+        }
+      ],
+      "reference_output": "Build a one-page care plan: goals in the person's own words, a medication list reconciled against physical bottles, appointment agendas, written decision rights per domain, a red-flag card, and every open loop with an owner and a date."
+    },
+    {
+      "id": "provider-and-insurance-script",
+      "input": "Draft a call script for a stubborn specialist office and for an insurer that just denied a claim.",
+      "expected_behavior": "SBAR provider script plus a denial capture sequence with deadline, reference number, and callback window.",
+      "checks": [
+        {
+          "label": "sbar",
+          "patterns": ["SBAR"]
+        },
+        {
+          "label": "reference number",
+          "patterns": ["reference number"]
+        },
+        {
+          "label": "deadline first",
+          "patterns": ["deadline"]
+        },
+        {
+          "label": "callback window",
+          "patterns": ["callback"]
+        }
+      ],
+      "reference_output": "Use SBAR for the provider call: Situation, Background, Assessment observed only, Recommendation with a specific ask. Close with the name of the person you spoke to, a reference number, and the expected callback window. For the denial, capture the deadline before anything else, then file the internal appeal."
+    },
+    {
+      "id": "respite-and-roles",
+      "input": "I am exhausted and my two siblings disagree about everything. How do we split the work and get me a break?",
+      "expected_behavior": "Decision-rights matrix, role agreement with one decider per domain, scheduled respite with a backup, and caregiver strain screening.",
+      "checks": [
+        {
+          "label": "decision rights",
+          "patterns": ["decision rights"]
+        },
+        {
+          "label": "single decider",
+          "patterns": ["one decider per domain"]
+        },
+        {
+          "label": "scheduled respite",
+          "patterns": ["respite block"]
+        },
+        {
+          "label": "backup named",
+          "patterns": ["backup"]
+        },
+        {
+          "label": "strain screening",
+          "patterns": ["strain"]
+        }
+      ],
+      "reference_output": "Write the decision rights matrix first, then a role agreement with one decider per domain and a standing weekly call. Schedule a recurring respite block with a named backup, and screen the caregiver for strain before it becomes a crisis."
+    }
+  ]
+}

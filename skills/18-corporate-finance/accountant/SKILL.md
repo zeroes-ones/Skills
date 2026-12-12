@@ -37,6 +37,7 @@ chain:
   - legal-advisor
   - treasury-manager
   - m-and-a-strategist
+  - procurement-manager
   feeds_into:
   - personal-finance
   - tax-strategist

@@ -40,6 +40,7 @@ chain:
     - security-engineer
     - legal-advisor
     - code-formatting-and-linting
+    - open-source-licensing
   feeds_into:
     - ci-cd-builder
     - security-engineer

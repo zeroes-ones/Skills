@@ -45,6 +45,7 @@ chain:
   - cost-accounting
   - agentic-complexity-ladder
   - agent-memory-architect
+  - vector-retrieval-engineer
   feeds_into:
   - ai-engineer
   - multi-agent-orchestration
@@ -59,6 +60,8 @@ chain:
   - product-manager
   - token-efficiency
   - context-optimizer
+  - fine-tuning-engineer
+  - rag-engineer
 workflow:
   artifacts:
     inputs: [task-brief, context]

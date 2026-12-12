@@ -40,6 +40,7 @@ chain:
   - content-policy-manager
   - crisis-response-manager
   - patient-community-safety
+  - scam-and-deepfake-defense
 ---
 # Trust & Safety Engineer
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

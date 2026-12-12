@@ -45,6 +45,7 @@ chain:
   - frontend-developer
   - revops-manager
   - seo-specialist
+  - social-media-automation
   feeds_into:
   - saas-monetization-strategist
   - pricing-purchase-optimizer

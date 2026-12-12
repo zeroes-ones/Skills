@@ -16,7 +16,7 @@ output:
 chain:
   examples:
   - skills/09-data/test-data-engineer/examples/backtest
-  consumes_from: [gdpr-privacy, database-designer]
+  consumes_from: [gdpr-privacy, database-designer, data-labeling-engineer]
   feeds_into: [qa-engineer]
 token_budget: 3500
 workflow:

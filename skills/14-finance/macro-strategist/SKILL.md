@@ -17,7 +17,7 @@ description: >
   execution (route to algorithmic-trader), single-asset analysis (route to the relevant
   asset skill), or trade journaling (route to trade-performance-analyst).
 license: MIT
-token_budget: 1000
+token_budget: 2200
 chain:
   examples:
   - skills/14-finance/macro-strategist/examples/backtest

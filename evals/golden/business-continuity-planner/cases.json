@@ -1,0 +1,93 @@
+{
+  "skill": "business-continuity-planner",
+  "description": "Golden regression cases for business-continuity-planner: BIA method, RTO/RPO derivation, and exercise design with owned findings.",
+  "cases": [
+    {
+      "id": "bia-saas",
+      "input": "Run a business impact analysis for a B2B SaaS with one product and a single cloud region.",
+      "expected_behavior": "Impact scored at elapsed durations, then tiered with named owners.",
+      "checks": [
+        {
+          "label": "bia",
+          "patterns": [
+            "business impact analysis",
+            "impact"
+          ]
+        },
+        {
+          "label": "duration",
+          "patterns": [
+            "elapsed",
+            "hours"
+          ]
+        },
+        {
+          "label": "tiering",
+          "patterns": [
+            "tier",
+            "owner"
+          ]
+        }
+      ],
+      "reference_output": "A business impact analysis scores each process by impact at elapsed durations of 1, 4, 24 and 72 hours, then assigns a tier and a named owner; the impact curve, not an opinion score, drives the ranking."
+    },
+    {
+      "id": "rto-rpo-two-processes",
+      "input": "Set RTO and RPO targets for payment capture and customer login in a single-region SaaS.",
+      "expected_behavior": "Targets derived from MTPD and reconciled against the dependency chain.",
+      "checks": [
+        {
+          "label": "rto",
+          "patterns": [
+            "rto",
+            "mtpd"
+          ]
+        },
+        {
+          "label": "rpo",
+          "patterns": [
+            "rpo",
+            "data loss"
+          ]
+        },
+        {
+          "label": "chain",
+          "patterns": [
+            "dependency",
+            "chain"
+          ]
+        }
+      ],
+      "reference_output": "Derive the RTO from the MTPD with margin, set the RPO from the cost of data loss, then walk the dependency chain: the slowest upstream link, such as the identity provider, DNS or a single approver, sets the real recovery time for each process."
+    },
+    {
+      "id": "tabletop-findings",
+      "input": "Design a tabletop exercise for our tier-0 processes and tell me what to do with the results.",
+      "expected_behavior": "Objective-driven exercise with injects, then findings with owners and re-test dates.",
+      "checks": [
+        {
+          "label": "exercise",
+          "patterns": [
+            "tabletop",
+            "inject"
+          ]
+        },
+        {
+          "label": "findings",
+          "patterns": [
+            "finding",
+            "owner"
+          ]
+        },
+        {
+          "label": "retest",
+          "patterns": [
+            "re-test",
+            "date"
+          ]
+        }
+      ],
+      "reference_output": "A tabletop exercise needs one learning objective, three to five escalating injects and a hot wash; every finding then gets an owner, a due date and a re-test date, or the exercise taught nothing durable."
+    }
+  ]
+}

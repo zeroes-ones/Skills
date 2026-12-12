@@ -45,6 +45,7 @@ chain:
     - backend-developer
     - resilience-pattern-engineer
     - site-reliability-engineer
+    - vector-retrieval-engineer
 workflow:
   artifacts:
     inputs: [data-access-patterns, consistency-requirements]

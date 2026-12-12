@@ -1,6 +1,6 @@
 ---
 name: ceo-strategist
-description: "\"> Use when making company-defining decisions, raising capital (Series A-C), designing organizational structures, navigating crises, scaling from seed to enterprise, or managing board relations. Handles fundraising strategy, board governance, OKR design, competitive strategy, M&A evaluation, executive hiring, metrics dashboards, pitch decks, cap-table modeling, and organizational design. Do NOT use for day-to-day operational management, individual contributor coaching, or tactical project planning.\""
+description: "Use when making company-defining decisions, raising capital (Series A-C), designing organizational structures, navigating crises, scaling from seed to enterprise, or managing board relations. Handles fundraising strategy, board governance, OKR design, competitive strategy, M&A evaluation, executive hiring, metrics dashboards, pitch decks, cap-table modeling, and organizational design. Do NOT use for day-to-day operational management, individual contributor coaching, or tactical project planning."
 license: MIT
 tags:
 - strategy
@@ -35,6 +35,7 @@ chain:
   - product-strategist
   - treasury-manager
   - vp-engineering
+  - cfo-advisor
   feeds_into:
   - mission-driven-growth-strategist
   - m-and-a-strategist

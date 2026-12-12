@@ -22,6 +22,7 @@ chain:
   consumes_from:
   - personal-finance
   - tax-strategist
+  - caregiver-coordinator
   feeds_into:
   - estate-planner
   - wealth-management-advisor

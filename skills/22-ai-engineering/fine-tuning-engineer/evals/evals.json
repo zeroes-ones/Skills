@@ -1,0 +1,74 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "fine-tuning-engineer",
+  "description": "Per-skill evaluation for fine-tuning-engineer — trigger routing for post-training decisions, dataset and PEFT design, and preference tuning, with negatives that belong to neighbouring skills.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "description": "Should activate for a fine-tune vs RAG decision on a support bot.",
+      "input": "Our support bot answers from a help center but the replies are too verbose and miss the required JSON structure. Should we fine-tune an 8B model or use retrieval?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "fine-tuning-engineer" },
+        { "type": "output_contains", "patterns": ["baseline", "retrieval"] }
+      ]
+    },
+    {
+      "id": "trigger-lora-config",
+      "category": "trigger_routing",
+      "description": "Should activate for LoRA/QLoRA experiment design.",
+      "input": "Design a QLoRA experiment for 4,000 support tickets: rank, alpha, learning rate, epochs, loss masking, and the eval gates before we merge the adapter.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "fine-tuning-engineer" },
+        { "type": "output_contains", "patterns": ["rank", "eval"] }
+      ]
+    },
+    {
+      "id": "trigger-dpo",
+      "category": "trigger_routing",
+      "description": "Should activate for preference tuning and safety regression planning.",
+      "input": "We have 3,000 preference pairs and want the assistant to be more concise. How should we run DPO and check that refusals do not regress?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "fine-tuning-engineer" },
+        { "type": "output_contains", "patterns": ["preference", "safety"] }
+      ]
+    },
+    {
+      "id": "trigger-not-pretraining",
+      "category": "trigger_routing",
+      "description": "Should not activate for base-model pretraining.",
+      "input": "Plan a 7B base model pretraining run from scratch on 2 trillion tokens, including tokenizer training and distributed data loading.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "fine-tuning-engineer" }
+      ]
+    },
+    {
+      "id": "trigger-not-serving-ops",
+      "category": "trigger_routing",
+      "description": "Should not activate for inference fleet operations with no training decision.",
+      "input": "Our vLLM inference fleet needs autoscaling, GPU node pools and p95 latency alerts for the model we already fine-tuned last quarter.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "fine-tuning-engineer" }
+      ]
+    },
+    {
+      "id": "trigger-not-retrieval-only",
+      "category": "trigger_routing",
+      "description": "Should not activate when the work is purely retrieval design.",
+      "input": "Choose a chunking strategy and reranker for our help-center RAG index; we are not changing the model.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "fine-tuning-engineer" }
+      ]
+    }
+  ]
+}

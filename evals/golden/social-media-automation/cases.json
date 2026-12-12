@@ -1,0 +1,66 @@
+{
+  "skill": "social-media-automation",
+  "description": "Golden regression cases for social-media-automation: multi-platform repurposing, reply and moderation guardrails, and decision-metric selection.",
+  "cases": [
+    {
+      "id": "launch-to-calendar",
+      "input": "We have one launch post and a 90-second demo. Turn it into a two-week multi-platform calendar and tell me how to schedule it.",
+      "expected_behavior": "Platform fit, native repurposing into derivatives, and a queue with depth and open slots.",
+      "checks": [
+        {
+          "label": "platform fit",
+          "patterns": ["linkedin", "short"]
+        },
+        {
+          "label": "native repurposing",
+          "patterns": ["derivative", "first line"]
+        },
+        {
+          "label": "queue discipline",
+          "patterns": ["queue", "open slot"]
+        }
+      ],
+      "reference_output": "Map the launch to one primary platform per audience: LinkedIn for the B2B claim, X for the technical thread, YouTube Shorts for the demo. Extract the core claim and five supporting ideas, then write eight to eleven derivatives — each with a native first line instead of copied copy. Queue them across two weeks with an owner and approval state on every slot, keep at least 20% open slots for reactive posts, hold queue depth at seven days or more, and keep an evergreen bank of fifteen posts as the buffer."
+    },
+    {
+      "id": "reply-guardrails",
+      "input": "Our brand account is getting hostile replies about a pricing change. Write the reply and moderation guardrails, including when to escalate.",
+      "expected_behavior": "Tiered reply SLAs, a stop-engaging rule, and a named escalation path for safety and regulated topics.",
+      "checks": [
+        {
+          "label": "reply sla",
+          "patterns": ["sla", "business hours"]
+        },
+        {
+          "label": "escalation",
+          "patterns": ["escalat", "safety"]
+        },
+        {
+          "label": "stop engaging",
+          "patterns": ["do not engage", "human"]
+        }
+      ],
+      "reference_output": "Set reply SLAs by tier: four business hours for normal conversation, one hour for billing and data questions, immediate for anything involving safety or legal risk. Answer the substance once and never argue from the brand account; if the same account repeats a hostile point, stop replying and put them on a written do not engage list. Any safety, self-harm, legal or regulated claim escalates to a named human owner plus a backup, with a holding reply if the wait exceeds the SLA. Preserve screenshots before hiding or deleting anything."
+    },
+    {
+      "id": "metrics-that-prove-the-loop",
+      "input": "Our social report shows reach up 300% but pipeline is flat. Which metrics should we report to prove the loop actually works?",
+      "expected_behavior": "One decision metric per platform with baselines, intent metrics over reach, and a downstream outcome metric.",
+      "checks": [
+        {
+          "label": "decision metric",
+          "patterns": ["decision metric", "baseline"]
+        },
+        {
+          "label": "intent rung",
+          "patterns": ["saves", "profile visit"]
+        },
+        {
+          "label": "outcome rung",
+          "patterns": ["signup", "utm"]
+        }
+      ],
+      "reference_output": "Pick one decision metric per platform before publishing, each with an eight-week baseline: saves per reach on Instagram, profile visits per thousand impressions on LinkedIn, replies from qualified accounts on X. Treat reach and impressions as inputs only, then close the loop on intent and outcome — profile visit to UTM session to qualified signup — and write a keep, kill or scale call for every format at the weekly review, because a metric that cannot change a decision is decoration."
+    }
+  ]
+}

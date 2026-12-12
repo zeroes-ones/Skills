@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "agent-observability",
+  "description": "Per-skill evaluation for agent-observability — trigger routing and core behaviour. Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Design a trace and event schema for a production support agent so we can see tool calls, token cost and whether each run actually succeeded.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "agent-observability" },
+        { "type": "output_contains", "patterns": ["agent-observability"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Set up Prometheus dashboards and SLOs for a plain REST service that has no AI components.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "agent-observability" }
+      ]
+    },
+    {
+      "id": "trigger-not-eval-suite",
+      "category": "trigger_routing",
+      "input": "Build an offline regression suite for our prompt with LLM-as-judge scoring and a CI gate; nothing is in production yet.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "agent-observability" }
+      ]
+    }
+  ]
+}

@@ -33,11 +33,14 @@ chain:
     - typography-designer
     - ui-ux-excellence
     - document-specialist
+    - audio-music-producer
   feeds_into:
     - product-marketing-manager
     - sales-engineer
     - investor-relations
     - document-specialist
+    - ai-video-producer
+    - ai-image-generator
   alternatives: []
 ---
 # Presentation Designer

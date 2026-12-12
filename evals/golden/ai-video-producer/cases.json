@@ -1,0 +1,74 @@
+{
+  "skill": "ai-video-producer",
+  "description": "Golden regression cases for ai-video-producer: script-to-storyboard planning, tool choice for a talking-head explainer, and platform cuts with disclosure.",
+  "cases": [
+    {
+      "id": "script-to-storyboard",
+      "input": "Turn this 60-second product script into a shot list and storyboard I can generate.",
+      "expected_behavior": "A generation-ready shot list with one action per shot, a shot bible, and an animatic locked before spend.",
+      "checks": [
+        {
+          "label": "storyboard artefact",
+          "patterns": ["storyboard", "shot list"]
+        },
+        {
+          "label": "shot grammar",
+          "patterns": ["one action", "camera move"]
+        },
+        {
+          "label": "continuity",
+          "patterns": ["shot bible", "animatic"]
+        }
+      ],
+      "reference_output": "Script-to-storyboard plan: convert the 60-second script into 12 shots of about 5 seconds each, with one action and one camera move per shot; build a shot list with acceptance criteria, write a shot bible for character, location, lens and grade before generating, and lock an animatic so runtime and shot order are decided before any spend."
+    },
+    {
+      "id": "talking-head-tool-choice",
+      "input": "Which model or tool should we use for a 90-second talking-head explainer with a consistent presenter?",
+      "expected_behavior": "Audio-first avatar workflow with a named tool class, a b-roll tier, and a take-ratio budget.",
+      "checks": [
+        {
+          "label": "audio first",
+          "patterns": ["voiceover", "audio first"]
+        },
+        {
+          "label": "avatar tool",
+          "patterns": ["avatar", "heygen"]
+        },
+        {
+          "label": "b-roll tier",
+          "patterns": ["b-roll", "veo"]
+        },
+        {
+          "label": "budget",
+          "patterns": ["usable-take ratio", "budget"]
+        }
+      ],
+      "reference_output": "Audio first for a talking-head explainer: lock the voiceover and drive an avatar tool such as HeyGen or Synthesia from that file; use image-to-video from a licensed presenter still only for short cinematic lines. Use Veo or Kling for b-roll, and budget a 3:1 to 8:1 usable-take ratio per shot so the quote reflects real spend."
+    },
+    {
+      "id": "platform-cut-and-disclosure",
+      "input": "We have one master and need YouTube, TikTok, Reels and LinkedIn versions. What do we change, and what do we have to label?",
+      "expected_behavior": "Per-platform ratios and safe zones, corrected captions, and a synthetic-media disclosure applied at upload.",
+      "checks": [
+        {
+          "label": "ratios",
+          "patterns": ["16:9", "9:16"]
+        },
+        {
+          "label": "safe zones",
+          "patterns": ["title-safe"]
+        },
+        {
+          "label": "captions",
+          "patterns": ["captions"]
+        },
+        {
+          "label": "disclosure",
+          "patterns": ["synthetic-media label", "on-screen disclosure"]
+        }
+      ],
+      "reference_output": "Platform cut and disclosure checklist: master 16:9 for YouTube, generate 9:16 natively for TikTok and Reels and keep faces inside title-safe zones, export 1:1 or 4:5 for LinkedIn, burn corrected captions on social and ship an SRT for YouTube, then apply the platform synthetic-media label plus an on-screen disclosure before upload."
+    }
+  ]
+}

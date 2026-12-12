@@ -39,6 +39,9 @@ chain:
     - verification-independence-engineer
     - agent-memory-architect
     - agent-runtime-economy
+    - fine-tuning-engineer
+    - rag-engineer
+    - ai-product-manager
   feeds_into:
     - agent-handoff-protocol
     - devops-engineer
@@ -47,6 +50,7 @@ chain:
     - cost-accounting
     - agentic-complexity-ladder
     - verification-independence-engineer
+    - agent-observability
 
 workflow:
   artifacts:

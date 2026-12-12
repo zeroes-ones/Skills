@@ -32,6 +32,8 @@ chain:
   - legal-advisor
   - treasury-manager
   - document-specialist
+  - ai-governance-officer
+  - cfo-advisor
   feeds_into:
   - ceo-strategist
   - investor-relations

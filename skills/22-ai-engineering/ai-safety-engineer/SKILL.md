@@ -37,6 +37,7 @@ chain:
     - llm-engineer
     - medical-content-reviewer
     - product-manager
+    - ai-governance-officer
 ---
 # AI Safety Engineer
 > **Portability target:** Spec-level (runs on Claude Code, Copilot, Gemini CLI, Codex, Cursor). No vendor-specific frontmatter fields.

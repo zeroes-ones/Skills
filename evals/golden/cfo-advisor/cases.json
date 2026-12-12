@@ -1,0 +1,78 @@
+{
+  "skill": "cfo-advisor",
+  "description": "Golden regression cases for cfo-advisor: four-scenario runway construction, unit-economics diagnosis from a metrics table, and board finance package assembly.",
+  "cases": [
+    {
+      "id": "runway-four-scenarios",
+      "input": "We hold $6.2M cash and burn $520k a month. Build a four-scenario runway plan for the board and tell us when to act.",
+      "expected_behavior": "Four named scenarios with driver deltas, runway months, cash low point, and an observable trigger.",
+      "checks": [
+        {
+          "label": "four scenarios",
+          "patterns": ["Base", "Upside", "Downside", "Severe"]
+        },
+        {
+          "label": "low point",
+          "patterns": ["cash low point"]
+        },
+        {
+          "label": "burn basis",
+          "patterns": ["committed burn"]
+        },
+        {
+          "label": "trigger",
+          "patterns": ["trigger", "driver deltas"]
+        }
+      ],
+      "reference_output": "Build four scenarios as driver deltas, never as a revenue haircut: Base at plan (11.9 months on $520k net burn), Upside (13.2 months), Downside (bookings -25%, churn 2.8%/mo, 9.6 months), Severe (bookings -50%, 8.6 months after the cost action). Compute every case from forward committed burn with trailing burn as a cross-check, and report the cash low point with its month, not just the months of runway. Set one observable trigger that moves the company from Base to Downside actions, with an owner and a date."
+    },
+    {
+      "id": "unit-economics-diagnosis",
+      "input": "Here is our metrics table: ARR $8.4M, 500 customers, 78% gross margin, 2.0% monthly logo churn, $28k CAC, $6.24M annual net burn, $2.4M net new ARR. Is growth working?",
+      "expected_behavior": "Compute payback, LTV/CAC, burn multiple, and identify the binding constraint after cutting by segment.",
+      "checks": [
+        {
+          "label": "payback",
+          "patterns": ["CAC payback", "25.6 months"]
+        },
+        {
+          "label": "ltv",
+          "patterns": ["LTV / CAC", "1.95"]
+        },
+        {
+          "label": "burn multiple",
+          "patterns": ["burn multiple", "2.6"]
+        },
+        {
+          "label": "segment",
+          "patterns": ["segment"]
+        }
+      ],
+      "reference_output": "Cut by segment before concluding: a blended metric is a weighted average of segments with opposite economics. Compute CAC payback = CAC / (ARPA x gross margin) = 28,000 / 1,092 = 25.6 months, LTV / CAC = 54,600 / 28,000 = 1.95, and burn multiple = net burn / net new ARR = 6.24M / 2.4M = 2.6. Payback beyond 24 months is the binding constraint, so the next question is whether CAC or ARPA is the outlier in each segment, not whether to add sales capacity."
+    },
+    {
+      "id": "board-finance-package",
+      "input": "Assemble the finance package for next week's board meeting. The board needs to decide whether we raise or cut.",
+      "expected_behavior": "Eight-section package led by the ask, with a scorecard, variance classification, and a reconciliation to the close.",
+      "checks": [
+        {
+          "label": "cover",
+          "patterns": ["cover memo"]
+        },
+        {
+          "label": "scorecard",
+          "patterns": ["scorecard"]
+        },
+        {
+          "label": "ask first",
+          "patterns": ["ask page first"]
+        },
+        {
+          "label": "reconciliation",
+          "patterns": ["reconciliation"]
+        }
+      ],
+      "reference_output": "Use eight sections in order: cover memo and ask, one-page scorecard, financials, variance analysis, unit economics, operating review, risks, and appendix with reconciliation. Write the ask page first, because it determines what the board needs to see: decision requested, amount and instrument, options considered, recommendation, and the consequence of no decision. Keep four to six scorecard metrics with plan and actual, classify each material variance as timing, mix, permanent, or measurement, and close with a reconciliation line so every total ties to the close file."
+    }
+  ]
+}

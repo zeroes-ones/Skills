@@ -17,7 +17,7 @@ description: >
   algorithmic-trader), strategy design (route to quantitative-analyst), or macro
   regime analysis (route to macro-strategist).
 license: MIT
-token_budget: 1000
+token_budget: 2000
 chain:
   examples:
   - skills/14-finance/trade-performance-analyst/examples/backtest

@@ -131,6 +131,7 @@ chain:
   - security-reviewer
   - tdd-guide
   - website-builder
+  - browser-automation-engineer
 
 workflow:
   artifacts:

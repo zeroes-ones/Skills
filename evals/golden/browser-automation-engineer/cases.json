@@ -1,0 +1,66 @@
+{
+  "skill": "browser-automation-engineer",
+  "description": "Golden regression cases for browser-automation-engineer: rate-limited extraction, flaky form-fill diagnosis, and provenance-bearing evidence capture.",
+  "cases": [
+    {
+      "id": "plan-scraping-run",
+      "input": "Plan a scraping run for a 2,400-page supplier catalogue. We need price and stock, and we cannot get blocked.",
+      "expected_behavior": "Rate-limited extraction plan with validation gates and a recorded access basis.",
+      "checks": [
+        {
+          "label": "rate-limit",
+          "patterns": ["rate limit", "concurrency"]
+        },
+        {
+          "label": "validation",
+          "patterns": ["schema", "count"]
+        },
+        {
+          "label": "access",
+          "patterns": ["robots", "terms"]
+        }
+      ],
+      "reference_output": "Plan the run around a per-domain rate limit: concurrency 1, a 1-3s jittered delay, honour Retry-After, and a circuit breaker. Record the access basis first — robots.txt and the terms must permit the catalogue path. Validate every batch against a schema, reconcile the row count, and quarantine any partial batch."
+    },
+    {
+      "id": "debug-flaky-form",
+      "input": "Our form-fill workflow submits the order twice about once a day. How do we debug and fix it?",
+      "expected_behavior": "Diagnose a non-idempotent retry and require a postcondition plus trace evidence.",
+      "checks": [
+        {
+          "label": "idempotency",
+          "patterns": ["idempotency key", "idempotent"]
+        },
+        {
+          "label": "evidence",
+          "patterns": ["trace", "screenshot"]
+        },
+        {
+          "label": "postcondition",
+          "patterns": ["postcondition", "confirmation"]
+        }
+      ],
+      "reference_output": "Read the trace first: a timeout after the click usually triggers a retry of a non-idempotent submit. Add an idempotency key or check server state before retrying, and assert the postcondition — the confirmation state — instead of assuming the click succeeded. Capture a screenshot on failure so the next occurrence is diagnosable."
+    },
+    {
+      "id": "capture-evidence",
+      "input": "Capture a screenshot and PDF of the pricing page as evidence for an audit report.",
+      "expected_behavior": "Produce attributable artifacts with provenance and a verification path.",
+      "checks": [
+        {
+          "label": "provenance",
+          "patterns": ["provenance", "manifest"]
+        },
+        {
+          "label": "artifacts",
+          "patterns": ["screenshot", "pdf"]
+        },
+        {
+          "label": "verification",
+          "patterns": ["[VERIFIED]", "sha-256"]
+        }
+      ],
+      "reference_output": "Capture at a fixed viewport after fonts and images settle, then write a provenance manifest with the URL, timestamp, viewport, and SHA-256 hash for each artifact. Save the screenshot and the PDF together with the run id, and mark the claim [VERIFIED] only when the artifact hash and URL are recorded."
+    }
+  ]
+}

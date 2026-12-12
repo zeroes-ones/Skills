@@ -41,6 +41,7 @@ chain:
     - plugin-ecosystem-architect
     - cost-accounting
     - agentic-complexity-ladder
+    - rag-engineer
   feeds_into:
     - trust-safety-engineer
     - on-device-ai-engineer
@@ -51,6 +52,7 @@ chain:
     - mlops-engineer
     - product-manager
     - agentic-complexity-ladder
+    - ai-product-manager
 
 ---
 # AI Engineer

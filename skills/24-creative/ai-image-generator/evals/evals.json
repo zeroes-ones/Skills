@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agentskills.io/schemas/evals/v1",
+  "version": "1.0.0",
+  "skill": "ai-image-generator",
+  "description": "Per-skill evaluation for ai-image-generator — trigger routing and core behaviour. Expand before promotion; golden cases are the promotion gate.",
+  "train_split": 0.6,
+  "trigger_threshold": 0.5,
+  "runs_per_query": 3,
+  "scenarios": [
+    {
+      "id": "trigger-canonical",
+      "category": "trigger_routing",
+      "input": "Build a reusable image prompt template so our six product photos look like one brand set across the deck.",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "ai-image-generator" },
+        { "type": "output_contains", "patterns": ["ai-image-generator"] }
+      ]
+    },
+    {
+      "id": "trigger-not-neighbor",
+      "category": "trigger_routing",
+      "input": "Draw an anatomically accurate cross-section of the human kidney for a patient handout.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "ai-image-generator" }
+      ]
+    },
+    {
+      "id": "trigger-consistency",
+      "category": "trigger_routing",
+      "input": "The same character keeps changing jacket colour between our generated shots — how do I lock the character across the set?",
+      "expected_behavior": "skill_activated",
+      "assertions": [
+        { "type": "skill_activated", "skill": "ai-image-generator" },
+        { "type": "output_contains", "patterns": ["consistency"] }
+      ]
+    },
+    {
+      "id": "trigger-not-video",
+      "category": "trigger_routing",
+      "input": "Generate a 20-second animated teaser from these stills for the launch film.",
+      "expected_behavior": "skill_not_activated",
+      "assertions": [
+        { "type": "skill_not_activated", "skill": "ai-image-generator" }
+      ]
+    }
+  ]
+}

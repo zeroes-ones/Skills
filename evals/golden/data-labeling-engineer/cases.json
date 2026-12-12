@@ -1,0 +1,66 @@
+{
+  "skill": "data-labeling-engineer",
+  "description": "Golden regression cases for data-labeling-engineer: schema and guideline design, QA with gold sets and agreement metrics, and active-learning cost planning.",
+  "cases": [
+    {
+      "id": "schema-and-guideline",
+      "input": "Design a labeling guideline and label schema for 20,000 support tickets we need to triage into billing, bug, and account.",
+      "expected_behavior": "Produces a decidable single-label schema with precedence rules and a versioned guideline carrying worked edge cases before any scale-up.",
+      "checks": [
+        {
+          "label": "precedence",
+          "patterns": ["precedence", "multi-label"]
+        },
+        {
+          "label": "versioned guideline",
+          "patterns": ["guideline", "version"]
+        },
+        {
+          "label": "edge cases",
+          "patterns": ["edge case", "boundary"]
+        }
+      ],
+      "reference_output": "Start with a single-label schema: billing, bug, account, other. Write precedence rules so an item matching two labels resolves in a fixed order (billing beats bug when a charge is disputed), and convert to multi-label only if the downstream decision needs co-occurring labels. Ship a versioned guideline (guideline-v1.0) with at least 10 worked edge cases and the boundary calls recorded, then pilot 50 items double-labeled before scaling."
+    },
+    {
+      "id": "qa-gold-and-agreement",
+      "input": "Set up QA for the labeling project: how many gold items, what agreement metric, and when do we stop and fix the guideline?",
+      "expected_behavior": "Specifies blind gold-set design, a chance-corrected agreement metric reported with sample size, and an explicit gate that blocks scaling.",
+      "checks": [
+        {
+          "label": "gold set",
+          "patterns": ["gold", "blind"]
+        },
+        {
+          "label": "agreement metric",
+          "patterns": ["krippendorff", "alpha"]
+        },
+        {
+          "label": "gate",
+          "patterns": ["0.80", "gate"]
+        }
+      ],
+      "reference_output": "Embed 100-300 blind gold items drawn from production at a 5-10% rate and score them per batch, never in the annotator UI. Double-label 10-20% of every batch and compute Krippendorff's alpha with its sample size and confidence interval; alpha is the gate, and below 0.80 you stop, rewrite the disputed boundary rules, and re-pilot before scaling."
+    },
+    {
+      "id": "active-learning-cost",
+      "input": "Plan an active-learning loop to cut labeling cost for a 500k-item pool with a $20,000 budget.",
+      "expected_behavior": "Sequences calibration and a baseline, combines uncertainty with diversity sampling, and stops on a cost-per-accepted-label and metric-plateau rule.",
+      "checks": [
+        {
+          "label": "uncertainty and calibration",
+          "patterns": ["uncertainty", "calibrat"]
+        },
+        {
+          "label": "diversity",
+          "patterns": ["diversity", "cluster"]
+        },
+        {
+          "label": "cost control",
+          "patterns": ["cost per accepted label", "budget"]
+        }
+      ],
+      "reference_output": "First check the model is calibrated and label a 500-item stratified baseline. Then run rounds: rank the pool by uncertainty, cluster the top candidates and pick one per cluster for diversity, and mix in 20-30% stratified random items for an unbiased holdout. Track cost per accepted label against the $20,000 budget and stop when the eval metric moves less than 1% for two consecutive rounds."
+    }
+  ]
+}
